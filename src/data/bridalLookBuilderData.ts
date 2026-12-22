@@ -664,7 +664,7 @@ export function buildDynamicBridalWhatsAppUrl(
 
   const preset = getCuratedLook(look);
   const lines = [
-    "*NITA'S BRIDAL ATELIER — CUSTOM LOOK BOOKING*",
+    "*AKRUTI BRIDAL ATELIER — CUSTOM LOOK BOOKING*",
     '━━━━━━━━━━━━━━━━━━━━━━',
     preset ? `Look: ${preset.name}` : '',
     preset ? `Jewellery inspiration (not included in total): ${preset.jewellery}` : '',
@@ -673,7 +673,7 @@ export function buildDynamicBridalWhatsAppUrl(
     savedNames.length > 0 ? `• Saved Wishlist: ${savedNames.join(', ')}` : '',
     '━━━━━━━━━━━━━━━━━━━━━━',
     `Estimated Bridal Look Total: ${formatINR(total)}`,
-    "Hi Nita's Salon! I built my custom bridal look on your Bridal Atelier Studio. Please confirm availability & trial consultation.",
+    "Hi Akruti Salon & Academy! I built my custom bridal look on your Bridal Atelier Studio. Please confirm availability & trial consultation.",
   ].filter(Boolean);
 
   return `${BUSINESS_INFO.bookingUrl}?text=${encodeURIComponent(lines.join('\n'))}`;

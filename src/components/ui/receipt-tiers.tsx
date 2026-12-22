@@ -48,7 +48,7 @@ export function ReceiptTiers({
   eyebrow,
   heading,
   subheading,
-  merchant = 'NITA’S SALON',
+  merchant = 'AKRUTI SALON & ACADEMY',
   merchantLine = 'LADIES STUDIO · RAJKOT',
   variant = 'Tilted',
   className,
@@ -181,7 +181,7 @@ export function ReceiptTiers({
       className={cn(
         'w-full py-16 md:py-24 border-b transition-colors duration-300 overflow-x-clip',
         isLight
-          ? 'bg-[#e9e8e3] border-[#232C3B]/15'
+          ? 'bg-[#e9e8e3] border-[#BA0057]/15'
           : 'bg-[#111113] border-white/10',
         className
       )}
@@ -197,23 +197,23 @@ export function ReceiptTiers({
         >
           {eyebrow && (
             <div className="inline-flex items-center justify-center gap-2.5 mb-3">
-              <span className={cn('h-px w-6', isLight ? 'bg-[#232C3B]' : 'bg-[#CBD5E1]')} />
+              <span className={cn('h-px w-6', isLight ? 'bg-[#BA0057]' : 'bg-[#FFC7DE]')} />
               <p
                 className={cn(
                   'font-mono text-[11px] uppercase tracking-[0.26em]',
-                  isLight ? 'text-[#232C3B]' : 'text-[#CBD5E1]'
+                  isLight ? 'text-[#BA0057]' : 'text-[#FFC7DE]'
                 )}
               >
                 {eyebrow}
               </p>
-              <span className={cn('h-px w-6', isLight ? 'bg-[#232C3B]' : 'bg-[#CBD5E1]')} />
+              <span className={cn('h-px w-6', isLight ? 'bg-[#BA0057]' : 'bg-[#FFC7DE]')} />
             </div>
           )}
           <h2
             id="packages-heading"
             className={cn(
               'font-display uppercase text-3xl sm:text-5xl md:text-[3.25rem] tracking-[-0.01em] leading-tight',
-              isLight ? 'text-[#232C3B]' : 'text-[#F5F6F7]'
+              isLight ? 'text-[#BA0057]' : 'text-[#FFF9F7]'
             )}
           >
             {(() => {
@@ -223,7 +223,7 @@ export function ReceiptTiers({
               return (
                 <>
                   {parts.join(' ')}{' '}
-                  <span className={isLight ? 'text-[#232C3B]' : 'text-[#CBD5E1]'}>
+                  <span className={isLight ? 'text-[#BA0057]' : 'text-[#FFC7DE]'}>
                     {last}
                   </span>
                 </>
@@ -234,7 +234,7 @@ export function ReceiptTiers({
             <p
               className={cn(
                 'mt-2.5 text-sm sm:text-base leading-relaxed max-w-xl mx-auto',
-                isLight ? 'text-[#4B5563]' : 'text-[#C9B8A6]'
+                isLight ? 'text-[#67505D]' : 'text-[#C9B8A6]'
               )}
             >
               {subheading}
@@ -385,10 +385,10 @@ export function ReceiptTiers({
                   className={cn(
                     'flex min-h-[44px] w-full items-center justify-center py-2.5 text-center text-[11.5px] font-bold tracking-[0.1em]',
                     'transition-all duration-150 active:scale-[0.98]',
-                    'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#232C3B] focus-visible:ring-offset-2',
+                    'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#BA0057] focus-visible:ring-offset-2',
                     isLight
-                      ? 'bg-[#232C3B] text-[#F8F6F2] hover:bg-[#161C26] focus-visible:ring-offset-[#fefdf8]'
-                      : 'bg-[#232C3B] text-[#F8F6F2] border border-white/20 hover:bg-[#2F3B4F] focus-visible:ring-offset-[#1c1c1f]'
+                      ? 'bg-[#BA0057] text-white hover:bg-[#211B20] focus-visible:ring-offset-[#fefdf8]'
+                      : 'bg-[#BA0057] text-white border border-white/20 hover:bg-[#2F3B4F] focus-visible:ring-offset-[#1c1c1f]'
                   )}
                 >
                   {plan.cta.toUpperCase()}
@@ -399,10 +399,10 @@ export function ReceiptTiers({
                   className={cn(
                     'flex min-h-[44px] w-full items-center justify-center py-2.5 text-[11.5px] font-bold tracking-[0.1em]',
                     'transition-all duration-150 active:scale-[0.98]',
-                    'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#232C3B] focus-visible:ring-offset-2',
+                    'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#BA0057] focus-visible:ring-offset-2',
                     isLight
-                      ? 'bg-[#232C3B] text-[#F8F6F2] hover:bg-[#161C26] focus-visible:ring-offset-[#fefdf8]'
-                      : 'bg-[#232C3B] text-[#F8F6F2] border border-white/20 hover:bg-[#2F3B4F] focus-visible:ring-offset-[#1c1c1f]'
+                      ? 'bg-[#BA0057] text-white hover:bg-[#211B20] focus-visible:ring-offset-[#fefdf8]'
+                      : 'bg-[#BA0057] text-white border border-white/20 hover:bg-[#2F3B4F] focus-visible:ring-offset-[#1c1c1f]'
                   )}
                 >
                   {plan.cta.toUpperCase()}
@@ -420,7 +420,7 @@ export function ReceiptTiers({
                   isLight ? 'text-[#7c7a72]' : 'text-[#8f8f95]'
                 )}
               >
-                {`NO. 00${position + 1} · NITA’S SALON`}
+                {`NO. 00${position + 1} · AKRUTI SALON & ACADEMY`}
               </p>
               </div>
             </div>
@@ -438,8 +438,8 @@ export function ReceiptTiers({
           className={cn(
             'inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-default focus-ring',
             isLight
-              ? 'border-[#232C3B]/20 bg-white/80 text-[#232C3B] hover:border-[#232C3B]/50'
-              : 'border-white/25 bg-[#1c1c1f] text-[#F5F6F7] hover:border-white/50'
+              ? 'border-[#BA0057]/20 bg-white/80 text-[#BA0057] hover:border-[#BA0057]/50'
+              : 'border-white/25 bg-[#1c1c1f] text-[#FFF9F7] hover:border-white/50'
           )}
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -465,10 +465,10 @@ export function ReceiptTiers({
                     'block h-1.5 rounded-full transition-all duration-200',
                     isSelected
                       ? isLight
-                        ? 'w-7 bg-[#232C3B]'
-                        : 'w-7 bg-[#F5F6F7]'
+                        ? 'w-7 bg-[#BA0057]'
+                        : 'w-7 bg-[#FFF9F7]'
                       : isLight
-                      ? 'w-2 bg-[#232C3B]/25'
+                      ? 'w-2 bg-[#BA0057]/25'
                       : 'w-2 bg-white/25'
                   )}
                 />
@@ -485,8 +485,8 @@ export function ReceiptTiers({
           className={cn(
             'inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-default focus-ring',
             isLight
-              ? 'border-[#232C3B]/20 bg-white/80 text-[#232C3B] hover:border-[#232C3B]/50'
-              : 'border-white/25 bg-[#1c1c1f] text-[#F5F6F7] hover:border-white/50'
+              ? 'border-[#BA0057]/20 bg-white/80 text-[#BA0057] hover:border-[#BA0057]/50'
+              : 'border-white/25 bg-[#1c1c1f] text-[#FFF9F7] hover:border-white/50'
           )}
         >
           <ChevronRight className="h-4 w-4" aria-hidden="true" />

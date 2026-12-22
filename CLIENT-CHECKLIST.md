@@ -1,4 +1,4 @@
-# Nita’s Salon — Client પાસેથી લેવાની checklist
+# Akruti Salon & Academy — Client પાસેથી લેવાની checklist
 
 આ websiteમાં હાલ કેટલીક AI/demo images, services, products અને descriptions છે. નીચેની વિગતો salon owner પાસેથી confirm કર્યા પછી final content મૂકવાનું છે.
 
@@ -6,7 +6,7 @@
 
 - [ ] Salonનું official નામ અને Gujarati/English spelling.
 - [ ] Owner / website approval આપનાર વ્યક્તિનું નામ અને contact.
-- [ ] હાલ websiteમાં રહેલો **+91 99799 97340** number તમારો જ છે તેની confirmation.
+- [ ] હાલ websiteમાં રહેલો **+91 96381 32011** number તમારો જ છે તેની confirmation.
 - [ ] આ number પર WhatsApp booking messages મળે છે તેની confirmation. અલગ booking number હોય તો આપવો.
 - [ ] Public calling number અને WhatsApp number website પર બતાવવાની મંજૂરી.
 - [ ] સંપૂર્ણ address, landmark, pincode અને exact Google Maps business link/pin.
@@ -69,7 +69,7 @@ WhatsAppમાં શક્ય હોય ત્યાં **Document / original f
 
 ## Clientને મોકલવા માટે ટૂંકો message
 
-નમસ્તે! Nita’s Salonની website final કરવા માટે નીચેની વિગતો મોકલશો:
+નમસ્તે! Akruti Salon & Academyની website final કરવા માટે નીચેની વિગતો મોકલશો:
 
 1. Official salon name, owner contact, booking WhatsApp number અને calling number.
 2. Full address, Google Maps link, daily timings અને weekly off.

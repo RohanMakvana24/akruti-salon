@@ -60,6 +60,7 @@ const FOOTER_NAV_GROUPS: FooterNavGroup[] = [
   {
     title: 'Salon',
     links: [
+      { label: 'Our Works', href: '#works' },
       { label: 'Gallery', href: '#gallery' },
       { label: 'FAQ', href: '#faq' },
       { label: 'Visit & Book', href: '#contact' },
@@ -91,7 +92,7 @@ const SERVICE_FOCUS_OPTIONS: {
     icon: Scissors,
     summary: 'Precision cuts, bouncy blow-dries, keratin smoothing & rich glossy color.',
     ctaLabel: 'Book Hair Session on WhatsApp',
-    whatsappText: 'Hi Nita’s Salon, I would like to book a Haircut & Styling appointment.',
+    whatsappText: 'Hi Akruti Salon & Academy, I would like to book a Haircut & Styling appointment.',
   },
   {
     id: 'skin',
@@ -99,7 +100,7 @@ const SERVICE_FOCUS_OPTIONS: {
     icon: Flower2,
     summary: 'Hydra glow facials, de-tan rituals & calming barrier-repair skincare.',
     ctaLabel: 'Book Skin Ritual on WhatsApp',
-    whatsappText: 'Hi Nita’s Salon, I would like to book a Skin & Glow Facial appointment.',
+    whatsappText: 'Hi Akruti Salon & Academy, I would like to book a Skin & Glow Facial appointment.',
   },
   {
     id: 'bridal',
@@ -107,7 +108,7 @@ const SERVICE_FOCUS_OPTIONS: {
     icon: Crown,
     summary: 'Custom HD & airbrush bridal styling, trial sessions & draping care.',
     ctaLabel: 'Book Bridal Trial on WhatsApp',
-    whatsappText: 'Hi Nita’s Salon, I would like to enquire about a Bridal Studio consultation.',
+    whatsappText: 'Hi Akruti Salon & Academy, I would like to enquire about a Bridal Studio consultation.',
   },
 ];
 
@@ -124,39 +125,39 @@ const AMBIENCE_PRESETS: {
   {
     id: 'olive',
     label: 'Olive Sage',
-    swatch: '#737B4C',
-    ribbonDark: ['rgba(115, 123, 76, 0.38)', 'rgba(163, 172, 150, 0.24)', 'rgba(185, 163, 106, 0.18)'],
-    ribbonLight: ['rgba(115, 123, 76, 0.26)', 'rgba(57, 70, 56, 0.16)', 'rgba(185, 163, 106, 0.16)'],
+    swatch: '#BA0057',
+    ribbonDark: ['rgba(186, 0, 87, 0.38)', 'rgba(221, 186, 203, 0.24)', 'rgba(230, 0, 108, 0.18)'],
+    ribbonLight: ['rgba(186, 0, 87, 0.26)', 'rgba(33, 27, 32, 0.16)', 'rgba(230, 0, 108, 0.16)'],
     moteColor: '163, 172, 150',
-    spotlightDark: 'rgba(115, 123, 76, 0.18)',
-    spotlightLight: 'rgba(115, 123, 76, 0.12)',
+    spotlightDark: 'rgba(186, 0, 87, 0.18)',
+    spotlightLight: 'rgba(186, 0, 87, 0.12)',
   },
   {
     id: 'champagne',
     label: 'Champagne',
-    swatch: '#B9A36A',
-    ribbonDark: ['rgba(185, 163, 106, 0.34)', 'rgba(115, 123, 76, 0.22)', 'rgba(247, 245, 238, 0.16)'],
-    ribbonLight: ['rgba(185, 163, 106, 0.26)', 'rgba(121, 84, 60, 0.16)', 'rgba(57, 70, 56, 0.11)'],
+    swatch: '#FF91BE',
+    ribbonDark: ['rgba(230, 0, 108, 0.34)', 'rgba(186, 0, 87, 0.22)', 'rgba(255, 249, 247, 0.16)'],
+    ribbonLight: ['rgba(230, 0, 108, 0.26)', 'rgba(186, 0, 87, 0.16)', 'rgba(33, 27, 32, 0.11)'],
     moteColor: '185, 163, 106',
-    spotlightDark: 'rgba(185, 163, 106, 0.16)',
-    spotlightLight: 'rgba(185, 163, 106, 0.12)',
+    spotlightDark: 'rgba(230, 0, 108, 0.16)',
+    spotlightLight: 'rgba(230, 0, 108, 0.12)',
   },
   {
     id: 'umber',
     label: 'Warm Umber',
-    swatch: '#79543C',
-    ribbonDark: ['rgba(121, 84, 60, 0.36)', 'rgba(185, 163, 106, 0.22)', 'rgba(163, 172, 150, 0.14)'],
-    ribbonLight: ['rgba(121, 84, 60, 0.22)', 'rgba(185, 163, 106, 0.18)', 'rgba(57, 70, 56, 0.1)'],
+    swatch: '#BA0057',
+    ribbonDark: ['rgba(186, 0, 87, 0.36)', 'rgba(230, 0, 108, 0.22)', 'rgba(221, 186, 203, 0.14)'],
+    ribbonLight: ['rgba(186, 0, 87, 0.22)', 'rgba(230, 0, 108, 0.18)', 'rgba(33, 27, 32, 0.1)'],
     moteColor: '185, 163, 106',
-    spotlightDark: 'rgba(121, 84, 60, 0.18)',
-    spotlightLight: 'rgba(121, 84, 60, 0.11)',
+    spotlightDark: 'rgba(186, 0, 87, 0.18)',
+    spotlightLight: 'rgba(186, 0, 87, 0.11)',
   },
 ];
 
-const WORDMARK_TOKENS = ['N', 'I', 'T', 'A', '’', 'S', ' ', 'S', 'A', 'L', 'O', 'N'];
+const WORDMARK_TOKENS = Array.from('AKRUTI SALON');
 
 const LETTER_WHISPERS: Record<number, string> = {
-  0: 'Nita’s Building · Kotecha Chowk, Rajkot',
+  0: 'Ravi Ratna Park · Indira Circle, Rajkot',
   1: 'Illuminating Hydra & Glass-Skin Facials',
   2: 'Tailored Layers, Bob Cuts & Bouncy Blow-Dries',
   3: 'Artisanal HD & Airbrush Bridal Artistry',
@@ -166,7 +167,7 @@ const LETTER_WHISPERS: Record<number, string> = {
   8: 'Amino Bond Repair & Botanical Scalp Rituals',
   9: 'Luxe Gel Nail Extensions & Custom Nail Art',
   10: 'Organic De-Tanning & Rose-Quartz Drainage',
-  11: 'New-Guest Kotecha Welcome Experiences',
+  11: 'New-Guest Welcome Experiences',
 };
 
 interface Mote {
@@ -217,7 +218,7 @@ export const Footer: React.FC<FooterProps> = ({ theme = 'dark' }) => {
   const cardGlareY = useMotionValue(50);
   const smoothCardRx = useSpring(cardRotateX, { stiffness: 220, damping: 24 });
   const smoothCardRy = useSpring(cardRotateY, { stiffness: 220, damping: 24 });
-  const cardGlareBg = useMotionTemplate`radial-gradient(circle at ${cardGlareX}% ${cardGlareY}%, rgba(247, 245, 238, 0.16), transparent 62%)`;
+  const cardGlareBg = useMotionTemplate`radial-gradient(circle at ${cardGlareX}% ${cardGlareY}%, rgba(255, 249, 247, 0.16), transparent 62%)`;
 
   const currentPreset = useMemo(
     () => AMBIENCE_PRESETS.find((p) => p.id === ambience) ?? AMBIENCE_PRESETS[0],
@@ -541,7 +542,7 @@ export const Footer: React.FC<FooterProps> = ({ theme = 'dark' }) => {
       data-ambience={ambience}
       onPointerMove={handleFooterPointerMove}
       onPointerLeave={handleFooterPointerLeave}
-      aria-label="Nita’s Salon Footer"
+      aria-label="Akruti Salon & Academy Footer"
     >
       <canvas ref={canvasRef} className="js-footer__canvas" aria-hidden="true" />
       <motion.div
@@ -556,7 +557,7 @@ export const Footer: React.FC<FooterProps> = ({ theme = 'dark' }) => {
           <div>
             <BrandLogo size="lg" theme={theme} />
             <p className="js-footer__tagline">
-              Hair, skincare &amp; bridal studio crafted exclusively for women at Nita’s Building, Kotecha Cir, Kailash Nagar, Rajkot.
+              Hair, skin care, bridal makeup and professional training in Rajkot.
             </p>
 
             <div className="js-footer__address-wrap">
@@ -568,8 +569,8 @@ export const Footer: React.FC<FooterProps> = ({ theme = 'dark' }) => {
                 aria-label="Copy salon address to clipboard"
               >
                 <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span className="truncate max-w-[30ch]">
-                  {copied ? 'Address copied to clipboard' : 'Nita’s Building, Kotecha Cir, Kailash Nagar'}
+                <span className="min-w-0 whitespace-normal break-words">
+                  {copied ? 'Address copied to clipboard' : BUSINESS_INFO.streetAddress}
                 </span>
                 <AnimatePresence mode="wait" initial={false}>
                   {copied ? (
@@ -604,7 +605,7 @@ export const Footer: React.FC<FooterProps> = ({ theme = 'dark' }) => {
                 href={BUSINESS_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Nita’s Salon on Instagram"
+                aria-label="Akruti Salon & Academy on Instagram"
                 className="js-footer__social-link"
                 whileHover={prefersReducedMotion ? undefined : { y: -3, scale: 1.06 }}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
@@ -635,7 +636,7 @@ export const Footer: React.FC<FooterProps> = ({ theme = 'dark' }) => {
                 href={BUSINESS_INFO.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Open Nita’s Salon in Google Maps"
+                aria-label="Open Akruti Salon & Academy in Google Maps"
                 className="js-footer__social-link"
                 whileHover={prefersReducedMotion ? undefined : { y: -3, scale: 1.06 }}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
@@ -693,7 +694,7 @@ export const Footer: React.FC<FooterProps> = ({ theme = 'dark' }) => {
                 <h3 className="js-footer__card-title">Quick Concierge</h3>
                 <span className="js-footer__hours">
                   <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                  10 AM – 8 PM
+                  {BUSINESS_INFO.hours}
                 </span>
               </div>
 
@@ -753,7 +754,7 @@ export const Footer: React.FC<FooterProps> = ({ theme = 'dark' }) => {
         {/* Bottom Control Strip: Copyright, Live Canvas Ambience Switcher & Back-to-Top */}
         <div className="js-footer__bar">
           <p className="js-footer__meta">
-            <span>© {year} Nita’s Salon · Rajkot, Gujarat</span>
+            <span>© {year} Akruti Salon & Academy · Rajkot, Gujarat</span>
             <span aria-hidden="true">·</span>
             <span>Open Mon–Sun</span>
           </p>
@@ -833,7 +834,7 @@ export const Footer: React.FC<FooterProps> = ({ theme = 'dark' }) => {
               }
             >
               {activeWhisperIndex !== null
-                ? LETTER_WHISPERS[activeWhisperIndex] ?? 'Nita’s Salon · Rajkot'
+                ? LETTER_WHISPERS[activeWhisperIndex] ?? 'Akruti Salon & Academy · Rajkot'
                 : 'The Ladies Atelier'}
             </motion.span>
           </AnimatePresence>
@@ -844,7 +845,7 @@ export const Footer: React.FC<FooterProps> = ({ theme = 'dark' }) => {
         <div
           className="js-footer__wordmark"
           role="group"
-          aria-label="Interactive Nita’s Salon monumental wordmark"
+          aria-label="Interactive Akruti Salon & Academy monumental wordmark"
         >
           {WORDMARK_TOKENS.map((char, idx) => {
             if (char === ' ') {

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Calendar, ArrowRight, Sun, Moon } from 'lucide-react';
 import { BUSINESS_INFO, ThemeMode } from '../data/barbershopData';
-import { BrandLogo } from './BrandLogo';
+import Image from 'next/image';
 
 interface HeaderProps {
   theme: ThemeMode;
@@ -18,6 +18,7 @@ const NAV_LINKS = [
   { label: 'Bridal', href: '#bridals' },
   { label: 'Packages', href: '#packages' },
   { label: 'Products', href: '#products' },
+  { label: 'Our Works', href: '#works' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
@@ -89,26 +90,36 @@ export const Header: React.FC<HeaderProps> = ({
       .map((href) => document.querySelector(href))
       .filter((el): el is HTMLElement => el instanceof HTMLElement);
 
-    let observer: IntersectionObserver | null = null;
-    if (observed.length && typeof IntersectionObserver !== 'undefined') {
-      observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-          if (visible[0]?.target.id) {
-            const nextId = `#${visible[0].target.id}`;
-            setActiveSection((prev) => (prev === nextId ? prev : nextId));
-          }
-        },
-        { rootMargin: '-18% 0px -60% 0px', threshold: [0, 0.25, 0.5] },
-      );
-      observed.forEach((el) => observer?.observe(el));
-    }
+    // Scroll-spy: the active section is the last one whose top has passed 30% of the viewport.
+    // (An IntersectionObserver version picked by intersectionRatio, which favoured short
+    // sections and stuck on stale entries.)
+    let spyFrame = 0;
+    const updateActive = () => {
+      spyFrame = 0;
+      if (window.scrollY < 80) return;
+      const line = window.innerHeight * 0.3;
+      let current: HTMLElement | null = null;
+      for (const el of observed) {
+        if (el.getBoundingClientRect().top <= line) current = el;
+      }
+      if (current?.id) {
+        const nextId = `#${current.id}`;
+        setActiveSection((prev) => (prev === nextId ? prev : nextId));
+      }
+    };
+    const onSpyScroll = () => {
+      if (!spyFrame) spyFrame = window.requestAnimationFrame(updateActive);
+    };
+    observed.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+    window.addEventListener('scroll', onSpyScroll, { passive: true });
+    window.addEventListener('resize', onSpyScroll);
+    updateActive();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      observer?.disconnect();
+      window.removeEventListener('scroll', onSpyScroll);
+      window.removeEventListener('resize', onSpyScroll);
+      if (spyFrame) window.cancelAnimationFrame(spyFrame);
     };
   }, [isInteriorPage, pathname]);
 
@@ -194,11 +205,11 @@ export const Header: React.FC<HeaderProps> = ({
       className={`fixed top-0 left-0 right-0 z-[100] w-full transition-all duration-300 ${
         !isScrolled && !isInteriorPage
           ? useLightSurface
-            ? 'bg-gradient-to-b from-[#F7F5EE]/90 via-[#F7F5EE]/45 to-transparent border-b border-transparent shadow-none'
-            : 'bg-gradient-to-b from-[#181F18]/90 via-[#181F18]/45 to-transparent border-b border-transparent shadow-none'
+            ? 'bg-gradient-to-b from-[#FFF9F7]/90 via-[#FFF9F7]/45 to-transparent border-b border-transparent shadow-none'
+            : 'bg-gradient-to-b from-[#191419]/90 via-[#191419]/45 to-transparent border-b border-transparent shadow-none'
           : useLightSurface
-          ? 'bg-[#F7F5EE]/98 lg:bg-[#F7F5EE]/94 lg:backdrop-blur-md border-b border-[#A3AC96]/45 shadow-[0_4px_20px_rgba(57,70,56,0.08)]'
-          : 'bg-[#181F18]/98 lg:bg-[#181F18]/92 lg:backdrop-blur-md border-b border-[#A3AC96]/20 shadow-[0_8px_32px_rgba(12,18,12,0.65)]'
+          ? 'bg-[#FFF9F7] lg:bg-[#FFF9F7]/88 lg:backdrop-blur-xl lg:backdrop-saturate-150 border-b border-[#DDBACB]/45 shadow-[0_4px_20px_rgba(33,27,32,0.08)]'
+          : 'bg-[#191419] lg:bg-[#191419]/86 lg:backdrop-blur-xl lg:backdrop-saturate-150 border-b border-[#DDBACB]/20 shadow-[0_8px_32px_rgba(25,20,25,0.65)]'
       }`}
     >
       <div
@@ -217,24 +228,34 @@ export const Header: React.FC<HeaderProps> = ({
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           className={`xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors cursor-pointer shrink-0 focus-ring ${
             useLightSurface
-              ? 'border-[#394638]/25 bg-[#ECE9DF] text-[#394638] hover:bg-[#A3AC96]/35'
-              : 'border-[#A3AC96]/30 bg-[#212A21]/80 text-[#F7F5EE] hover:border-[#B9A36A]/60 hover:bg-[#394638]'
+              ? 'border-[#211B20]/25 bg-[#F8E5EC] text-[#211B20] hover:bg-[#DDBACB]/35'
+              : 'border-[#DDBACB]/30 bg-[#2B2028]/80 text-[#FFF9F7] hover:border-[#FF91BE]/60 hover:bg-[#211B20]'
           }`}
         >
           {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
         </button>
 
         {/* Zone 1: Centered on Mobile/Tablet (< xl), Left-Aligned on Desktop (xl+) */}
-        <BrandLogo
-          theme={useLightSurface ? 'light' : 'dark'}
+        <a
           href={isInteriorPage ? '/' : '#top'}
-          className="translate-y-[1px] max-xl:absolute max-xl:left-1/2 max-xl:-translate-x-1/2"
-        />
+          aria-label={isInteriorPage ? 'Akruti Salon & Academy home' : 'Akruti Salon & Academy — Back to top'}
+          className="shrink-0 focus-ring -translate-y-[3px] xl:-translate-y-[4px] max-xl:absolute max-xl:left-1/2 max-xl:-translate-x-1/2"
+        >
+          <Image
+            src="/akruti-logo.png"
+            alt="Akruti Salon & Academy"
+            width={1921}
+            height={819}
+            priority
+            sizes="(min-width: 1280px) 136px, 100px"
+            className={`block h-auto w-[100px] xl:w-[136px] transition-transform hover:scale-[1.03] ${useLightSurface ? '' : 'invert hue-rotate-180'}`}
+          />
+        </a>
 
         {/* Zone 2: Center Navigation Links (Desktop) */}
         <nav
           aria-label="Primary section navigation"
-          className="hidden xl:flex items-center gap-7 lg:gap-9 text-[12.5px] font-medium tracking-[0.04em]"
+          className="hidden xl:flex items-center gap-6 2xl:gap-9 text-[12.5px] font-medium tracking-[0.04em]"
         >
           {navigationLinks.map((link) => {
             const isActive = activeSection === link.href;
@@ -246,11 +267,11 @@ export const Header: React.FC<HeaderProps> = ({
                 className={`relative py-1 transition-colors whitespace-nowrap shrink-0 focus-ring ${
                   isActive
                     ? useLightSurface
-                      ? 'text-[#394638] font-semibold'
+                      ? 'text-[#211B20] font-semibold'
                       : 'text-[#FFFFFF] font-semibold'
                     : useLightSurface
-                    ? 'text-[#222420]/75 hover:text-[#737B4C]'
-                    : 'text-[#F7F5EE]/75 hover:text-[#B9A36A]'
+                    ? 'text-[#211B20]/75 hover:text-[#BA0057]'
+                    : 'text-[#FFF9F7]/75 hover:text-[#FF91BE]'
                 }`}
               >
                 {link.label}
@@ -258,7 +279,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <span
                     aria-hidden="true"
                     className={`absolute -bottom-0.5 left-0 right-0 h-[2px] rounded-full transition-all duration-300 ${
-                      useLightSurface ? 'bg-[#737B4C]' : 'bg-[#B9A36A]'
+                      useLightSurface ? 'bg-[#BA0057]' : 'bg-[#FF91BE]'
                     }`}
                   />
                 )}
@@ -275,8 +296,8 @@ export const Header: React.FC<HeaderProps> = ({
             rel="noopener noreferrer"
             className={`relative overflow-hidden hidden sm:inline-flex items-center justify-center gap-2 h-9 px-4 rounded-full border text-xs font-semibold tracking-[0.06em] transition-all group focus-ring ${
               useLightSurface
-                ? 'border-[#737B4C] bg-[#737B4C] text-[#FFFFFF] hover:bg-[#394638] hover:border-[#394638] shadow-[0_4px_16px_rgba(57,70,56,0.2)]'
-                : 'border-[#B9A36A]/35 bg-[#737B4C] hover:bg-[#394638] text-[#FFFFFF] shadow-[0_4px_20px_rgba(0,0,0,0.4)]'
+                ? 'border-[#BA0057] bg-[#BA0057] text-[#FFFFFF] hover:bg-[#211B20] hover:border-[#211B20] shadow-[0_4px_16px_rgba(33,27,32,0.2)]'
+                : 'border-[#FF91BE]/35 bg-[#BA0057] hover:bg-[#211B20] text-[#FFFFFF] shadow-[0_4px_20px_rgba(0,0,0,0.4)]'
             }`}
           >
             <span
@@ -296,14 +317,14 @@ export const Header: React.FC<HeaderProps> = ({
             title={isLight ? 'Switch to Dark Studio theme' : 'Switch to Warm Light theme'}
             className={`inline-flex items-center justify-center w-9 h-9 rounded-full border text-xs font-medium tracking-[0.04em] transition-all cursor-pointer focus-ring ${
               useLightSurface
-                ? 'border-[#394638]/25 bg-[#ECE9DF] text-[#394638] hover:bg-[#A3AC96]/35'
-                : 'border-[#A3AC96]/30 bg-[#212A21]/80 text-[#F7F5EE] hover:border-[#B9A36A]/60 hover:bg-[#394638]'
+                ? 'border-[#211B20]/25 bg-[#F8E5EC] text-[#211B20] hover:bg-[#DDBACB]/35'
+                : 'border-[#DDBACB]/30 bg-[#2B2028]/80 text-[#FFF9F7] hover:border-[#FF91BE]/60 hover:bg-[#211B20]'
             }`}
           >
             {isLight ? (
-              <Moon className="w-4 h-4 shrink-0 text-[#394638]" />
+              <Moon className="w-4 h-4 shrink-0 text-[#211B20]" />
             ) : (
-              <Sun className="w-4 h-4 shrink-0 text-[#B9A36A]" />
+              <Sun className="w-4 h-4 shrink-0 text-[#FF91BE]" />
             )}
           </button>
         </div>
@@ -315,15 +336,15 @@ export const Header: React.FC<HeaderProps> = ({
           <div
             aria-hidden="true"
             onClick={() => setMobileMenuOpen(false)}
-            className="fixed inset-0 top-[var(--salon-header-h)] bg-[#181F18]/65 backdrop-blur-xs z-[99] xl:hidden animate-fade-in"
+            className="fixed inset-0 top-[var(--salon-header-h)] bg-[#191419]/65 backdrop-blur-xs z-[99] xl:hidden animate-fade-in"
           />
           <nav
             id="mobile-nav-drawer"
             aria-label="Mobile section navigation"
             className={`relative z-[100] xl:hidden max-h-[calc(100dvh-var(--salon-header-h))] overflow-y-auto border-b px-5 pt-3 pb-6 shadow-2xl transition-all ${
               useLightSurface
-                ? 'bg-[#F7F5EE]/98 border-[#A3AC96]/45 text-[#222420]'
-                : 'bg-[#181F18]/98 border-[#A3AC96]/25 text-[#F7F5EE]'
+                ? 'bg-[#FFF9F7] border-[#DDBACB]/45 text-[#211B20]'
+                : 'bg-[#191419] border-[#DDBACB]/25 text-[#FFF9F7]'
             }`}
           >
             <ul className="flex flex-col space-y-1">
@@ -339,11 +360,11 @@ export const Header: React.FC<HeaderProps> = ({
                       className={`flex items-center justify-between min-h-[44px] px-3 py-2.5 text-sm font-medium rounded-lg transition-colors focus-ring ${
                         isActive
                           ? useLightSurface
-                            ? 'bg-[#737B4C]/12 text-[#394638] font-semibold'
-                            : 'bg-[#394638] text-[#F7F5EE] font-semibold'
+                            ? 'bg-[#BA0057]/12 text-[#211B20] font-semibold'
+                            : 'bg-[#211B20] text-[#FFF9F7] font-semibold'
                           : useLightSurface
-                          ? 'text-[#222420] hover:bg-[#394638]/8'
-                          : 'text-[#F7F5EE] hover:bg-[#394638]/55'
+                          ? 'text-[#211B20] hover:bg-[#211B20]/8'
+                          : 'text-[#FFF9F7] hover:bg-[#211B20]/55'
                       }`}
                     >
                       <span>{link.label}</span>
@@ -359,7 +380,7 @@ export const Header: React.FC<HeaderProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] bg-[#737B4C] hover:bg-[#394638] text-[#FFFFFF] border border-[#737B4C] rounded-full transition-colors whitespace-nowrap focus-ring shadow-[0_4px_16px_rgba(57,70,56,0.28)]"
+                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.1em] bg-[#BA0057] hover:bg-[#211B20] text-[#FFFFFF] border border-[#BA0057] rounded-full transition-colors whitespace-nowrap focus-ring shadow-[0_4px_16px_rgba(33,27,32,0.28)]"
               >
                 <Calendar className="w-3.5 h-3.5" />
                 <span>Booking</span>
@@ -369,8 +390,8 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex-1 min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] border rounded-full transition-colors whitespace-nowrap focus-ring ${
                   useLightSurface
-                    ? 'border-[#394638]/35 text-[#394638] hover:border-[#394638] hover:bg-[#ECE9DF]'
-                    : 'border-[#A3AC96]/40 text-[#F7F5EE] hover:border-[#B9A36A]'
+                    ? 'border-[#211B20]/35 text-[#211B20] hover:border-[#211B20] hover:bg-[#F8E5EC]'
+                    : 'border-[#DDBACB]/40 text-[#FFF9F7] hover:border-[#FF91BE]'
                 }`}
               >
                 Call {BUSINESS_INFO.phoneDisplay}

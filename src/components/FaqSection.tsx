@@ -54,8 +54,8 @@ export const FaqSection: React.FC = () => {
       aria-labelledby="faq-heading"
       className="relative py-20 md:py-28 border-b transition-colors duration-300"
       style={{
-        backgroundColor: isLight ? '#F7F5EE' : '#181F18',
-        borderColor: isLight ? 'rgba(57, 70, 56, 0.14)' : 'rgba(163, 172, 150, 0.18)',
+        backgroundColor: isLight ? '#FFF9F7' : '#191419',
+        borderColor: isLight ? 'rgba(33, 27, 32, 0.14)' : 'rgba(221, 186, 203, 0.18)',
       }}
     >
       <div className="site-container relative z-10">
@@ -63,10 +63,10 @@ export const FaqSection: React.FC = () => {
           {/* Left Sticky Column: Title, Category Filters & Concierge Card */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <div className="inline-flex items-center gap-2.5 mb-3">
-              <span className={`h-[1px] w-7 ${isLight ? 'bg-[#79543C]' : 'bg-[#B9A36A]'}`} />
+              <span className={`h-[1px] w-7 ${isLight ? 'bg-[#BA0057]' : 'bg-[#FF91BE]'}`} />
               <p
                 className={`font-mono text-xs uppercase tracking-[0.26em] ${
-                  isLight ? 'text-[#79543C]' : 'text-[#B9A36A]'
+                  isLight ? 'text-[#BA0057]' : 'text-[#FF91BE]'
                 }`}
               >
                 EVERYTHING YOU NEED TO KNOW
@@ -76,20 +76,20 @@ export const FaqSection: React.FC = () => {
             <BlurRevealHeading
               id="faq-heading"
               className={`font-display uppercase text-4xl sm:text-5xl md:text-[3.25rem] tracking-[-0.01em] leading-[1.02] ${
-                isLight ? 'text-[#222420]' : 'text-[#F7F5EE]'
+                isLight ? 'text-[#211B20]' : 'text-[#FFF9F7]'
               }`}
               segments={[
                 { text: 'FREQUENTLY ASKED' },
-                { text: 'QUESTIONS', className: isLight ? 'text-[#737B4C]' : 'text-[#B9A36A]' },
+                { text: 'QUESTIONS', className: isLight ? 'text-[#BA0057]' : 'text-[#FF91BE]' },
               ]}
             />
 
             <p
               className={`mt-4 text-sm sm:text-base leading-relaxed max-w-md ${
-                isLight ? 'text-[#545A4F]' : 'text-[#A3AC96]'
+                isLight ? 'text-[#67505D]' : 'text-[#DDBACB]'
               }`}
             >
-              Quick answers on bridal trials, hair &amp; skin treatments, hygiene, and booking at Nita’s Salon, Rajkot.
+              Quick answers on bridal trials, hair &amp; skin treatments, hygiene, and booking at Akruti Salon & Academy, Rajkot.
             </p>
 
             {/* Category Filter Pills */}
@@ -110,11 +110,11 @@ export const FaqSection: React.FC = () => {
                     className={`px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-[0.04em] transition-all cursor-pointer focus-ring ${
                       isActive
                         ? isLight
-                          ? 'bg-[#737B4C] text-[#FFFFFF] shadow-[0_4px_12px_rgba(57,70,56,0.22)]'
-                          : 'bg-[#737B4C] text-[#FFFFFF] border border-[#B9A36A]/40 shadow-[0_4px_14px_rgba(0,0,0,0.4)]'
+                          ? 'bg-[#BA0057] text-[#FFFFFF] shadow-[0_4px_12px_rgba(33,27,32,0.22)]'
+                          : 'bg-[#BA0057] text-[#FFFFFF] border border-[#FF91BE]/40 shadow-[0_4px_14px_rgba(0,0,0,0.4)]'
                         : isLight
-                        ? 'bg-[#FFFFFF] text-[#545A4F] border border-[#394638]/15 hover:text-[#222420] hover:border-[#737B4C]'
-                        : 'bg-[#212A21] text-[#A3AC96] border border-[#A3AC96]/20 hover:text-[#F7F5EE] hover:border-[#B9A36A]/45'
+                        ? 'bg-[#FFFFFF] text-[#67505D] border border-[#211B20]/15 hover:text-[#211B20] hover:border-[#BA0057]'
+                        : 'bg-[#2B2028] text-[#DDBACB] border border-[#DDBACB]/20 hover:text-[#FFF9F7] hover:border-[#FF91BE]/45'
                     }`}
                   >
                     {tab.label}
@@ -127,20 +127,20 @@ export const FaqSection: React.FC = () => {
             <div
               className={`mt-8 p-6 rounded-2xl border transition-colors ${
                 isLight
-                  ? 'bg-[#FFFFFF] border-[#394638]/14 shadow-[0_8px_24px_rgba(34,36,32,0.05)]'
-                  : 'bg-[#212A21] border-[#A3AC96]/20'
+                  ? 'bg-[#FFFFFF] border-[#211B20]/14 shadow-[0_8px_24px_rgba(33,27,32,0.05)]'
+                  : 'bg-[#2B2028] border-[#DDBACB]/20'
               }`}
             >
               <p
                 className={`font-display text-lg font-bold leading-snug ${
-                  isLight ? 'text-[#222420]' : 'text-[#F7F5EE]'
+                  isLight ? 'text-[#211B20]' : 'text-[#FFF9F7]'
                 }`}
               >
                 Still have a specific question?
               </p>
               <p
                 className={`mt-1.5 text-xs sm:text-sm leading-relaxed ${
-                  isLight ? 'text-[#545A4F]' : 'text-[#A3AC96]'
+                  isLight ? 'text-[#67505D]' : 'text-[#DDBACB]'
                 }`}
               >
                 Message our stylists directly on WhatsApp or call us for instant slot &amp; bridal consultation details.
@@ -153,8 +153,8 @@ export const FaqSection: React.FC = () => {
                   rel="noopener noreferrer"
                   className={`inline-flex min-h-10 items-center justify-center gap-2 px-5 py-2.5 rounded-full font-semibold text-xs uppercase tracking-wider transition-colors focus-ring ${
                     isLight
-                      ? 'bg-[#737B4C] hover:bg-[#394638] text-[#FFFFFF]'
-                      : 'bg-[#737B4C] hover:bg-[#394638] text-[#FFFFFF] border border-[#B9A36A]/35'
+                      ? 'bg-[#BA0057] hover:bg-[#211B20] text-[#FFFFFF]'
+                      : 'bg-[#BA0057] hover:bg-[#211B20] text-[#FFFFFF] border border-[#FF91BE]/35'
                   }`}
                 >
                   <FaWhatsapp size={15} />
@@ -164,8 +164,8 @@ export const FaqSection: React.FC = () => {
                   href={BUSINESS_INFO.phoneHref}
                   className={`inline-flex min-h-10 items-center justify-center gap-2 px-5 py-2.5 rounded-full border font-semibold text-xs uppercase tracking-wider transition-colors focus-ring ${
                     isLight
-                      ? 'bg-[#ECE9DF] hover:bg-[#E1DDD0] text-[#394638] border-[#394638]/20'
-                      : 'bg-[#2B362B] hover:bg-[#394638] text-[#F7F5EE] border-[#A3AC96]/25'
+                      ? 'bg-[#F8E5EC] hover:bg-[#E1DDD0] text-[#211B20] border-[#211B20]/20'
+                      : 'bg-[#402A37] hover:bg-[#211B20] text-[#FFF9F7] border-[#DDBACB]/25'
                   }`}
                 >
                   <PhoneCall size={14} />
@@ -186,11 +186,11 @@ export const FaqSection: React.FC = () => {
                   className={`rounded-2xl border transition-all duration-300 ${
                     isOpen
                       ? isLight
-                        ? 'bg-[#FFFFFF] border-[#737B4C]/45 shadow-[0_12px_30px_-12px_rgba(57,70,56,0.14)]'
-                        : 'bg-[#212A21] border-[#B9A36A]/40 shadow-[0_12px_30px_-12px_rgba(0,0,0,0.55)]'
+                        ? 'bg-[#FFFFFF] border-[#BA0057]/45 shadow-[0_12px_30px_-12px_rgba(33,27,32,0.14)]'
+                        : 'bg-[#2B2028] border-[#FF91BE]/40 shadow-[0_12px_30px_-12px_rgba(0,0,0,0.55)]'
                       : isLight
-                      ? 'bg-[#FFFFFF]/80 border-[#394638]/12 hover:bg-[#FFFFFF] hover:border-[#737B4C]/30'
-                      : 'bg-[#212A21]/70 border-[#A3AC96]/16 hover:border-[#A3AC96]/32'
+                      ? 'bg-[#FFFFFF]/80 border-[#211B20]/12 hover:bg-[#FFFFFF] hover:border-[#BA0057]/30'
+                      : 'bg-[#2B2028]/70 border-[#DDBACB]/16 hover:border-[#DDBACB]/32'
                   }`}
                 >
                   <button
@@ -204,11 +204,11 @@ export const FaqSection: React.FC = () => {
                         className={`font-mono text-xs font-semibold pt-1 shrink-0 ${
                           isOpen
                             ? isLight
-                              ? 'text-[#737B4C]'
-                              : 'text-[#B9A36A]'
+                              ? 'text-[#BA0057]'
+                              : 'text-[#FF91BE]'
                             : isLight
-                            ? 'text-[#545A4F]/75'
-                            : 'text-[#A3AC96]/70'
+                            ? 'text-[#67505D]/75'
+                            : 'text-[#DDBACB]/70'
                         }`}
                       >
                         {num}
@@ -217,11 +217,11 @@ export const FaqSection: React.FC = () => {
                         className={`font-display text-base sm:text-lg font-semibold leading-snug transition-colors ${
                           isOpen
                             ? isLight
-                              ? 'text-[#222420]'
-                              : 'text-[#F7F5EE]'
+                              ? 'text-[#211B20]'
+                              : 'text-[#FFF9F7]'
                             : isLight
-                            ? 'text-[#222420]/90'
-                            : 'text-[#F7F5EE]/90'
+                            ? 'text-[#211B20]/90'
+                            : 'text-[#FFF9F7]/90'
                         }`}
                       >
                         {faq.question}
@@ -233,11 +233,11 @@ export const FaqSection: React.FC = () => {
                       className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
                         isOpen
                           ? isLight
-                            ? 'bg-[#737B4C] text-[#FFFFFF]'
-                            : 'bg-[#737B4C] text-[#FFFFFF] border border-[#B9A36A]/40'
+                            ? 'bg-[#BA0057] text-[#FFFFFF]'
+                            : 'bg-[#BA0057] text-[#FFFFFF] border border-[#FF91BE]/40'
                           : isLight
-                          ? 'bg-[#ECE9DF] text-[#394638]'
-                          : 'bg-[#2B362B] text-[#F7F5EE]'
+                          ? 'bg-[#F8E5EC] text-[#211B20]'
+                          : 'bg-[#402A37] text-[#FFF9F7]'
                       }`}
                     >
                       {isOpen ? <Minus size={15} /> : <Plus size={15} />}
@@ -253,7 +253,7 @@ export const FaqSection: React.FC = () => {
                     <div className="overflow-hidden">
                       <div
                         className={`px-5 sm:px-6 pb-5 sm:pb-6 pl-[3.25rem] sm:pl-[3.5rem] text-xs sm:text-sm leading-relaxed ${
-                          isLight ? 'text-[#545A4F]' : 'text-[#A3AC96]'
+                          isLight ? 'text-[#67505D]' : 'text-[#DDBACB]'
                         }`}
                       >
                         <p>{faq.answer}</p>

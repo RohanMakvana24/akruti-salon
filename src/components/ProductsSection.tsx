@@ -1,680 +1,252 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { buildProductWhatsAppUrl } from '../data/barbershopData';
-import { useElementInView, useTheme } from '../hooks/useActivity';
+import { akrutiProducts } from '../data/akrutiProducts';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight, Calendar, MousePointerClick, SprayCan } from 'lucide-react';
+import { DishOrbitCarousel } from './ui/dish-orbit-carousel';
+import {
+  ProductCategoryFilter,
+  buildProductWhatsAppUrl,
+} from '../data/barbershopData';
+import { useTheme } from '../hooks/useActivity';
 import { BlurRevealHeading } from './ui/blur-reveal-heading';
-import {
-  DEFAULT_PRODUCT_INDEX,
-  STUDIO_PRODUCTS,
-} from './products-3d/productCatalog';
-import {
-  computeFrameLayout,
-  EASE_FLIGHT_SCALE,
-  EASE_FLIGHT_X,
-  EASE_FLIGHT_Y,
-  FrameLayout,
-} from './products-3d/easing';
-import type {
-  HotspotFrameState,
-  ProductsStageEngine,
-} from './products-3d/ProductsStageEngine';
 
-const lineupLeft = Math.min(...STUDIO_PRODUCTS.map(({ box }) => box[0]));
-const lineupRight = Math.max(...STUDIO_PRODUCTS.map(({ box }) => box[1]));
+const CATEGORY_TABS: { id: ProductCategoryFilter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'hair', label: 'Hair Care' },
+  { id: 'styling', label: 'Styling' },
+  { id: 'skin', label: 'Skin & Glow' },
+];
+
+const WISHLIST_STORAGE_KEY = 'akruti-salon-product-wishlist';
+
+function readWishlist(): string[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(WISHLIST_STORAGE_KEY) ?? '[]');
+    return Array.isArray(saved)
+      ? [...new Set(saved.filter((id): id is string =>
+          typeof id === 'string' && akrutiProducts.some((product) => product.id === id)
+        ))]
+      : [];
+  } catch {
+    return [];
+  }
+}
 
 export const ProductsSection: React.FC = () => {
   const theme = useTheme();
   const isLight = theme === 'light';
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const glCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const ghostCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const hotspotRef = useRef<HTMLDivElement | null>(null);
-  const bagDotRef = useRef<HTMLButtonElement | null>(null);
-  const priceTextRef = useRef<HTMLSpanElement | null>(null);
-  const nameTextRef = useRef<HTMLSpanElement | null>(null);
-  const barBtnBgRef = useRef<HTMLSpanElement | null>(null);
-  const barPriceMaskRef = useRef<HTMLSpanElement | null>(null);
-  const barBtnLabelMaskRef = useRef<HTMLSpanElement | null>(null);
-  const barNameMaskRef = useRef<HTMLSpanElement | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<ProductCategoryFilter>('all');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [wishlistIds, setWishlistIds] = useState<string[]>([]);
 
-  const engineRef = useRef<ProductsStageEngine | null>(null);
-  const currentIndexRef = useRef<number>(DEFAULT_PRODUCT_INDEX);
-  const addedResetTimerRef = useRef<number | null>(null);
-  const reducedMotionRef = useRef(false);
-
-  const [revealed, setRevealed] = useState(false);
-  const [layout, setLayout] = useState<FrameLayout>(() => computeFrameLayout(1440, 820));
-  const [cursorStyle, setCursorStyle] = useState<'default' | 'pointer' | 'grab' | 'grabbing'>('default');
-  const [currentIndex, setCurrentIndex] = useState<number>(DEFAULT_PRODUCT_INDEX);
-  const [addedFeedback, setAddedFeedback] = useState(false);
-  const [bagItems, setBagItems] = useState<string[]>([]);
-  const [liveAnnouncement, setLiveAnnouncement] = useState('');
-
-  const showBottomBar = useCallback((initialDelay = 0) => {
-    const spans = [barPriceMaskRef.current, barBtnLabelMaskRef.current, barNameMaskRef.current];
-    const btnBg = barBtnBgRef.current;
-
-    if (reducedMotionRef.current) {
-      spans.forEach((el) => {
-        if (el) el.style.transform = 'translateY(0%)';
-      });
-      if (btnBg) btnBg.style.transform = 'scaleY(1)';
-      return;
-    }
-
-    if (btnBg) {
-      btnBg.getAnimations().forEach((a) => a.cancel());
-      btnBg.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], {
-        duration: 440,
-        delay: initialDelay,
-        easing: 'cubic-bezier(0.16, 0.84, 0.24, 1)',
-        fill: 'forwards',
-      });
-    }
-
-    spans.forEach((el, i) => {
-      if (!el) return;
-      el.getAnimations().forEach((a) => a.cancel());
-      el.animate([{ transform: 'translateY(115%)' }, { transform: 'translateY(0%)' }], {
-        duration: 560,
-        delay: initialDelay + 70 + 45 * i,
-        easing: 'cubic-bezier(0.16, 0.84, 0.24, 1)',
-        fill: 'forwards',
-      });
-    });
-  }, []);
-
-  // Reveal the bottom bar with the products, and keep it revealed if viewport toggles between desktop and mobile
   useEffect(() => {
-    if (revealed) {
-      showBottomBar(320);
-    }
-  }, [revealed, layout.isCompact, showBottomBar]);
-
-  const flyProductToBag = useCallback((productIndex: number) => {
-    const spec = STUDIO_PRODUCTS[productIndex];
-    if (!spec) return;
-
-    const entryLabel = `${spec.product.name} — ${spec.product.priceInr}`;
-
-    const commitBagArrival = () => {
-      setBagItems((prev) => [...prev, entryLabel]);
-      setLiveAnnouncement(`${spec.product.name} added to bag`);
-
-      const dot = bagDotRef.current;
-      if (dot && !reducedMotionRef.current) {
-        dot.getAnimations().forEach((a) => a.cancel());
-        dot.animate(
-          [
-            { transform: 'scale(1)' },
-            { transform: 'scale(1.32)', offset: 0.35 },
-            { transform: 'scale(0.94)', offset: 0.7 },
-            { transform: 'scale(1)' },
-          ],
-          {
-            duration: 620,
-            easing: 'ease-out',
-          }
-        );
+    setWishlistIds(readWishlist());
+    const syncWishlist = (event: StorageEvent) => {
+      if (event.key === WISHLIST_STORAGE_KEY || event.key === null) {
+        setWishlistIds(readWishlist());
       }
     };
+    window.addEventListener('storage', syncWishlist);
+    return () => window.removeEventListener('storage', syncWishlist);
+  }, []);
 
-    const engine = engineRef.current;
-    const dot = bagDotRef.current;
-
-    if (reducedMotionRef.current || !engine || !dot) {
-      commitBagArrival();
-      return;
-    }
-
-    const capture = engine.captureProductSnapshot(productIndex);
-    if (!capture) {
-      commitBagArrival();
-      return;
-    }
-
-    const dotRect = dot.getBoundingClientRect();
-    const startCx = capture.left + capture.width * 0.5;
-    const startCy = capture.top + capture.height * 0.5;
-    const endCx = dotRect.left + dotRect.width * 0.5;
-    const endCy = dotRect.top + dotRect.height * 0.5;
-
-    const dx = endCx - startCx;
-    const dy = endCy - startCy;
-    const arcHeight = Math.min(160, window.innerHeight * 0.16);
-    const maxSide = Math.max(capture.width, capture.height, 1);
-    const targetScale = Math.max(0.06, 20 / maxSide);
-
-    const flyCanvas = capture.canvas;
-    flyCanvas.style.position = 'fixed';
-    flyCanvas.style.left = `${capture.left}px`;
-    flyCanvas.style.top = `${capture.top}px`;
-    flyCanvas.style.width = `${capture.width}px`;
-    flyCanvas.style.height = `${capture.height}px`;
-    flyCanvas.style.pointerEvents = 'none';
-    flyCanvas.style.zIndex = '240';
-    flyCanvas.style.transformOrigin = '50% 50%';
-    document.body.appendChild(flyCanvas);
-
-    const duration = 1150;
-    const stepMs = 25;
-    const steps = Math.ceil(duration / stepMs);
-    const keyframes: Keyframe[] = [];
-
-    for (let i = 0; i <= steps; i++) {
-      const u = Math.min(1, i / steps);
-      const tx = dx * EASE_FLIGHT_X(u);
-      const lift = Math.sin(Math.PI * Math.min(1, 1.1 * u)) * arcHeight * (1 - u);
-      const ty = dy * EASE_FLIGHT_Y(u) - lift;
-      const sc = 1 + (targetScale - 1) * EASE_FLIGHT_SCALE(u);
-      const opacity = u > 0.86 ? Math.max(0, 1 - (u - 0.86) / 0.14) : 1;
-
-      keyframes.push({
-        offset: u,
-        transform: `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`,
-        opacity,
-      });
-    }
-
-    const anim = flyCanvas.animate(keyframes, {
-      duration,
-      easing: 'linear',
-      fill: 'forwards',
+  const toggleWishlist = useCallback((id: string) => {
+    setWishlistIds((current) => {
+      const next = current.includes(id)
+        ? current.filter((savedId) => savedId !== id)
+        : [...current, id];
+      try {
+        localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Keep the wishlist usable for this visit if storage is unavailable.
+      }
+      return next;
     });
-
-    anim.onfinish = () => {
-      flyCanvas.remove();
-      commitBagArrival();
-    };
   }, []);
 
-  const triggerAddedState = useCallback(() => {
-    setAddedFeedback(true);
-    if (addedResetTimerRef.current !== null) {
-      window.clearTimeout(addedResetTimerRef.current);
-    }
-    addedResetTimerRef.current = window.setTimeout(() => {
-      setAddedFeedback(false);
-    }, 1500);
-  }, []);
+  const visibleProducts = useMemo(
+    () => akrutiProducts.filter(p => selectedCategory === 'all' || p.category === selectedCategory),
+    [selectedCategory]
+  );
 
-  const handleAddCurrentToBag = useCallback(() => {
-    const idx = currentIndexRef.current;
-    flyProductToBag(idx);
-    triggerAddedState();
-  }, [flyProductToBag, triggerAddedState]);
+  const dishes = useMemo(
+    () =>
+      visibleProducts.map((product, index) => {
+        return {
+          id: product.id,
+          title: product.title,
+          subtitle: product.subtitle,
+          image: product.image,
+          alt: `${product.name}`,
+          eyebrow: `#${String(index + 1).padStart(2, '0')} · ${product.categoryLabel}`,
+          label: `${product.name}`,
+          chef: product.categoryLabel,
+          kitchen: product.finish,
+          description: product.description,
+          ingredients: product.benefits,
+          accent: product.accent,
+        };
+      }),
+    [visibleProducts]
+  );
 
-  const handleOpenWhatsAppBag = useCallback(() => {
+  const activeProduct = visibleProducts[activeIndex] ?? visibleProducts[0];
+
+  const enquire = (name: string) => {
+    window.open(buildProductWhatsAppUrl([name]), '_blank', 'noopener,noreferrer');
+  };
+
+  const scrollToGallery = useCallback(() => {
     if (typeof window === 'undefined') return;
-    const fallbackItem = STUDIO_PRODUCTS[currentIndexRef.current];
-    const itemsToSend =
-      bagItems.length > 0
-        ? bagItems
-        : fallbackItem
-          ? [`${fallbackItem.product.name} — ${fallbackItem.product.priceInr}`]
-          : [];
-    const url = buildProductWhatsAppUrl(itemsToSend);
-    const link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.click();
-  }, [bagItems]);
-
-  const nearby = useElementInView(stageRef, { once: true, rootMargin: '900px' });
-  // Reserve the correct stage height before the deferred renderer measures it.
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage || nearby) return;
-    const measure = () => setLayout(computeFrameLayout(stage.clientWidth, stage.clientHeight));
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, [nearby]);
-
-  const [engineModule, setEngineModule] = useState<typeof import('./products-3d/ProductsStageEngine')>();
-  useEffect(() => {
-    if (nearby) void import('./products-3d/ProductsStageEngine').then(setEngineModule);
-  }, [nearby]);
-
-  useEffect(() => {
-    reducedMotionRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const container = stageRef.current;
-    const glCanvas = glCanvasRef.current;
-    const ghostCanvas = ghostCanvasRef.current;
-    if (!engineModule || !container || !glCanvas || !ghostCanvas) return;
-
-    const engine = new engineModule.ProductsStageEngine(container, glCanvas, ghostCanvas, {
-      onReady: () => {
-        // Products stay hidden until the section scrolls into view
-      },
-      onReveal: () => {
-        setRevealed(true);
-      },
-      onLayoutChange: (nextLayout) => {
-        setLayout(nextLayout);
-      },
-      onCurrentProductChange: (nextIndex) => {
-        currentIndexRef.current = nextIndex;
-        setCurrentIndex(nextIndex);
-      },
-      onModeChange: () => {
-        // Direct product lineup stays active continuously
-      },
-      onHotspotFrame: (hs: HotspotFrameState) => {
-        const el = hotspotRef.current;
-        if (!el) return;
-        if (hs.visible) {
-          el.style.transform = `translate3d(${hs.x.toFixed(1)}px, ${hs.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
-          el.style.opacity = '1';
-        } else {
-          el.style.transform = `translate3d(${hs.x.toFixed(1)}px, ${hs.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
-          el.style.opacity = '0';
-        }
-      },
-      onEditWorldOffset: () => {
-        // No secondary editorial overlay
-      },
-      onScene2ProductClick: (idx) => {
-        flyProductToBag(idx);
-        triggerAddedState();
-      },
-      onCursorChange: (c) => {
-        setCursorStyle(c);
-      },
-    });
-
-    engineRef.current = engine;
-
-    return () => {
-      if (addedResetTimerRef.current !== null) window.clearTimeout(addedResetTimerRef.current);
-      engine.dispose();
-      engineRef.current = null;
-    };
-  }, [engineModule, flyProductToBag, triggerAddedState]);
-
-  // Soft fade-and-rise of the name and price whenever the selected product changes
-  const lastAnimatedIndexRef = useRef(currentIndex);
-  useEffect(() => {
-    if (lastAnimatedIndexRef.current === currentIndex) return;
-    lastAnimatedIndexRef.current = currentIndex;
-    if (reducedMotionRef.current) return;
-    [nameTextRef.current, priceTextRef.current].forEach((el) => {
-      if (!el) return;
-      el.getAnimations().forEach((a) => a.cancel());
-      el.animate(
-        [
-          { opacity: 0, transform: 'translateY(0.35em)' },
-          { opacity: 1, transform: 'translateY(0)' },
-        ],
-        { duration: 420, easing: 'cubic-bezier(0.16, 0.84, 0.24, 1)' }
-      );
-    });
-  }, [currentIndex]);
-
-  const currentSpec = STUDIO_PRODUCTS[currentIndex];
-  const u = layout.u;
-  const fu = layout.fu;
-  const isCompact = layout.isCompact;
-
-  const hotspotSize = Math.max(30, Math.round(42 * fu));
-  const bagCount = bagItems.length;
-  const progressRatio = STUDIO_PRODUCTS.length > 1 ? currentIndex / (STUDIO_PRODUCTS.length - 1) : 0;
-  const desktopTrackW = (lineupRight - lineupLeft) * layout.s;
-  // The desktop marker sits directly under the selected product
-  const desktopSegW = (currentSpec.box[1] - currentSpec.box[0]) * layout.s;
-  const desktopSegX = (currentSpec.box[0] - lineupLeft) * layout.s;
-
-  const bgColor = isLight ? '#F7F5EE' : '#181F18';
+    document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
 
   return (
     <section
       id="products"
-      aria-labelledby="products-heading"
-      className={`relative w-full overflow-hidden border-b transition-colors duration-300 ${
-        isLight
-          ? 'border-[#A3AC96]/45 text-[#222420]'
-          : 'border-[#A3AC96]/20 text-[#F7F5EE]'
-      }`}
-      style={{ backgroundColor: bgColor }}
+      className="relative bg-[var(--color-background)] py-16 text-[var(--color-foreground)] sm:py-20"
     >
-      <div
-        ref={stageRef}
-        className="relative w-full overflow-hidden select-none [font-family:'Plus_Jakarta_Sans',sans-serif] antialiased transition-colors duration-300"
-        style={{
-          height: isCompact ? 'max(720px, 100svh)' : 'clamp(660px, 92svh, 920px)',
-          backgroundColor: bgColor,
-        }}
-      >
-        {/* Screen-reader live region for bag announcements */}
-        <span className="sr-only" aria-live="polite">
-          {liveAnnouncement}
-        </span>
-
-        {/* Real-time WebGL 3D Studio Canvas */}
-        <canvas
-          ref={glCanvasRef}
-          aria-label="Nita’s Salon hair and skin care collection"
-          className={`absolute inset-0 h-full w-full touch-pan-y transition-opacity duration-[900ms] ease-out ${
-            revealed ? 'opacity-100' : 'opacity-0'
-          }`}
-          style={{ cursor: cursorStyle }}
-        />
-
-        {/* Hidden ghost canvas ref kept for engine compatibility */}
-        <canvas
-          ref={ghostCanvasRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[2] h-full w-full opacity-0"
-        />
-
-        {/* Section Header matching Nita’s Salon's other sections (.site-container + eyebrow + BlurRevealHeading) */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] pt-10 sm:pt-12 md:pt-14">
-          <div className="site-container flex items-start justify-between gap-4">
-            <div>
-              <div className="mb-3 inline-flex items-center gap-2.5">
-                <span className={`h-[1px] w-7 ${isLight ? 'bg-[#79543C]' : 'bg-[#B9A36A]'}`} />
-                <p
-                  className={`font-mono text-xs uppercase tracking-[0.26em] ${
-                    isLight ? 'text-[#79543C]' : 'text-[#B9A36A]'
-                  }`}
-                >
-                  SALON ESSENTIALS · RAJKOT, GUJARAT
-                </p>
-              </div>
-              <BlurRevealHeading
-                id="products-heading"
-                className={`font-display text-4xl uppercase leading-none tracking-[-0.01em] sm:text-5xl md:text-[3.5rem] ${
-                  isLight ? 'text-[#222420]' : 'text-[#F7F5EE]'
+      <div className="site-container relative z-10">
+        <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <div className="mb-3 inline-flex items-center gap-2.5">
+              <span className={`h-[1px] w-7 ${isLight ? 'bg-[#BA0057]' : 'bg-[#FFC6DC]'}`} />
+              <p
+                className={`font-mono text-xs uppercase tracking-[0.26em] ${
+                  isLight ? 'text-[#BA0057]' : 'text-[#FFC6DC]'
                 }`}
-                segments={[
-                  { text: 'OUR' },
-                  { text: 'PRODUCTS', className: isLight ? 'text-[#737B4C]' : 'text-[#B9A36A]' },
-                ]}
-              />
+              >
+                SALON ESSENTIALS · RAJKOT, GUJARAT
+              </p>
+            </div>
+            <BlurRevealHeading
+              id="products-heading"
+              className={`font-display text-4xl uppercase leading-none tracking-[-0.01em] sm:text-5xl md:text-[3.5rem] ${
+                isLight ? 'text-[#BA0057]' : 'text-[#F5F6F7]'
+              }`}
+              segments={[
+                { text: 'OUR' },
+                { text: 'PRODUCTS', className: isLight ? 'text-[#BA0057]' : 'text-[#FFC6DC]' },
+              ]}
+            />
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--color-muted-foreground)]">
+              Preview Akruti’s hair and skin care concepts. Ask the salon about pricing and availability.
+            </p>
+          </div>
+
+          <div className="flex flex-col items-start gap-4 lg:items-end">
+            <div
+              role="tablist"
+              aria-label="Filter salon products by category"
+              className="grid w-full grid-cols-2 items-center gap-1.5 rounded-2xl bg-[var(--color-card)] p-1.5 sm:inline-flex sm:w-auto sm:rounded-full"
+            >
+              {CATEGORY_TABS.map((tab) => {
+                const isActive = selectedCategory === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    role="tab"
+                    aria-selected={isActive}
+                    type="button"
+                    onClick={() => { setSelectedCategory(tab.id); setActiveIndex(0); }}
+                    className={`cursor-pointer rounded-xl px-3 py-2.5 text-center text-[11px] font-semibold tracking-[0.03em] transition-all focus-ring sm:rounded-full sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.06em] ${
+                      isActive
+                        ? 'bg-[#BA0057] text-[#F8F6F2] border border-white/15 shadow-[0_4px_16px_rgba(186,0,87,0.28)]'
+                        : 'text-[var(--color-muted-foreground)] hover:bg-[var(--color-muted)] hover:text-[var(--color-foreground)]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Minimal Bag Flight Target Dot (grows into counter when items are added, opens WhatsApp order on click) */}
-            <button
-              ref={bagDotRef}
-              type="button"
-              onClick={handleOpenWhatsAppBag}
-              aria-label={
-                bagCount > 0
-                  ? `Order ${bagCount} selected ${bagCount === 1 ? 'product' : 'products'} on WhatsApp`
-                  : 'Order selected product on WhatsApp'
-              }
-              title={bagCount > 0 ? `Order ${bagCount} item(s) on WhatsApp` : 'Order on WhatsApp'}
-              className={`pointer-events-auto relative mt-2 flex cursor-pointer items-center justify-center rounded-full transition-all duration-[550ms] [transition-timing-function:cubic-bezier(0.2,0.8,0.2,1)] focus-visible:outline-2 focus-visible:outline-offset-4 ${
-                isLight
-                  ? 'bg-[#222420] text-[#FFFFFF] focus-visible:outline-[#222420]'
-                  : 'bg-[#F7F5EE] text-[#181F18] focus-visible:outline-[#F7F5EE]'
+            <p
+              className={`inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] ${
+                isLight ? 'text-[#BA0057]' : 'text-[#FFC6DC]'
               }`}
-              style={{
-                width:
-                  bagCount > 0
-                    ? `${Math.max(24, Math.round(26 * u))}px`
-                    : `${Math.max(10, Math.round(11 * u))}px`,
-                height:
-                  bagCount > 0
-                    ? `${Math.max(24, Math.round(26 * u))}px`
-                    : `${Math.max(10, Math.round(11 * u))}px`,
-              }}
             >
-              <span
-                className={`font-medium leading-none transition-opacity duration-300 delay-150 ${
-                  bagCount > 0 ? 'opacity-100' : 'opacity-0'
-                }`}
-                style={{ fontSize: `${Math.max(11, Math.round(12 * u))}px` }}
-              >
-                {bagCount > 0 ? bagCount : ''}
-              </span>
-            </button>
+              <MousePointerClick className="h-3.5 w-3.5" aria-hidden="true" />
+              Swipe or tap to browse
+            </p>
           </div>
         </div>
 
-        {/* Black "+" Product Hotspot */}
-        <div
-          ref={hotspotRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-[3] flex items-center justify-center rounded-full bg-[#141210] opacity-0 transition-opacity duration-[380ms] ease-out"
-          style={{
-            width: `${hotspotSize}px`,
-            height: `${hotspotSize}px`,
-            transform: 'translate3d(-999px, -999px, 0) translate(-50%, -50%)',
-          }}
-        >
-          <span className="absolute h-[1.5px] w-[34%] bg-[#FFFFFF]" />
-          <span className="absolute h-[34%] w-[1.5px] bg-[#FFFFFF]" />
-        </div>
-
-        {/* Bottom Product Bar & Progress Hairline */}
-        <div
-          className="pointer-events-none absolute bottom-0 z-[4]"
+        <DishOrbitCarousel
+          key={selectedCategory}
+          dishes={dishes}
+          wishlistIds={wishlistIds}
+          onToggleWishlist={toggleWishlist}
+          loop={false}
+          scrollWithPage={false}
+          height="clamp(500px, 49vw, 680px)"
+          stickyTop="var(--salon-header-h)"
           style={
-            isCompact
-              ? {
-                  left: '20px',
-                  right: '20px',
-                  paddingBottom: 'max(18px, env(safe-area-inset-bottom))',
-                }
-              : {
-                  left: `${layout.frameX + lineupLeft * layout.s}px`,
-                  width: `${desktopTrackW}px`,
-                  height: `${Math.max(76, Math.round(102 * u))}px`,
-                }
+            {
+              '--dsh-surface': 'var(--color-background)',
+              '--dsh-fg': 'var(--color-foreground)',
+              '--dsh-muted': 'var(--color-muted-foreground)',
+              '--dsh-ring': 'var(--color-primary)',
+            } as React.CSSProperties
           }
-        >
-          {isCompact ? (
-            /* Mobile / Portrait 2-Row Grid Bottom Bar */
-            <div className="pointer-events-auto flex flex-col gap-[14px]">
-              <div className="flex min-h-[52px] items-end justify-between gap-4">
-                {/* Animated Product Name (Left on mobile) */}
-                <div className="min-w-0 overflow-hidden pb-[0.08em]">
-                  <span
-                    ref={barNameMaskRef}
-                    className={`relative block text-[20px] leading-[1.3] [font-family:'Lora',Georgia,serif] ${
-                      isLight ? 'text-[#222420]' : 'text-[#F7F5EE]'
-                    }`}
-                    style={{ transform: 'translateY(115%)' }}
-                  >
-                    <span ref={nameTextRef} className="inline-block">
-                      {currentSpec.product.name}
-                    </span>
-                  </span>
-                </div>
+          itemNoun="product"
+          ariaLabel="Akruti Salon product collection"
+          primaryActionLabel="View gallery"
+          secondaryActionLabel="Ask on WhatsApp"
+          overviewLabel="Overview"
+          detailsLabel="Benefits"
+          onPlay={scrollToGallery}
+          onOrder={(dish) => enquire(dish.title + ' ' + dish.subtitle)}
+          onMenu={() => document.getElementById('products-heading')?.scrollIntoView({ block: 'center' })}
+          onChange={(index) => setActiveIndex(index)}
+        />
 
-                {/* Price (Right on mobile) */}
-                <div className="shrink-0 overflow-hidden pb-[0.08em]">
-                  <span
-                    ref={barPriceMaskRef}
-                    className={`block text-[20px] tabular-nums [font-family:'Lora',Georgia,serif] ${
-                      isLight ? 'text-[#222420]' : 'text-[#F7F5EE]'
-                    }`}
-                    style={{ transform: 'translateY(115%)' }}
-                  >
-                    <span ref={priceTextRef} className="inline-block">{currentSpec.product.priceInr}</span>
-                  </span>
-                </div>
-              </div>
-
-              {/* Full-width Add to Bag Button */}
-              <button
-                type="button"
-                onClick={handleAddCurrentToBag}
-                className={`group relative h-[46px] w-full cursor-pointer overflow-hidden text-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                  isLight ? 'focus-visible:outline-[#222420]' : 'focus-visible:outline-[#B9A36A]'
-                }`}
-              >
-                <span
-                  ref={barBtnBgRef}
-                  aria-hidden="true"
-                  className={`absolute inset-0 origin-bottom transition-colors duration-200 ${
-                    isLight
-                      ? 'bg-[#222420] group-hover:bg-[#141210]'
-                      : 'bg-[#737B4C] group-hover:bg-[#5E653D]'
-                  }`}
-                  style={{ transform: 'scaleY(0)' }}
-                />
-                <span
-                  ref={barBtnLabelMaskRef}
-                  className="relative z-10 flex h-full w-full items-center justify-center overflow-hidden text-[15px] font-medium"
-                  style={{ transform: 'translateY(115%)' }}
-                >
-                  <span
-                    className={`block transition-all duration-[420ms] [transition-timing-function:cubic-bezier(0.16,0.84,0.24,1)] ${
-                      addedFeedback ? '-translate-y-[115%] opacity-0' : 'translate-y-0 opacity-100'
-                    }`}
-                  >
-                    Add to bag
-                  </span>
-                  <span
-                    aria-hidden={!addedFeedback}
-                    className={`absolute inset-0 flex items-center justify-center transition-all duration-[420ms] [transition-timing-function:cubic-bezier(0.16,0.84,0.24,1)] ${
-                      addedFeedback ? 'translate-y-0 opacity-100' : 'translate-y-[115%] opacity-0'
-                    }`}
-                  >
-                    Added
-                  </span>
-                </span>
-              </button>
-
-              {/* Mobile Progress Hairline */}
+        {/* Bottom Featured & Booking Strip */}
+        <div className="mt-10 flex flex-col justify-between gap-6 rounded-2xl bg-[var(--color-card)] p-6 shadow-sm sm:mt-12 sm:p-8 lg:flex-row lg:items-center">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3">
               <div
-                className={`relative mt-[4px] h-[1px] w-full ${
-                  isLight ? 'bg-[#222420]/[0.24]' : 'bg-[#F7F5EE]/[0.22]'
+                className={`flex h-12 w-12 items-center justify-center rounded-full ${
+                  isLight ? 'bg-[#BA0057]/10 text-[#BA0057]' : 'bg-white/10 text-[#FFC6DC]'
                 }`}
               >
-                <span
-                  aria-hidden="true"
-                  className={`absolute -top-[0.5px] left-0 h-[2px] w-[30%] transition-transform duration-[600ms] [transition-timing-function:cubic-bezier(0.22,0.8,0.2,1)] ${
-                    isLight ? 'bg-[#222420]' : 'bg-[#B9A36A]'
+                <SprayCan className="h-5 w-5" />
+              </div>
+              <div>
+                <p
+                  className={`text-[10px] uppercase tracking-[0.2em] ${
+                    isLight ? 'text-[#BA0057]' : 'text-[#FFC6DC]'
                   }`}
-                  style={{
-                    transform: `translateX(${(progressRatio * 233.33).toFixed(2)}%)`,
-                  }}
-                />
+                >
+                  Featured · {activeProduct?.categoryLabel ?? 'Signature collection'}
+                </p>
+                <p className="mt-1 text-lg font-semibold text-[var(--color-foreground)]">
+                  {activeProduct?.name ?? 'Signature collection'}
+                  {activeProduct ? (
+                    <span className="ml-2 font-mono text-sm font-normal text-[var(--color-muted-foreground)]">
+                      Collection preview
+                    </span>
+                  ) : null}
+                </p>
               </div>
             </div>
-          ) : (
-            /* Desktop / Landscape Calibrated Bottom Bar */
-            <>
-              <div
-                className="pointer-events-auto flex items-center"
-                style={{
-                  marginTop: `${Math.round(8 * u)}px`,
-                  height: `${Math.max(34, Math.round(40 * u))}px`,
-                }}
-              >
-                {/* Price Mask */}
-                <div
-                  className="shrink-0 overflow-hidden pb-[0.08em]"
-                  style={{ width: `${Math.max(88, Math.round(118 * u))}px` }}
-                >
-                  <span
-                    ref={barPriceMaskRef}
-                    className={`block leading-none tabular-nums [font-family:'Lora',Georgia,serif] ${
-                      isLight ? 'text-[#222420]' : 'text-[#F7F5EE]'
-                    }`}
-                    style={{
-                      fontSize: `${Math.max(18, Math.round(23.5 * u))}px`,
-                      transform: 'translateY(115%)',
-                    }}
-                  >
-                    <span ref={priceTextRef} className="inline-block">{currentSpec.product.priceInr}</span>
-                  </span>
-                </div>
+          </div>
 
-                {/* Add to Bag Button */}
-                <button
-                  type="button"
-                  onClick={handleAddCurrentToBag}
-                  className={`group relative shrink-0 cursor-pointer overflow-hidden text-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                    isLight ? 'focus-visible:outline-[#222420]' : 'focus-visible:outline-[#B9A36A]'
-                  }`}
-                  style={{
-                    width: `${Math.max(140, Math.round(180 * u))}px`,
-                    height: `${Math.max(32, Math.round(38 * u))}px`,
-                  }}
-                >
-                  <span
-                    ref={barBtnBgRef}
-                    aria-hidden="true"
-                    className={`absolute inset-0 origin-bottom transition-colors duration-200 ${
-                      isLight
-                        ? 'bg-[#222420] group-hover:bg-[#141210]'
-                        : 'bg-[#737B4C] group-hover:bg-[#5E653D]'
-                    }`}
-                    style={{ transform: 'scaleY(0)' }}
-                  />
-                  <span
-                    ref={barBtnLabelMaskRef}
-                    className="relative z-10 flex h-full w-full items-center justify-center overflow-hidden font-medium"
-                    style={{
-                      fontSize: `${Math.max(12, Math.round(15.6 * u))}px`,
-                      transform: 'translateY(115%)',
-                    }}
-                  >
-                    <span
-                      className={`block whitespace-nowrap transition-all duration-[420ms] [transition-timing-function:cubic-bezier(0.16,0.84,0.24,1)] ${
-                        addedFeedback ? '-translate-y-[115%] opacity-0' : 'translate-y-0 opacity-100'
-                      }`}
-                    >
-                      Add to bag
-                    </span>
-                    <span
-                      aria-hidden={!addedFeedback}
-                      className={`absolute inset-0 flex items-center justify-center whitespace-nowrap transition-all duration-[420ms] [transition-timing-function:cubic-bezier(0.16,0.84,0.24,1)] ${
-                        addedFeedback ? 'translate-y-0 opacity-100' : 'translate-y-[115%] opacity-0'
-                      }`}
-                    >
-                      Added
-                    </span>
-                  </span>
-                </button>
-
-                {/* Per-character Re-typing Product Name (Right-aligned) */}
-                <div className="ml-auto overflow-hidden pb-[0.08em] text-right">
-                  <span
-                    ref={barNameMaskRef}
-                    className={`relative block leading-[1.3] [font-family:'Lora',Georgia,serif] ${
-                      isLight ? 'text-[#222420]' : 'text-[#F7F5EE]'
-                    }`}
-                    style={{
-                      fontSize: `${Math.max(17, Math.round(22 * u))}px`,
-                      height: '1.3em',
-                      transform: 'translateY(115%)',
-                    }}
-                  >
-                    <span ref={nameTextRef} className="inline-block">
-                      {currentSpec.product.name}
-                    </span>
-                  </span>
-                </div>
-              </div>
-
-              {/* Desktop Progress Hairline */}
-              <div
-                className={`pointer-events-none absolute inset-x-0 h-[1px] ${
-                  isLight ? 'bg-[#222420]/[0.24]' : 'bg-[#F7F5EE]/[0.22]'
-                }`}
-                style={{ top: `${Math.max(58, Math.round(73 * u))}px` }}
-              >
-                <div aria-hidden="true" className="relative h-full w-full">
-                  <span
-                    className={`absolute -top-[0.5px] left-0 h-[2px] transition-[transform,width] duration-[600ms] [transition-timing-function:cubic-bezier(0.22,0.8,0.2,1)] ${
-                      isLight ? 'bg-[#222420]' : 'bg-[#B9A36A]'
-                    }`}
-                    style={{
-                      width: `${desktopSegW}px`,
-                      transform: `translateX(${desktopSegX}px)`,
-                    }}
-                  />
-                </div>
-              </div>
-            </>
-          )}
+          <a
+            href={buildProductWhatsAppUrl([activeProduct.name])}
+            target="_blank"
+            rel="noreferrer"
+            className={`inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-xs font-bold uppercase tracking-[0.08em] text-[#F8F6F2] transition-all focus-ring sm:rounded-full ${
+              isLight
+                ? 'bg-[#BA0057] hover:bg-[#900043] shadow-[0_8px_24px_rgba(186,0,87,0.24)]'
+                : 'bg-[#BA0057] hover:bg-[#900043] border border-white/20 shadow-[0_8px_24px_rgba(0,0,0,0.4)]'
+            }`}
+          >
+            <Calendar className="w-4 h-4 shrink-0" />
+            <span className="truncate">Chat on WhatsApp</span>
+            <ArrowUpRight className="w-4 h-4 shrink-0" />
+          </a>
         </div>
       </div>
     </section>

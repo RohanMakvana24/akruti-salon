@@ -8,9 +8,9 @@
   overflow: hidden;
   cursor: pointer;
   user-select: none;
-  color: #f7e8be;
+  color: #F8E5EC;
   background:
-    radial-gradient(ellipse at center, #334938 0%, #172e25 47%, #081813 100%);
+    radial-gradient(ellipse at center, #402A37 0%, #211B20 47%, #191419 100%);
 }
 
 .strands {
@@ -36,9 +36,9 @@
   width: 36%;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid #e7cc8f40;
-  background: radial-gradient(circle at 40% 32%, #fce5ac1c, transparent 65%);
-  box-shadow: 0 0 65px #e8bb6514, inset 0 0 24px #fff2cd0a;
+  border: 1px solid #FFC7DE40;
+  background: radial-gradient(circle at 40% 32%, #FFC7DE1c, transparent 65%);
+  box-shadow: 0 0 65px #FF91BE14, inset 0 0 24px #F8E5EC0a;
   animation: bloom 1s cubic-bezier(.2,.8,.25,1) both;
 }
 
@@ -46,7 +46,7 @@
   position: absolute;
   inset: -1px;
   border-radius: 50%;
-  background: conic-gradient(transparent 20%, #d2b577 86%, #fff7d8);
+  background: conic-gradient(transparent 20%, #FF91BE 86%, #FFF9F7);
   mask: radial-gradient(closest-side, transparent calc(100% - 1.5px), black calc(100% - 1px));
   animation: turn 1.7s linear infinite;
 }
@@ -55,7 +55,7 @@
   content: '';
   position: absolute;
   inset: -1px;
-  background: radial-gradient(circle at 50% 5px, #fffce2 1px, #fdd08099 3px, transparent 6px);
+  background: radial-gradient(circle at 50% 5px, #FFF9F7 1px, #FF91BE99 3px, transparent 6px);
   animation: turn 1.7s linear infinite;
 }
 
@@ -63,8 +63,8 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1px solid #ffe7aa99;
-  box-shadow: 0 0 18px #ffd38250, inset 0 0 25px #ffc65940;
+  border: 1px solid #FFC7DE99;
+  box-shadow: 0 0 18px #FF91BE50, inset 0 0 25px #FF91BE40;
   animation: ripple 1.55s ease-out infinite both;
 }
 
@@ -83,8 +83,8 @@
   width: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #fff2c4;
-  box-shadow: 0 0 5px #ffda85, 0 0 12px #e7a440;
+  background: #FFF9F7;
+  box-shadow: 0 0 5px #FF91BE, 0 0 12px #E6006C;
 }
 
 .spark:nth-child(5n)::after {
@@ -109,7 +109,6 @@
   overflow: hidden;
 }
 
-/* Both crops use the original transparent 2172 × 724 brand lockup. */
 .signature img {
   position: absolute;
   max-width: none;
@@ -121,24 +120,18 @@
   aspect-ratio: 1;
 }
 
-.emblem img {
-  width: 866%;
-  left: -137%;
-  top: -94%;
+.emblem img, .wordmark img {
+  width: 100%;
+  inset: 0;
+  height: 100%;
+  object-fit: contain;
 }
 
 .wordmark {
-  margin-top: 8%;
-  width: 100%;
-  aspect-ratio: 8.5;
+  margin-top: 6%;
+  width: 78%;
+  aspect-ratio: 1921 / 819;
   animation: unveil 1s .18s cubic-bezier(.3,.7,.2,1) both;
-}
-
-.wordmark img {
-  width: 182%;
-  top: -204%;
-  left: -53.5%;
-  filter: brightness(0) invert(96%) sepia(8%);
 }
 
 .signature p, .skip {
@@ -149,7 +142,7 @@
 
 .signature p {
   margin-top: 5%;
-  color: #e1c995;
+  color: #FFC7DE;
   animation: rise .65s .56s both;
 }
 
@@ -158,7 +151,7 @@
   bottom: max(18px, env(safe-area-inset-bottom));
   padding: 14px;
   cursor: pointer;
-  color: #e1d9c4;
+  color: #F8E5EC;
   letter-spacing: .18em;
 }
 

@@ -1,0 +1,104 @@
+/* Lightweight page-turn for the phone lookbook reader (no WebGL). */
+.lb-page {
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
+}
+
+/* Book feel: a soft spine shadow and a few page edges peeking out on the right */
+.lb-page--book::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 16px;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(33, 27, 32, 0.22), rgba(33, 27, 32, 0.06) 45%, transparent);
+  border-radius: 2px 0 0 2px;
+  z-index: 3;
+}
+.lb-page--book > canvas:first-child {
+  box-shadow:
+    2px 1px 0 -0.5px #F4EEE8,
+    3px 1px 0 0 rgba(33, 27, 32, 0.08),
+    5px 2px 0 -0.5px #EEE6DE,
+    6px 2px 0 0 rgba(33, 27, 32, 0.08),
+    8px 3px 0 -0.5px #E7DED5,
+    9px 3px 0 0 rgba(33, 27, 32, 0.1),
+    0 24px 48px -18px rgba(33, 27, 32, 0.45);
+}
+html[data-theme='dark'] .lb-page--book > canvas:first-child {
+  box-shadow:
+    2px 1px 0 -0.5px #D9D0C8,
+    5px 2px 0 -0.5px #C9BFB6,
+    8px 3px 0 -0.5px #B8AEA5,
+    0 24px 48px -18px rgba(0, 0, 0, 0.7);
+}
+
+/* Shadow the turning leaf casts on the page below */
+.lb-cast {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+  background: linear-gradient(to right, rgba(33, 27, 32, 0.55), rgba(33, 27, 32, 0.12) 55%, transparent 85%);
+}
+
+.lb-leaf {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  transform-origin: 0% 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  will-change: transform;
+}
+.lb-leaf__front,
+.lb-leaf__back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 0 2px 2px 0;
+}
+.lb-leaf__front {
+  display: block;
+  box-shadow: 0 10px 30px -12px rgba(33, 27, 32, 0.45);
+}
+/* Front shading darkens toward the spine as the page lifts */
+.lb-leaf::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.18), transparent 30%, rgba(33, 27, 32, 0.12));
+}
+/* Paper back of the page */
+.lb-leaf__back {
+  transform: rotateY(180deg);
+  background:
+    linear-gradient(to left, rgba(33, 27, 32, 0.16), transparent 22%),
+    repeating-linear-gradient(0deg, rgba(120, 100, 80, 0.035) 0 1px, transparent 1px 4px),
+    #F3EDE6;
+  box-shadow: inset 0 0 0 1px rgba(33, 27, 32, 0.08);
+}
+
+/* Inside of the cover (endpaper) when the cover swings open */
+.lb-leaf[data-kind='cover'] .lb-leaf__back {
+  background:
+    linear-gradient(to left, rgba(0, 0, 0, 0.28), transparent 18%),
+    radial-gradient(circle at 25% 25%, rgba(255, 214, 160, 0.16) 0 2px, transparent 3px) 0 0 / 22px 22px,
+    radial-gradient(circle at 75% 75%, rgba(255, 214, 160, 0.12) 0 2px, transparent 3px) 0 0 / 22px 22px,
+    linear-gradient(160deg, #5A1A2C, #3E1020);
+  box-shadow: inset 0 0 0 6px rgba(255, 214, 160, 0.14), inset 0 0 0 7px rgba(0, 0, 0, 0.2);
+}
+
+.lb-page { transform-origin: 50% 50%; will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-page { will-change: auto; }
+}

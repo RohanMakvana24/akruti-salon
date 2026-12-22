@@ -1,4 +1,5 @@
-import { SUPPLIED_GOOGLE_REVIEWS } from './googleReviews';
+import { AKRUTI_SERVICES } from './akrutiServices';
+import { REVIEW_EXCERPTS } from './googleReviews';
 
 export interface BusinessContactInfo {
   name: string;
@@ -12,6 +13,8 @@ export interface BusinessContactInfo {
   fullAddress: string;
   neighborhood: string;
   phoneDisplay: string;
+  email: string;
+  hours: string;
   phoneHref: string;
   bookingUrl: string;
   instagramUrl: string;
@@ -83,31 +86,33 @@ export interface GallerySlotItem {
 }
 
 export const BUSINESS_INFO: BusinessContactInfo = {
-  name: 'Nita’s Salon',
-  shortName: 'NITA’S SALON',
-  descriptor: 'FOR LADIES',
-  streetAddress: 'Nita’s Building, Kotecha Cir, nr. hotel KK international, Near Kotecha Chowk, Kailash Nagar',
+  name: 'Akruti Salon & Academy',
+  shortName: 'AKRUTI SALON & ACADEMY',
+  descriptor: 'SALON & ACADEMY',
+  streetAddress: 'E-212, Street No. 2, Ravi Ratna Park, University Road, near Indira Circle, Golden Park',
   locality: 'Rajkot',
   region: 'Gujarat',
-  postalCode: '360007',
+  postalCode: '360005',
   country: 'India',
   fullAddress:
-    'Nita’s Building, Kotecha Cir, nr. hotel KK international, Near Kotecha Chowk, Kailash Nagar, Rajkot, Gujarat 360007',
-  neighborhood: 'Kotecha Chowk · Kailash Nagar, Rajkot',
-  phoneDisplay: '+91 99799 97340',
-  phoneHref: 'tel:+919979997340',
-  bookingUrl: 'https://wa.me/919979997340',
-  instagramUrl: 'https://www.instagram.com/nitasalon_official/?hl=en',
-  instagramHandle: '@nitasalon_official',
+    'E-212, Street No. 2, Ravi Ratna Park, University Road, near Indira Circle, Golden Park, Rajkot, Gujarat 360005',
+  neighborhood: 'Indira Circle · Golden Park, Rajkot',
+  phoneDisplay: '+91 96381 32011',
+  email: 'akrutipatel111144@gmail.com',
+  hours: 'Mon–Sat 10 AM – 7 PM · Sun 10 AM – 6 PM',
+  phoneHref: 'tel:+919638132011',
+  bookingUrl: 'https://wa.me/919638132011',
+  instagramUrl: 'https://www.instagram.com/akruti_salon_academy/',
+  instagramHandle: '@akruti_salon_academy',
   googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Nita%E2%80%99s+Building%2C+Kotecha+Cir%2C+nr.+hotel+KK+international%2C+Near+Kotecha+Chowk%2C+Kailash+Nagar%2C+Rajkot%2C+Gujarat+360007',
-  googleReviewsUrl: 'https://www.google.com/search?q=Nita’s+Salon+Rajkot',
+    'https://www.google.com/maps/search/?api=1&query=Akruti+Salon+%26+Academy+Rajkot&query_place_id=ChIJD2jTJCvKWTkRLB_5A1E1WQM',
+  googleReviewsUrl: 'https://search.google.com/local/reviews?placeid=ChIJD2jTJCvKWTkRLB_5A1E1WQM',
   whatsappStatus: 'pending_verification',
   hoursStatus: 'pending_confirmation',
   googleSnapshot: {
-    rating: '4.9 / 5',
-    reviewCount: 280,
-    note: 'Verified Rajkot customer ratings across Google, Justdial & Magicpin.',
+    rating: '4.7 / 5',
+    reviewCount: 1048,
+    note: 'Google ratings snapshot via SWIQ.',
   },
 };
 
@@ -130,7 +135,7 @@ export const SERVICE_ITEMS: ServiceItem[] = [
       'Basic, creative and bob haircuts, with blow-dries, straightening or tong styling.',
     evidenceBasis:
       'Salonist Hair menu.',
-    priceNote: 'Check current prices on Salonist',
+    priceNote: 'Contact the salon for current prices',
     iconName: 'scissors',
   },
   {
@@ -142,7 +147,7 @@ export const SERVICE_ITEMS: ServiceItem[] = [
       'Global colour, highlights and root touch-ups, with Wella and Davines colour options.',
     evidenceBasis:
       'Colour services listed in the salon menu.',
-    priceNote: 'Check current prices on Salonist',
+    priceNote: 'Contact the salon for current prices',
     featuredOrangeCard: true,
     iconName: 'layers',
   },
@@ -153,7 +158,7 @@ export const SERVICE_ITEMS: ServiceItem[] = [
     category: 'hair',
     description: 'Hair spa, deep conditioning, K18 repair, keratin smoothing and scalp care.',
     evidenceBasis: 'Hair treatments listed in the salon menu.',
-    priceNote: 'Check current prices on Salonist',
+    priceNote: 'Contact the salon for current prices',
     iconName: 'shield',
   },
   {
@@ -165,7 +170,7 @@ export const SERVICE_ITEMS: ServiceItem[] = [
       'Customised facials and clean-ups, de-tan treatments, and Signature, Deluxe and Platinum HydraFacial options.',
     evidenceBasis:
       'Salonist Skin Care and HydraFacial menus.',
-    priceNote: 'Check current prices on Salonist',
+    priceNote: 'Contact the salon for current prices',
     iconName: 'shield',
   },
   {
@@ -177,7 +182,7 @@ export const SERVICE_ITEMS: ServiceItem[] = [
       'Wedding-day makeup, with saree draping listed separately.',
     evidenceBasis:
       'Salonist Bridal Makeup and Cloth menus.',
-    priceNote: 'Check current prices on Salonist',
+    priceNote: 'Contact the salon for current prices',
     iconName: 'users',
   },
   {
@@ -185,9 +190,9 @@ export const SERVICE_ITEMS: ServiceItem[] = [
     indexLabel: '06',
     title: 'Party & Professional Makeup',
     category: 'bridal',
-    description: 'Makeup and hairstyling for events, with two options listed on Salonist.',
+    description: 'Makeup and hairstyling for events, subject to availability.',
     evidenceBasis: 'Service supplied in the updated salon brief.',
-    priceNote: 'Check current prices on Salonist',
+    priceNote: 'Contact the salon for current prices',
     iconName: 'users',
   },
   {
@@ -197,7 +202,7 @@ export const SERVICE_ITEMS: ServiceItem[] = [
     category: 'bridal',
     description: 'Gel polish, nail art, and temporary, acrylic or gel extensions. Removal is also listed.',
     evidenceBasis: 'Nail services listed in the salon menu.',
-    priceNote: 'Check current prices on Salonist',
+    priceNote: 'Contact the salon for current prices',
     iconName: 'compass',
   },
   {
@@ -209,7 +214,7 @@ export const SERVICE_ITEMS: ServiceItem[] = [
       'Express, essential, signature and premium manicures and pedicures.',
     evidenceBasis:
       'Salonist Hands and Feet menu.',
-    priceNote: 'Check current prices on Salonist',
+    priceNote: 'Contact the salon for current prices',
     iconName: 'compass',
   },
   {
@@ -219,12 +224,12 @@ export const SERVICE_ITEMS: ServiceItem[] = [
     category: 'hair',
     description: 'Barber haircuts, beard trims and shaping, clean shaves, beard colour and beard spa.',
     evidenceBasis: 'Service supplied in the updated salon brief.',
-    priceNote: 'Check current prices on Salonist',
+    priceNote: 'Contact the salon for current prices',
     iconName: 'scissors',
   },
 ];
 
-export const FAITHFUL_REVIEWS: ReviewExcerpt[] = SUPPLIED_GOOGLE_REVIEWS.map(
+export const FAITHFUL_REVIEWS: ReviewExcerpt[] = REVIEW_EXCERPTS.map(
   ([reviewerName, relativeDateSnapshot, verbatimQuote, isTruncated = false]) => ({
     id: 'review-' + reviewerName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
     reviewerName,
@@ -232,7 +237,7 @@ export const FAITHFUL_REVIEWS: ReviewExcerpt[] = SUPPLIED_GOOGLE_REVIEWS.map(
     verbatimQuote,
     isTruncated,
     mentionedHighlights: [],
-    sourceNote: 'Google review supplied by the salon owner; relative date as provided.',
+    sourceNote: 'Google review of Akruti Beauty Salon, Rajkot.',
   }),
 );
 
@@ -240,7 +245,7 @@ export const EVIDENCE_INVENTORY: EvidenceRecord[] = [
   {
     id: 'ev-name',
     item: 'Business Name',
-    value: 'Nita’s Salon · For Ladies',
+    value: 'Akruti Salon & Academy',
     category: 'supplied_fact',
     source: 'Rajkot ladies salon listing',
     draftBehavior: 'Display prominently in Header, Hero, Structured Data, and Footer.',
@@ -248,7 +253,7 @@ export const EVIDENCE_INVENTORY: EvidenceRecord[] = [
   {
     id: 'ev-address',
     item: 'Physical Address',
-    value: 'Nita’s Building, Kotecha Cir, nr. hotel KK international, Near Kotecha Chowk, Kailash Nagar, Rajkot, Gujarat 360007',
+    value: 'E-212, Street No. 2, Ravi Ratna Park, University Road, near Indira Circle, Golden Park, Rajkot, Gujarat 360005',
     category: 'supplied_fact',
     source: 'Rajkot ladies salon listing',
     draftBehavior: 'Display in Hero location line, Visit & Book section, Footer, and Google Maps link.',
@@ -256,7 +261,7 @@ export const EVIDENCE_INVENTORY: EvidenceRecord[] = [
   {
     id: 'ev-phone',
     item: 'Telephone & WhatsApp',
-    value: '+91 99799 97340 (tel:+919979997340)',
+    value: '+91 96381 32011 (tel:+919638132011)',
     category: 'supplied_fact',
     source: 'Verified salon phone listing',
     draftBehavior: 'Use for direct call links.',
@@ -266,7 +271,7 @@ export const EVIDENCE_INVENTORY: EvidenceRecord[] = [
     item: 'Primary Booking Hub',
     value: BUSINESS_INFO.bookingUrl,
     category: 'supplied_fact',
-    source: 'Supplied salon WhatsApp booking number',
+    source: 'Listed phone number, WhatsApp availability unconfirmed',
     draftBehavior: 'Route primary Book Now actions to WhatsApp.',
   },
   {
@@ -274,15 +279,15 @@ export const EVIDENCE_INVENTORY: EvidenceRecord[] = [
     item: 'Instagram Profile',
     value: BUSINESS_INFO.instagramUrl,
     category: 'supplied_fact',
-    source: 'Nita’s Salon Ladies Salon Instagram',
+    source: 'Akruti Salon & Academy Ladies Salon Instagram',
     draftBehavior: 'Use for social links and Ladies Lookbook Gallery showcase.',
   },
   {
     id: 'ev-google-snapshot',
     item: 'Local Rating Snapshot',
-    value: '4.9 / 5 across 280+ local ratings',
+    value: '4.7 / 5 across 1,048+ local ratings',
     category: 'supplied_fact',
-    source: 'Google, Justdial & Magicpin Rajkot listings',
+    source: 'Google review snapshot via SWIQ',
     draftBehavior: 'Display in Hero and Customer Reviews section.',
   },
 ];
@@ -296,7 +301,7 @@ export const INITIAL_GALLERY_SLOTS: GallerySlotItem[] = [
     aspectRatio: '4:5',
     status: 'awaiting_authentic_photo',
     framingNote:
-      'Reserved for client layer-cut and blow-dry transformations from Nita’s Salon, Kotecha Chowk, Kailash Nagar, Rajkot.',
+      'Reserved for client layer-cut and blow-dry transformations from Akruti Salon & Academy, Indira Circle, University Road, Rajkot.',
   },
   {
     id: 'slot-balayage-gloss',
@@ -316,7 +321,7 @@ export const INITIAL_GALLERY_SLOTS: GallerySlotItem[] = [
     aspectRatio: '4:5',
     status: 'awaiting_authentic_photo',
     framingNote:
-      'Reserved for authentic bridal makeup and saree draping looks from @nitasalon_official in Rajkot.',
+      'Reserved for authentic bridal makeup and saree draping looks from @akruti_salon_academy in Rajkot.',
   },
 ];
 
@@ -361,14 +366,14 @@ export function validatePublicCopyCompliance(
     }
   }
 
-  // 3. Ensure primary booking URL points to verified Nita’s Salon Rajkot WhatsApp
+  // 3. Ensure primary booking URL points to Akruti Salon & Academy enquiry number
   if (info.bookingUrl !== BUSINESS_INFO.bookingUrl) {
     violations.push(`Primary booking URL must match ${BUSINESS_INFO.bookingUrl}.`);
   }
 
-  // 4. Ensure phone href matches +91 99799 97340
-  if (info.phoneHref !== 'tel:+919979997340') {
-    violations.push('Phone href must match tel:+919979997340.');
+  // 4. Ensure phone href matches +91 96381 32011
+  if (info.phoneHref !== 'tel:+919638132011') {
+    violations.push('Phone href must match tel:+919638132011.');
   }
 
   return {
@@ -382,7 +387,8 @@ export function buildHairSalonSchemaJsonLd(info: BusinessContactInfo) {
     '@context': 'https://schema.org',
     '@type': 'HairSalon',
     name: info.name,
-    telephone: '+91-99799-97340',
+    telephone: info.phoneDisplay.replaceAll(' ', '-'),
+    email: info.email,
     address: {
       '@type': 'PostalAddress',
       streetAddress: info.streetAddress,
@@ -396,8 +402,8 @@ export function buildHairSalonSchemaJsonLd(info: BusinessContactInfo) {
     areaServed: { '@type': 'City', name: info.locality },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Salon services in Rajkot',
-      itemListElement: SERVICE_ITEMS.map((service) => ({
+      name: 'Salon services and academy training in Rajkot',
+      itemListElement: AKRUTI_SERVICES.map((service) => ({
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
@@ -681,7 +687,7 @@ export const PRODUCT_ITEMS: ProductItem[] = [
     holdOrFinish: 'Weightless Lift · Bouncy Waves',
     priceInr: '₹329',
     description:
-      'Used at Nita’s Salon before round-brush blow-drying to build airy crown volume, soft beachy waves, and thermal protection against heat tools.',
+      'Used at Akruti Salon & Academy before round-brush blow-drying to build airy crown volume, soft beachy waves, and thermal protection against heat tools.',
     keyBenefits: [
       'Boosts crown lift on fine or flat layered hair',
       'Protects strands during blow-dry & curling sessions',
@@ -803,7 +809,7 @@ export function buildProductWhatsAppUrl(
   const cleanNames = productNames.map((n) => n.trim()).filter(Boolean);
   const message =
     cleanNames.length > 0
-      ? `Hi Nita’s Salon (Rajkot), I would like to check availability / reserve these salon beauty products at your Kotecha Chowk, Kailash Nagar studio: ${cleanNames.join(', ')}.`
-      : `Hi Nita’s Salon (Rajkot), I would like to inquire about your ladies salon hair & skin care products.`;
+      ? `Hi Akruti Salon & Academy (Rajkot), I would like to check availability / reserve these salon beauty products at your Indira Circle, University Road studio: ${cleanNames.join(', ')}.`
+      : `Hi Akruti Salon & Academy (Rajkot), I would like to inquire about your ladies salon hair & skin care products.`;
   return `${baseBookingUrl}?text=${encodeURIComponent(message)}`;
 }

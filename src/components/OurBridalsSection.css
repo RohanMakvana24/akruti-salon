@@ -6,12 +6,12 @@
   --b-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --b-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --b-morph: cubic-bezier(0.7, 0, 0.15, 1);
-  --b-studio: #181F18;
-  --b-paper: #212A21;
-  --b-ink: #F7F5EE;
-  --b-muted: #A3AC96;
-  --b-accent: #B9A36A;
-  --b-ring-line: rgba(185, 163, 106, 0.34);
+  --b-studio: #191419;
+  --b-paper: #2B2028;
+  --b-ink: #FFF9F7;
+  --b-muted: #DDBACB;
+  --b-accent: #FF91BE;
+  --b-ring-line: rgba(230, 0, 108, 0.34);
   --b-slip-w: 336px;
   --b-slip-r: 24px;
   --b-slip-room: calc(var(--b-slip-w) + var(--b-slip-r) + 24px);
@@ -19,12 +19,12 @@
 }
 
 html[data-theme="light"] .bridal-section {
-  --b-studio: #F7F5EE;
+  --b-studio: #FFF9F7;
   --b-paper: #FFFFFF;
-  --b-ink: #394638;
-  --b-muted: #545A4F;
-  --b-accent: #737B4C;
-  --b-ring-line: rgba(115, 123, 76, 0.32);
+  --b-ink: #211B20;
+  --b-muted: #67505D;
+  --b-accent: #BA0057;
+  --b-ring-line: rgba(186, 0, 87, 0.32);
 }
 
 .bridal-cap {
@@ -325,8 +325,8 @@ html[data-theme="light"] .bridal-section {
   place-items: center;
   border: 1px dashed var(--b-ink);
   border-radius: 50%;
-  background: rgba(247, 245, 238, 0.85);
-  color: #394638;
+  background: rgba(255, 249, 247, 0.85);
+  color: #211B20;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   opacity: 0;
@@ -335,8 +335,8 @@ html[data-theme="light"] .bridal-section {
 }
 
 html:not([data-theme="light"]) .bridal-follow__in {
-  background: rgba(33, 42, 33, 0.85);
-  color: #F7F5EE;
+  background: rgba(43, 32, 40, 0.85);
+  color: #FFF9F7;
 }
 
 .bridal-follow__in b {

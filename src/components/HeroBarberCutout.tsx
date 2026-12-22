@@ -23,9 +23,9 @@ export const HeroBarberCutout: React.FC<HeroBarberCutoutProps> = ({
     >
       <defs>
         <radialGradient id="amberHaloLive" cx="50%" cy="42%" r="48%">
-          <stop offset="0%" stopColor="#F58A16" stopOpacity="0.44" />
-          <stop offset="55%" stopColor="#F58A16" stopOpacity="0.14" />
-          <stop offset="100%" stopColor="#0C0907" stopOpacity="0" />
+          <stop offset="0%" stopColor="#E6006C" stopOpacity="0.44" />
+          <stop offset="55%" stopColor="#E6006C" stopOpacity="0.14" />
+          <stop offset="100%" stopColor="#191419" stopOpacity="0" />
         </radialGradient>
 
         <linearGradient id="skinToneLive" x1="250" y1="120" x2="550" y2="520" gradientUnits="userSpaceOnUse">
@@ -39,7 +39,7 @@ export const HeroBarberCutout: React.FC<HeroBarberCutoutProps> = ({
           <stop offset="0%" stopColor="#FF9E2C" />
           <stop offset="25%" stopColor="#D98B5F" stopOpacity="0.2" />
           <stop offset="75%" stopColor="#D98B5F" stopOpacity="0.2" />
-          <stop offset="100%" stopColor="#F58A16" />
+          <stop offset="100%" stopColor="#E6006C" />
         </linearGradient>
 
         <linearGradient id="hairFadeGradLive" x1="400" y1="75" x2="400" y2="280" gradientUnits="userSpaceOnUse">
@@ -128,28 +128,28 @@ export const HeroBarberCutout: React.FC<HeroBarberCutoutProps> = ({
           <g className={isAnimated ? 'animate-barber-rim' : ''}>
             <path
               d="M160 520 C176 465, 234 437, 308 428"
-              stroke="#F58A16"
+              stroke="#E6006C"
               strokeWidth="4.5"
               strokeLinecap="round"
               opacity="0.85"
             />
             <path
               d="M640 520 C624 465, 566 437, 492 428"
-              stroke="#F58A16"
+              stroke="#E6006C"
               strokeWidth="4.5"
               strokeLinecap="round"
               opacity="0.85"
             />
             <path
               d="M158 518 L138 648"
-              stroke="#F58A16"
+              stroke="#E6006C"
               strokeWidth="3.5"
               strokeLinecap="round"
               opacity="0.7"
             />
             <path
               d="M642 518 L662 648"
-              stroke="#F58A16"
+              stroke="#E6006C"
               strokeWidth="3.5"
               strokeLinecap="round"
               opacity="0.7"
@@ -160,7 +160,7 @@ export const HeroBarberCutout: React.FC<HeroBarberCutoutProps> = ({
           <path
             d="M312 426 L400 515 L488 426 L464 422 L400 486 L336 422 Z"
             fill="#2E211C"
-            stroke="#D9A34B"
+            stroke="#E6006C"
             strokeWidth="1.2"
             strokeOpacity="0.45"
           />
@@ -240,25 +240,25 @@ export const HeroBarberCutout: React.FC<HeroBarberCutoutProps> = ({
 
             {/* Classic Gold/Dark Barber Wristwatch on Left Wrist */}
             <g transform="translate(270, 572) rotate(-8)">
-              <rect x="0" y="0" width="32" height="58" rx="5" fill="#181210" stroke="#D9A34B" strokeWidth="2" />
-              <circle cx="16" cy="29" r="18" fill="#120D0B" stroke="#D9A34B" strokeWidth="3.2" />
+              <rect x="0" y="0" width="32" height="58" rx="5" fill="#181210" stroke="#E6006C" strokeWidth="2" />
+              <circle cx="16" cy="29" r="18" fill="#120D0B" stroke="#E6006C" strokeWidth="3.2" />
               <circle cx="16" cy="29" r="13" fill="#1F1612" />
               {/* Static hour hand */}
-              <line x1="16" y1="29" x2="23" y2="29" stroke="#F6F1EB" strokeWidth="1.8" strokeLinecap="round" />
+              <line x1="16" y1="29" x2="23" y2="29" stroke="#FFF0F5" strokeWidth="1.8" strokeLinecap="round" />
               {/* Animated sweeping watch hand */}
               <g
                 style={{ transformOrigin: '16px 29px' }}
                 className={isAnimated ? 'animate-watch-hand' : ''}
               >
-                <line x1="16" y1="29" x2="16" y2="18" stroke="#F58A16" strokeWidth="2" strokeLinecap="round" />
+                <line x1="16" y1="29" x2="16" y2="18" stroke="#E6006C" strokeWidth="2" strokeLinecap="round" />
               </g>
-              <circle cx="16" cy="29" r="2.2" fill="#D9A34B" />
+              <circle cx="16" cy="29" r="2.2" fill="#E6006C" />
             </g>
 
             {/* Warm amber rim highlight along forearms */}
             <path
               d="M235 592 L585 562"
-              stroke="#F58A16"
+              stroke="#E6006C"
               strokeWidth="3"
               strokeLinecap="round"
               opacity="0.72"
@@ -285,14 +285,14 @@ export const HeroBarberCutout: React.FC<HeroBarberCutoutProps> = ({
             <path
               d="M286 244 C266 242, 258 268, 266 294 C272 314, 286 322, 296 314 Z"
               fill="#B9784E"
-              stroke="#F58A16"
+              stroke="#E6006C"
               strokeWidth="1.8"
               strokeOpacity="0.65"
             />
             <path
               d="M514 244 C534 242, 542 268, 534 294 C528 314, 514 322, 504 314 Z"
               fill="#B9784E"
-              stroke="#F58A16"
+              stroke="#E6006C"
               strokeWidth="1.8"
               strokeOpacity="0.65"
             />
@@ -339,7 +339,7 @@ export const HeroBarberCutout: React.FC<HeroBarberCutoutProps> = ({
             {/* Sharp line-up / forehead contour */}
             <path
               d="M322 154 L478 154 L492 192"
-              stroke="#F6F1EB"
+              stroke="#FFF0F5"
               strokeWidth="1.2"
               strokeOpacity="0.32"
               fill="none"
@@ -361,12 +361,12 @@ export const HeroBarberCutout: React.FC<HeroBarberCutoutProps> = ({
 
             {/* Eyes with natural blink animation */}
             <g className={isAnimated ? 'animate-barber-blink' : ''}>
-              <ellipse cx="354" cy="238" rx="16" ry="7.5" fill="#F6F1EB" />
+              <ellipse cx="354" cy="238" rx="16" ry="7.5" fill="#FFF0F5" />
               <circle cx="354" cy="238" r="6.5" fill="#2A1810" />
               <circle cx="354" cy="238" r="3.2" fill="#0B0705" />
               <circle cx="357" cy="236" r="1.8" fill="#FFFFFF" />
 
-              <ellipse cx="446" cy="238" rx="16" ry="7.5" fill="#F6F1EB" />
+              <ellipse cx="446" cy="238" rx="16" ry="7.5" fill="#FFF0F5" />
               <circle cx="446" cy="238" r="6.5" fill="#2A1810" />
               <circle cx="446" cy="238" r="3.2" fill="#0B0705" />
               <circle cx="449" cy="236" r="1.8" fill="#FFFFFF" />
@@ -403,14 +403,14 @@ export const HeroBarberCutout: React.FC<HeroBarberCutoutProps> = ({
             {/* Razor-sharp cheek line-up highlight */}
             <path
               d="M294 268 C306 298, 326 310, 352 314"
-              stroke="#F58A16"
+              stroke="#E6006C"
               strokeWidth="1.6"
               strokeOpacity="0.55"
               fill="none"
             />
             <path
               d="M506 268 C494 298, 474 310, 448 314"
-              stroke="#F58A16"
+              stroke="#E6006C"
               strokeWidth="1.6"
               strokeOpacity="0.55"
               fill="none"
@@ -446,7 +446,7 @@ export const HeroBarberCutout: React.FC<HeroBarberCutoutProps> = ({
       {/* Warm backlight glow directly behind the subject */}
       <div
         aria-hidden="true"
-        className={`absolute inset-x-6 top-8 bottom-6 rounded-full bg-radial from-[#F58A16]/34 via-[#F58A16]/10 to-transparent blur-2xl ${
+        className={`absolute inset-x-6 top-8 bottom-6 rounded-full bg-radial from-[#E6006C]/34 via-[#E6006C]/10 to-transparent blur-2xl ${
           isAnimated ? 'animate-hero-glow' : ''
         }`}
       />
@@ -464,7 +464,7 @@ export const HeroBarberCutout: React.FC<HeroBarberCutoutProps> = ({
               'w-full h-full object-contain drop-shadow-[0_18px_38px_rgba(0,0,0,0.92)]'
             )}
             {/* Subtle Reference Texture Overlay badge */}
-            <div className="absolute bottom-5 left-1/2 -translate-x-1/2 bg-[#0C0907]/90 border border-[#D9A34B]/45 px-3 py-1 text-[10px] font-mono uppercase tracking-[0.18em] text-[#D9A34B] whitespace-nowrap">
+            <div className="absolute bottom-5 left-1/2 -translate-x-1/2 bg-[#191419]/90 border border-[#E6006C]/45 px-3 py-1 text-[10px] font-mono uppercase tracking-[0.18em] text-[#E6006C] whitespace-nowrap">
               Studio Rim-Lit Cutout · Live Animated
             </div>
           </div>

@@ -30,7 +30,7 @@ export const GlimmerWrap: React.FC<GlimmerWrapProps> = ({
   className = '',
   density = 88,
   speed = 1,
-  colors = ['#F58A16', '#D9A34B', '#F7F1E8'],
+  colors = ['#E6006C', '#E6006C', '#FFF9F7'],
   paused = false,
   pointerNorm = { x: 0, y: 0 },
 }) => {
@@ -98,7 +98,7 @@ export const GlimmerWrap: React.FC<GlimmerWrapProps> = ({
       const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, armLength * 1.15);
       grad.addColorStop(0, '#FFFDF9');
       grad.addColorStop(0.28, colorHex);
-      grad.addColorStop(1, 'rgba(245, 138, 22, 0)');
+      grad.addColorStop(1, 'rgba(230, 0, 108, 0)');
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.arc(0, 0, armLength * 1.15, 0, Math.PI * 2);

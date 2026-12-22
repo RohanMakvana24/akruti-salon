@@ -38,7 +38,7 @@ interface ProcessedLogo {
   canvas: HTMLCanvasElement;
   width: number;
   height: number;
-  /** Split x inside cropped sprite cleanly separating the circular NS crest from NITA’S SALON */
+  /** Split x inside cropped sprite cleanly separating the circular NS crest from AKRUTI SALON & ACADEMY */
   emblemSplitX: number;
   /** Center X of the circular NS crest inside cropped sprite */
   emblemCenterX: number;
@@ -48,8 +48,8 @@ interface ProcessedLogo {
   emblemRadius: number;
 }
 
-// Measured ink bounds of /assets/aistudio/image_c97f946c.png (2172 x 724)
-const LOGO_SRC = '/assets/aistudio/image_c97f946c.png';
+// Measured ink bounds of /akruti-logo.png (2172 x 724)
+const LOGO_SRC = '/akruti-logo.png';
 const CROP_X = 346;
 const CROP_Y = 232;
 const CROP_W = 1480;
@@ -66,14 +66,14 @@ const EXIT_FADE_MS = 560;
 
 // Brand botanical palette
 const PALETTE = {
-  primary: '#737B4C',
-  secondary: '#A3AC96',
-  dark: '#394638',
-  background: '#F7F5EE',
-  linenTint: '#ECE9DF',
-  accent: '#B9A36A',
-  brown: '#79543C',
-  text: '#222420',
+  primary: '#BA0057',
+  secondary: '#DDBACB',
+  dark: '#211B20',
+  background: '#FFF9F7',
+  linenTint: '#F8E5EC',
+  accent: '#FF91BE',
+  brown: '#BA0057',
+  text: '#211B20',
   white: '#FFFFFF',
 };
 
@@ -93,8 +93,8 @@ const easeOutBack = (t: number) => {
 };
 
 /**
- * Extracts crisp transparent ink from the white-backed Nita’s Salon logo PNG
- * and tints the strokes in Deep Forest Pine / Charcoal (#222420 -> #394638).
+ * Extracts crisp transparent ink from the white-backed Akruti Salon & Academy logo PNG
+ * and tints the strokes in Deep Forest Pine / Charcoal (#211B20 -> #211B20).
  */
 function buildTransparentLogoSprite(img: HTMLImageElement): ProcessedLogo {
   const sx = Math.min(CROP_X, Math.max(0, img.naturalWidth - 10));
@@ -150,7 +150,7 @@ function buildTransparentLogoSprite(img: HTMLImageElement): ProcessedLogo {
 }
 
 /**
- * Draws a tapered, glossy botanical ink ribbon in Deep Forest Pine (#394638) & Olive Sage (#737B4C)
+ * Draws a tapered, glossy botanical ink ribbon in Deep Forest Pine (#211B20) & Olive Sage (#BA0057)
  * with a brushed champagne-brass highlight edge.
  */
 function drawBotanicalInkRibbon(
@@ -195,7 +195,7 @@ function drawBotanicalInkRibbon(
     ctx.lineTo(rightEdge[i].x, rightEdge[i].y + 8);
   }
   ctx.closePath();
-  ctx.fillStyle = 'rgba(57, 70, 56, 0.14)';
+  ctx.fillStyle = 'rgba(33, 27, 32, 0.14)';
   ctx.filter = 'blur(8px)';
   ctx.fill();
   ctx.filter = 'none';
@@ -219,10 +219,10 @@ function drawBotanicalInkRibbon(
   ctx.closePath();
 
   const bodyGrad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
-  bodyGrad.addColorStop(0, 'rgba(115, 123, 76, 0.2)');
-  bodyGrad.addColorStop(0.28, '#737B4C');
-  bodyGrad.addColorStop(0.68, '#394638');
-  bodyGrad.addColorStop(1, '#222420');
+  bodyGrad.addColorStop(0, 'rgba(186, 0, 87, 0.2)');
+  bodyGrad.addColorStop(0.28, '#BA0057');
+  bodyGrad.addColorStop(0.68, '#211B20');
+  bodyGrad.addColorStop(1, '#211B20');
   ctx.fillStyle = bodyGrad;
   ctx.fill();
 
@@ -236,9 +236,9 @@ function drawBotanicalInkRibbon(
   }
   const specGrad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
   specGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-  specGrad.addColorStop(0.35, 'rgba(185, 163, 106, 0.55)');
+  specGrad.addColorStop(0.35, 'rgba(230, 0, 108, 0.55)');
   specGrad.addColorStop(0.75, 'rgba(255, 255, 255, 0.65)');
-  specGrad.addColorStop(1, 'rgba(247, 245, 238, 0.25)');
+  specGrad.addColorStop(1, 'rgba(255, 249, 247, 0.25)');
   ctx.strokeStyle = specGrad;
   ctx.lineWidth = Math.max(1.4, head.radius * 0.22);
   ctx.lineCap = 'round';
@@ -263,8 +263,8 @@ function drawEmbossedRipple(ctx: CanvasRenderingContext2D, ripple: Ripple, now: 
   ctx.arc(ripple.x, ripple.y, r, 0, Math.PI * 2);
   ctx.strokeStyle =
     ripple.tint === 'brass'
-      ? `rgba(185, 163, 106, ${(fade * 0.55).toFixed(3)})`
-      : `rgba(163, 172, 150, ${(fade * 0.52).toFixed(3)})`;
+      ? `rgba(230, 0, 108, ${(fade * 0.55).toFixed(3)})`
+      : `rgba(221, 186, 203, ${(fade * 0.52).toFixed(3)})`;
   ctx.lineWidth = lerp(2.6, 0.7, p);
   ctx.stroke();
 
@@ -277,7 +277,7 @@ function drawEmbossedRipple(ctx: CanvasRenderingContext2D, ripple: Ripple, now: 
 }
 
 /**
- * Fallback crisp vector NS crest + NITA’S SALON lettering while PNG decodes.
+ * Fallback crisp vector NS crest + AKRUTI SALON & ACADEMY lettering while PNG decodes.
  */
 function drawVectorFallbackLogo(
   ctx: CanvasRenderingContext2D,
@@ -305,7 +305,7 @@ function drawVectorFallbackLogo(
     ctx.font = `500 ${Math.round(logoH * 0.46)}px "Cinzel", Georgia, serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('NS', cx, cy + 2);
+    ctx.fillText('AK', cx, cy + 2);
     ctx.restore();
   }
 
@@ -321,7 +321,7 @@ function drawVectorFallbackLogo(
     ctx.font = `600 ${Math.round(logoH * 0.52)}px "Outfit", sans-serif`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText("NITA’S SALON", textStartX, cy + 2);
+    ctx.fillText("AKRUTI SALON & ACADEMY", textStartX, cy + 2);
     ctx.restore();
   }
 }
@@ -437,7 +437,7 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // 1. Warm Linen Ivory (#F7F5EE) studio cyclorama with soft botanical vignette
+      // 1. Warm Linen Ivory (#FFF9F7) studio cyclorama with soft botanical vignette
       const bgGrad = ctx.createRadialGradient(
         width * 0.5,
         height * 0.46,
@@ -462,9 +462,9 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
         height * 0.48,
         Math.min(width, height) * 0.42
       );
-      auraGrad.addColorStop(0, `rgba(185, 163, 106, ${(0.08 + 0.04 * auraPulse).toFixed(3)})`);
-      auraGrad.addColorStop(0.55, 'rgba(163, 172, 150, 0.06)');
-      auraGrad.addColorStop(1, 'rgba(247, 245, 238, 0)');
+      auraGrad.addColorStop(0, `rgba(230, 0, 108, ${(0.08 + 0.04 * auraPulse).toFixed(3)})`);
+      auraGrad.addColorStop(0.55, 'rgba(221, 186, 203, 0.06)');
+      auraGrad.addColorStop(1, 'rgba(255, 249, 247, 0)');
       ctx.fillStyle = auraGrad;
       ctx.fillRect(0, 0, width, height);
 
@@ -613,7 +613,7 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
 
         ctx.beginPath();
         ctx.arc(crestCx, crestCy, outerR, startAngle, startAngle + sweepAngle);
-        ctx.strokeStyle = `rgba(185, 163, 106, ${(0.88 * ringFadeOut).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(230, 0, 108, ${(0.88 * ringFadeOut).toFixed(3)})`;
         ctx.lineWidth = Math.max(1.8, crestR * 0.042);
         ctx.lineCap = 'round';
         ctx.stroke();
@@ -623,7 +623,7 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
         const innerStart = Math.PI * 0.35 - elapsed * 0.28;
         ctx.beginPath();
         ctx.arc(crestCx, crestCy, innerR, innerStart, innerStart + sweepAngle * 0.86);
-        ctx.strokeStyle = `rgba(115, 123, 76, ${(0.62 * ringFadeOut).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(186, 0, 87, ${(0.62 * ringFadeOut).toFixed(3)})`;
         ctx.lineWidth = Math.max(1.2, crestR * 0.024);
         ctx.lineCap = 'round';
         ctx.stroke();
@@ -635,8 +635,8 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
           const by = crestCy + Math.sin(tipAngle) * outerR;
           const beadGlow = ctx.createRadialGradient(bx, by, 0, bx, by, 12);
           beadGlow.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
-          beadGlow.addColorStop(0.4, 'rgba(185, 163, 106, 0.7)');
-          beadGlow.addColorStop(1, 'rgba(185, 163, 106, 0)');
+          beadGlow.addColorStop(0.4, 'rgba(230, 0, 108, 0.7)');
+          beadGlow.addColorStop(1, 'rgba(230, 0, 108, 0)');
           ctx.fillStyle = beadGlow;
           ctx.beginPath();
           ctx.arc(bx, by, 12, 0, Math.PI * 2);
@@ -650,7 +650,7 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
       const emblemAlpha = easeOutCubic(emblemP);
       const emblemScale = lerp(0.84, 1.0, easeOutBack(emblemP));
 
-      // 6. ACT 3 (1.35 - 2.55s): Horizontal Liquid Botanical Wave unveiling "NITA’S SALON" wordmark
+      // 6. ACT 3 (1.35 - 2.55s): Horizontal Liquid Botanical Wave unveiling "AKRUTI SALON & ACADEMY" wordmark
       const wordmarkRaw = clamp01((elapsed - 1.32) / 1.12);
       const wordmarkProg = easeOutQuint(wordmarkRaw);
 
@@ -702,7 +702,7 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
         }
       }
 
-      // 7. Render the actual Nita’s Salon Logo Sprite (NS Emblem + Fluid-Unveiled Wordmark)
+      // 7. Render the actual Akruti Salon & Academy Logo Sprite (NS Emblem + Fluid-Unveiled Wordmark)
       const breath = elapsed > 2.35 ? 1 + Math.sin((elapsed - 2.35) * 2.2) * 0.006 : 1;
 
       if (processedLogo) {
@@ -732,7 +732,7 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
           ctx.restore();
         }
 
-        // 7b. NITA’S SALON Wordmark with curved liquid wavefront clip
+        // 7b. AKRUTI SALON & ACADEMY Wordmark with curved liquid wavefront clip
         if (wordmarkProg > 0.005) {
           const wordmarkDestX = logoX + destSplitW;
           const wordmarkDestW = logoW - destSplitW;
@@ -770,7 +770,7 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
           ctx.restore();
         }
 
-        // 8. ACT 4 (2.30 - 3.45s): Brushed Champagne-Brass (#B9A36A) Metallic Specular Sheen ONLY on inked strokes
+        // 8. ACT 4 (2.30 - 3.45s): Brushed Champagne-Brass (#FF91BE) Metallic Specular Sheen ONLY on inked strokes
         const sheenRaw = clamp01((elapsed - 2.3) / 1.05);
         if (sheenRaw > 0.005 && sheenRaw < 0.995 && sheenCtx) {
           if (!sheenRippleFired) {
@@ -806,11 +806,11 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
             bandX + logoW * 0.22,
             logoH
           );
-          sheenGrad.addColorStop(0, 'rgba(185, 163, 106, 0)');
-          sheenGrad.addColorStop(0.35, 'rgba(185, 163, 106, 0.72)');
+          sheenGrad.addColorStop(0, 'rgba(230, 0, 108, 0)');
+          sheenGrad.addColorStop(0.35, 'rgba(230, 0, 108, 0.72)');
           sheenGrad.addColorStop(0.5, 'rgba(255, 250, 236, 0.92)');
-          sheenGrad.addColorStop(0.65, 'rgba(185, 163, 106, 0.72)');
-          sheenGrad.addColorStop(1, 'rgba(185, 163, 106, 0)');
+          sheenGrad.addColorStop(0.65, 'rgba(230, 0, 108, 0.72)');
+          sheenGrad.addColorStop(1, 'rgba(230, 0, 108, 0)');
           sheenCtx.fillStyle = sheenGrad;
           sheenCtx.fillRect(0, 0, logoW, logoH);
           sheenCtx.globalCompositeOperation = 'source-over';
@@ -841,9 +841,9 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
           width * 0.5 + halfRule,
           dividerY
         );
-        ruleGrad.addColorStop(0, 'rgba(185, 163, 106, 0)');
+        ruleGrad.addColorStop(0, 'rgba(230, 0, 108, 0)');
         ruleGrad.addColorStop(0.5, PALETTE.accent);
-        ruleGrad.addColorStop(1, 'rgba(185, 163, 106, 0)');
+        ruleGrad.addColorStop(1, 'rgba(230, 0, 108, 0)');
         ctx.strokeStyle = ruleGrad;
         ctx.lineWidth = 1.25;
         ctx.beginPath();
@@ -913,8 +913,8 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
           const wrappedY = ((my % height) + height) % height;
           const twinkle = 0.22 + 0.78 * Math.abs(Math.sin(elapsed * 1.8 + m.phase));
           ctx.fillStyle = m.brass
-            ? `rgba(185, 163, 106, ${(0.42 * moteEnv * twinkle).toFixed(3)})`
-            : `rgba(115, 123, 76, ${(0.28 * moteEnv * twinkle).toFixed(3)})`;
+            ? `rgba(230, 0, 108, ${(0.42 * moteEnv * twinkle).toFixed(3)})`
+            : `rgba(186, 0, 87, ${(0.28 * moteEnv * twinkle).toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(mx, wrappedY, m.size, 0, Math.PI * 2);
           ctx.fill();
@@ -929,7 +929,7 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
       const barY = height - 42;
 
       ctx.save();
-      ctx.fillStyle = 'rgba(163, 172, 150, 0.32)';
+      ctx.fillStyle = 'rgba(221, 186, 203, 0.32)';
       ctx.beginPath();
       ctx.roundRect(barX, barY, barW, 2, 1);
       ctx.fill();
@@ -966,8 +966,8 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
     <div
       role="status"
       aria-live="polite"
-      aria-label="Loading Nita’s Salon"
-      className={`fixed inset-0 z-[9999] bg-[#F7F5EE] transition-all duration-[560ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      aria-label="Loading Akruti Salon & Academy"
+      className={`fixed inset-0 z-[9999] bg-[#FFF9F7] transition-all duration-[560ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
         exiting ? 'pointer-events-none opacity-0 scale-[1.02]' : 'opacity-100 scale-100'
       }`}
     >
@@ -980,7 +980,7 @@ export function LiquidInkPreloader({ onComplete }: LiquidInkPreloaderProps) {
       <button
         type="button"
         onClick={finishIntro}
-        className="fixed bottom-6 right-6 z-10 rounded-full border border-[#394638]/25 bg-[#FFFFFF]/85 px-4 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#394638] backdrop-blur-sm transition-all hover:border-[#394638] hover:bg-[#394638] hover:text-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#737B4C]"
+        className="fixed bottom-6 right-6 z-10 rounded-full border border-[#211B20]/25 bg-[#FFFFFF]/85 px-4 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#211B20] backdrop-blur-sm transition-all hover:border-[#211B20] hover:bg-[#211B20] hover:text-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BA0057]"
       >
         Skip
       </button>

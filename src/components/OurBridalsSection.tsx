@@ -750,35 +750,35 @@ export const OurBridalsSection: React.FC = () => {
       id="bridals"
       aria-labelledby="bridals-heading"
       className="bridal-section relative pt-20 md:pt-24 pb-6 overflow-hidden transition-colors duration-300"
-      style={{ backgroundColor: isLight ? '#F5F6F7' : '#0B0806' }}
+      style={{ backgroundColor: isLight ? '#FFF9F7' : '#0B0806' }}
     >
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         {/* Centered Header matching Signature Packages */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
           <div className="inline-flex items-center justify-center gap-2.5 mb-3.5">
-            <span className={`h-px w-7 ${isLight ? 'bg-[#232C3B]' : 'bg-[#CBD5E1]'}`} />
+            <span className={`h-px w-7 ${isLight ? 'bg-[#BA0057]' : 'bg-[#FFC7DE]'}`} />
             <p
               className={`font-mono text-xs uppercase tracking-[0.28em] ${
-                isLight ? 'text-[#232C3B]' : 'text-[#CBD5E1]'
+                isLight ? 'text-[#BA0057]' : 'text-[#FFC7DE]'
               }`}
             >
               BRIDAL COUTURE · RAJKOT
             </p>
-            <span className={`h-px w-7 ${isLight ? 'bg-[#232C3B]' : 'bg-[#CBD5E1]'}`} />
+            <span className={`h-px w-7 ${isLight ? 'bg-[#BA0057]' : 'bg-[#FFC7DE]'}`} />
           </div>
 
           <BlurRevealHeading
             id="bridals-heading"
             className={`font-display uppercase text-4xl sm:text-5xl md:text-[3.5rem] tracking-[-0.01em] leading-tight ${
-              isLight ? 'text-[#232C3B]' : 'text-[#F5F6F7]'
+              isLight ? 'text-[#BA0057]' : 'text-[#FFF9F7]'
             }`}
             segments={[
               { text: 'OUR' },
-              { text: 'BRIDALS', className: isLight ? 'text-[#232C3B]' : 'text-[#CBD5E1]' },
+              { text: 'BRIDALS', className: isLight ? 'text-[#BA0057]' : 'text-[#FFC7DE]' },
             ]}
           />
 
-          <p className={`mt-3 text-sm sm:text-base leading-relaxed ${isLight ? 'text-[#4B5563]' : 'text-[#C9B8A6]'}`}>
+          <p className={`mt-3 text-sm sm:text-base leading-relaxed ${isLight ? 'text-[#67505D]' : 'text-[#C9B8A6]'}`}>
             Explore bridal looks for your wedding celebrations. Select a look to see the makeup and styling details.
           </p>
         </div>
@@ -1072,7 +1072,7 @@ export const OurBridalsSection: React.FC = () => {
             }}
           >
             <div className="bridal-slip__head">
-              <div className="bridal-slip__logo">NITA’S SALON</div>
+              <div className="bridal-slip__logo">AKRUTI SALON & ACADEMY</div>
               <span className="bridal-cap">Bridal Studio · Rajkot</span>
               <span className="bridal-cap">
                 Look {pad(active + 1)} — {activeLook.name}

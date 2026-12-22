@@ -22,29 +22,18 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   return (
     <a
       href={href}
-      aria-label={href === '#top' ? "Nita’s Salon — Back to top" : "Nita’s Salon home"}
+      aria-label={href === '#top' ? "Akruti Salon & Academy — Back to top" : "Akruti Salon & Academy home"}
       className={`group inline-flex items-center shrink-0 select-none focus-ring ${className}`}
     >
-      <span
-        className={`relative inline-flex items-center justify-center overflow-hidden transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
-          isLarge
-            ? 'h-9 sm:h-10 w-[216px] sm:w-[240px]'
-            : 'h-7 sm:h-7.5 md:h-8 w-[168px] sm:w-[180px] md:w-[192px]'
-        }`}
-      >
-        <Image
-          src="/assets/aistudio/image_c97f946c.png"
-          alt="Nita’s Salon"
-          width={2172}
-          height={724}
-          priority={!isLarge}
-          sizes={isLarge ? '480px' : '384px'}
-          referrerPolicy="no-referrer"
-          className={`block h-[292%] w-auto max-w-none shrink-0 object-contain ${
-            isLight ? '' : 'invert'
-          }`}
-        />
-      </span>
+      <Image
+        src="/akruti-logo.png"
+        alt="Akruti Salon & Academy"
+        width={1921}
+        height={819}
+        priority={!isLarge}
+        sizes={isLarge ? '184px' : '136px'}
+        className={`h-auto transition-transform group-hover:scale-[1.03] ${isLarge ? 'w-[184px]' : 'w-[136px]'} ${isLight ? '' : 'invert hue-rotate-180'}`}
+      />
     </a>
   );
 };

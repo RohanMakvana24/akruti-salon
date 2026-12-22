@@ -84,20 +84,20 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
       priorityNames.length > 0
         ? ` My priority focus treatments are: ${priorityNames.join(', ')}.`
         : '';
-    const text = `Hi Nita's Salon! I would like to book the "${pkg.name}" (${pkg.priceLabel} · Listed value ${pkg.listedTotalLabel} · ${pkg.totalDurationLabel}).${priorityNote} Please share available slots at Kotecha Chowk.`;
+    const text = `Hi Akruti Salon & Academy! I would like to book the "${pkg.name}" (${pkg.priceLabel} · Listed value ${pkg.listedTotalLabel} · ${pkg.totalDurationLabel}).${priorityNote} Please share available slots at Indira Circle.`;
     return `${BUSINESS_INFO.bookingUrl}?text=${encodeURIComponent(text)}`;
   }, [pkg, priorityNames]);
 
-  const hairlineBorder = isLight ? 'border-[#394638]/14' : 'border-[#E2CB92]/18';
-  const mutedText = isLight ? 'text-[#545A4F]' : 'text-[#C6CEBC]';
-  const headingText = isLight ? 'text-[#222420]' : 'text-[#FFFFFF]';
+  const hairlineBorder = isLight ? 'border-[#211B20]/14' : 'border-[#FFC7DE]/18';
+  const mutedText = isLight ? 'text-[#67505D]' : 'text-[#DDBACB]';
+  const headingText = isLight ? 'text-[#211B20]' : 'text-[#FFFFFF]';
 
   return (
     <div
       className={`flex h-full flex-col justify-between rounded-[24px] border p-6 sm:p-8 ${
         isLight
-          ? 'border-[#394638]/16 bg-[#FFFFFF] shadow-[0_24px_60px_-28px_rgba(34,36,32,0.18)]'
-          : 'border-[#E2CB92]/22 bg-[#202920] shadow-[0_24px_64px_-24px_rgba(0,0,0,0.68)]'
+          ? 'border-[#211B20]/16 bg-[#FFFFFF] shadow-[0_24px_60px_-28px_rgba(33,27,32,0.18)]'
+          : 'border-[#FFC7DE]/22 bg-[#2B2028] shadow-[0_24px_64px_-24px_rgba(0,0,0,0.68)]'
       }`}
     >
       <div>
@@ -108,8 +108,8 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
             aria-label="Package workbench view"
             className={`inline-flex items-center gap-1 rounded-xl border p-1 ${
               isLight
-                ? 'border-[#394638]/14 bg-[#F3F0E7]'
-                : 'border-[#E2CB92]/18 bg-[#151C15]'
+                ? 'border-[#211B20]/14 bg-[#F3F0E7]'
+                : 'border-[#FFC7DE]/18 bg-[#191419]'
             }`}
           >
             <button
@@ -120,11 +120,11 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
               className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-ring ${
                 activeTab === 'itinerary'
                   ? isLight
-                    ? 'bg-[#394638] text-[#FFFFFF]'
-                    : 'bg-[#E2CB92] text-[#181F18]'
+                    ? 'bg-[#211B20] text-[#FFFFFF]'
+                    : 'bg-[#FFC7DE] text-[#191419]'
                   : isLight
-                    ? 'text-[#394638]/80 hover:text-[#222420]'
-                    : 'text-[#C8D0BE] hover:text-[#FFFFFF]'
+                    ? 'text-[#211B20]/80 hover:text-[#211B20]'
+                    : 'text-[#FFC7DE] hover:text-[#FFFFFF]'
               }`}
             >
               <ListChecks className="h-3.5 w-3.5" aria-hidden="true" />
@@ -139,11 +139,11 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
               className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-ring ${
                 activeTab === 'compare'
                   ? isLight
-                    ? 'bg-[#394638] text-[#FFFFFF]'
-                    : 'bg-[#E2CB92] text-[#181F18]'
+                    ? 'bg-[#211B20] text-[#FFFFFF]'
+                    : 'bg-[#FFC7DE] text-[#191419]'
                   : isLight
-                    ? 'text-[#394638]/80 hover:text-[#222420]'
-                    : 'text-[#C8D0BE] hover:text-[#FFFFFF]'
+                    ? 'text-[#211B20]/80 hover:text-[#211B20]'
+                    : 'text-[#FFC7DE] hover:text-[#FFFFFF]'
               }`}
             >
               <GitCompareArrows className="h-3.5 w-3.5" aria-hidden="true" />
@@ -176,7 +176,7 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
                   {inspectedService && (
                     <span className={`text-xs font-medium tabular-nums ${headingText}`}>
                       {inspectedService.name} · {inspectedService.durationLabel} ·{' '}
-                      <span className={isLight ? 'text-[#737B4C]' : 'text-[#E2CB92]'}>
+                      <span className={isLight ? 'text-[#BA0057]' : 'text-[#FFC7DE]'}>
                         {inspectedService.listedValueLabel}
                       </span>
                     </span>
@@ -186,8 +186,8 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
                 <div
                   className={`flex h-4 w-full overflow-hidden rounded-full border p-0.5 gap-0.5 ${
                     isLight
-                      ? 'border-[#394638]/14 bg-[#EFECE3]'
-                      : 'border-[#E2CB92]/20 bg-[#151C15]'
+                      ? 'border-[#211B20]/14 bg-[#EFECE3]'
+                      : 'border-[#FFC7DE]/20 bg-[#191419]'
                   }`}
                   role="group"
                   aria-label="Proportional service time segments"
@@ -247,7 +247,7 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
                 <ul
                   aria-label="Included services in package"
                   className={`max-h-[272px] overflow-y-auto pr-1 divide-y ${
-                    isLight ? 'divide-[#394638]/10' : 'divide-[#E2CB92]/14'
+                    isLight ? 'divide-[#211B20]/10' : 'divide-[#FFC7DE]/14'
                   }`}
                 >
                   {pkg.services.map((svc, idx) => {
@@ -266,11 +266,11 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
                           className={`flex w-full min-h-[48px] items-center justify-between gap-3 px-3 py-2.5 text-left rounded-xl transition-colors cursor-pointer focus-ring ${
                             isPrioritized
                               ? isLight
-                                ? 'bg-[#394638]/7'
-                                : 'bg-[#E2CB92]/12'
+                                ? 'bg-[#211B20]/7'
+                                : 'bg-[#FFC7DE]/12'
                               : isFocused
                                 ? isLight
-                                  ? 'bg-[#F7F5EE]'
+                                  ? 'bg-[#FFF9F7]'
                                   : 'bg-[#293529]'
                                 : 'bg-transparent'
                           }`}
@@ -295,7 +295,7 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
                                 {isPrioritized && (
                                   <>
                                     <span aria-hidden="true">·</span>
-                                    <span className={isLight ? 'text-[#394638] font-semibold' : 'text-[#E2CB92] font-semibold'}>
+                                    <span className={isLight ? 'text-[#211B20] font-semibold' : 'text-[#FFC7DE] font-semibold'}>
                                       Priority focus
                                     </span>
                                   </>
@@ -313,11 +313,11 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
                               className={`flex h-6 w-6 items-center justify-center rounded-md border transition-colors ${
                                 isPrioritized
                                   ? isLight
-                                    ? 'border-[#394638] bg-[#394638] text-[#FFFFFF]'
-                                    : 'border-[#E2CB92] bg-[#E2CB92] text-[#181F18]'
+                                    ? 'border-[#211B20] bg-[#211B20] text-[#FFFFFF]'
+                                    : 'border-[#FFC7DE] bg-[#FFC7DE] text-[#191419]'
                                   : isLight
-                                    ? 'border-[#394638]/22 text-[#394638]/55'
-                                    : 'border-[#E2CB92]/28 text-[#E2CB92]/60'
+                                    ? 'border-[#211B20]/22 text-[#211B20]/55'
+                                    : 'border-[#FFC7DE]/28 text-[#FFC7DE]/60'
                               }`}
                             >
                               {isPrioritized ? (
@@ -358,8 +358,8 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
                   onChange={(e) => setCompareTargetId(e.target.value)}
                   className={`min-h-[42px] rounded-xl border px-3 py-2 text-xs font-semibold cursor-pointer focus-ring ${
                     isLight
-                      ? 'border-[#394638]/24 bg-[#F7F5EE] text-[#222420]'
-                      : 'border-[#E2CB92]/28 bg-[#151C15] text-[#FFFFFF]'
+                      ? 'border-[#211B20]/24 bg-[#FFF9F7] text-[#211B20]'
+                      : 'border-[#FFC7DE]/28 bg-[#191419] text-[#FFFFFF]'
                   }`}
                 >
                   {ALL_SIGNATURE_PACKAGES.filter((item) => item.id !== pkg.id).map((item) => (
@@ -378,8 +378,8 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
                     <tr
                       className={
                         isLight
-                          ? 'bg-[#F3F0E7] text-[#394638]'
-                          : 'bg-[#151C15] text-[#E2CB92]'
+                          ? 'bg-[#F3F0E7] text-[#211B20]'
+                          : 'bg-[#191419] text-[#FFC7DE]'
                       }
                     >
                       <th className="px-4 py-3 font-semibold">Metric</th>
@@ -389,7 +389,7 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
                   </thead>
                   <tbody
                     className={`divide-y tabular-nums ${
-                      isLight ? 'divide-[#394638]/12' : 'divide-[#E2CB92]/14'
+                      isLight ? 'divide-[#211B20]/12' : 'divide-[#FFC7DE]/14'
                     }`}
                   >
                     <tr>
@@ -412,10 +412,10 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
                     </tr>
                     <tr>
                       <td className={`px-4 py-3 ${mutedText}`}>Net Savings</td>
-                      <td className={`px-4 py-3 font-mono font-semibold ${isLight ? 'text-[#737B4C]' : 'text-[#E2CB92]'}`}>
+                      <td className={`px-4 py-3 font-mono font-semibold ${isLight ? 'text-[#BA0057]' : 'text-[#FFC7DE]'}`}>
                         {pkg.savingsLabel} ({pkg.savingsPercent}%)
                       </td>
-                      <td className={`px-4 py-3 font-mono font-semibold ${isLight ? 'text-[#737B4C]' : 'text-[#E2CB92]'}`}>
+                      <td className={`px-4 py-3 font-mono font-semibold ${isLight ? 'text-[#BA0057]' : 'text-[#FFC7DE]'}`}>
                         {compareTarget.savingsLabel} ({compareTarget.savingsPercent}%)
                       </td>
                     </tr>
@@ -458,7 +458,7 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
                 {pkg.priceLabel}
               </span>
               {pkg.savingsAmount > 0 && (
-                <span className={`font-mono text-xs font-semibold tabular-nums ${isLight ? 'text-[#737B4C]' : 'text-[#E2CB92]'}`}>
+                <span className={`font-mono text-xs font-semibold tabular-nums ${isLight ? 'text-[#BA0057]' : 'text-[#FFC7DE]'}`}>
                   Save {pkg.savingsLabel}
                 </span>
               )}
@@ -472,11 +472,11 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
               rel="noopener noreferrer"
               className={`inline-flex min-h-[44px] items-center justify-center rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-ring ${
                 isLight
-                  ? 'border-[#394638]/24 text-[#222420] hover:bg-[#394638]/6'
-                  : 'border-[#E2CB92]/28 text-[#FFFFFF] hover:bg-[#FFFFFF]/8'
+                  ? 'border-[#211B20]/24 text-[#211B20] hover:bg-[#211B20]/6'
+                  : 'border-[#FFC7DE]/28 text-[#FFFFFF] hover:bg-[#FFFFFF]/8'
               }`}
             >
-              View on Salonist
+              Call the salon
             </a>
 
             <a
@@ -485,8 +485,8 @@ export const PackageWorkbench: React.FC<PackageWorkbenchProps> = ({ pkg, isLight
               rel="noopener noreferrer"
               className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] transition-colors whitespace-nowrap shrink-0 focus-ring ${
                 isLight
-                  ? 'bg-[#394638] text-[#FFFFFF] hover:bg-[#293428]'
-                  : 'bg-[#E2CB92] text-[#181F18] hover:bg-[#EFE0B4]'
+                  ? 'bg-[#211B20] text-[#FFFFFF] hover:bg-[#293428]'
+                  : 'bg-[#FFC7DE] text-[#191419] hover:bg-[#EFE0B4]'
               }`}
             >
               <span>Book on WhatsApp</span>

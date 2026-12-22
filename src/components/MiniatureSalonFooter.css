@@ -1,17 +1,17 @@
 /* ==========================================================================
-   Miniature NITA’S SALON World — Interactive Footer Scene
+   Miniature AKRUTI SALON & ACADEMY World — Interactive Footer Scene
    ========================================================================== */
 
 .msf-root {
-  --msf-bg: #0c0907;
+  --msf-bg: #191419;
   --msf-bg-soft: #16110d;
-  --msf-fg: #f7f1e8;
+  --msf-fg: #FFF9F7;
   --msf-muted: #c9b8a6;
-  --msf-border: rgba(229, 185, 111, 0.16);
+  --msf-border: rgba(255, 145, 190, 0.16);
   --msf-letter-face: #231915;
   --msf-letter-side: #120c0a;
-  --msf-letter-rim: rgba(229, 185, 111, 0.35);
-  --msf-glow: rgba(229, 185, 111, 0.28);
+  --msf-letter-rim: rgba(255, 145, 190, 0.35);
+  --msf-glow: rgba(255, 145, 190, 0.28);
   --msf-blush: rgba(232, 143, 168, 0.14);
   --msf-floor: rgba(255, 244, 230, 0.04);
   position: relative;
@@ -27,9 +27,9 @@
 html[data-theme="light"] .msf-root {
   --msf-bg: #f6eff0;
   --msf-bg-soft: #fdf9f7;
-  --msf-fg: #232c3b;
+  --msf-fg: #BA0057;
   --msf-muted: #5b5350;
-  --msf-border: rgba(35, 44, 59, 0.12);
+  --msf-border: rgba(186, 0, 87, 0.12);
   --msf-letter-face: #2a201c;
   --msf-letter-side: #140e0c;
   --msf-letter-rim: rgba(212, 164, 89, 0.45);
@@ -246,7 +246,7 @@ html[data-theme="light"] .msf-root {
   height: clamp(44px, 5vw, 72px);
   pointer-events: none;
   opacity: 0.72;
-  filter: drop-shadow(0 0 12px rgba(229, 185, 111, 0.65));
+  filter: drop-shadow(0 0 12px rgba(255, 145, 190, 0.65));
 }
 
 /* Floating Petals */
@@ -275,7 +275,7 @@ html[data-theme="light"] .msf-root {
   50% { transform: rotate(1.6deg); }
 }
 
-/* Giant 3D Extruded NITA’S SALON Architecture */
+/* Giant 3D Extruded AKRUTI SALON & ACADEMY Architecture */
 .msf-world {
   position: relative;
   width: 100%;

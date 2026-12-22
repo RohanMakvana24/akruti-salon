@@ -135,8 +135,8 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
         : 'Popular in bridal style';
 
   const panelClass = isLight
-    ? 'bg-[#f7f6f3] border border-[#e4e1dc] shadow-[0_1px_1px_rgba(0,0,0,0.02),0_10px_30px_-18px_rgba(40,30,20,0.18)]'
-    : 'bg-[#212A21] border border-[#313E31] shadow-[0_12px_30px_-14px_rgba(0,0,0,0.5)]';
+    ? 'bg-[#f7f6f3] border border-[#F8E5EC] shadow-[0_1px_1px_rgba(0,0,0,0.02),0_10px_30px_-18px_rgba(40,30,20,0.18)]'
+    : 'bg-[#2B2028] border border-[#402A37] shadow-[0_12px_30px_-14px_rgba(0,0,0,0.5)]';
 
   const bottomNavActive: 'home' | 'explore' | 'saved' = savedOnly
     ? 'saved'
@@ -152,12 +152,12 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
           className={`flex h-[40px] items-center gap-2 rounded-[22px] border px-3.5 transition-shadow ${
             isLight
               ? 'border-[#ebe8e2] bg-white shadow-[0_2px_10px_rgba(40,30,20,0.05)] focus-within:border-[#c9c3b8]'
-              : 'border-[#334033] bg-[#181F18] shadow-[0_2px_12px_rgba(0,0,0,0.28)] focus-within:border-[#B9A36A]'
+              : 'border-[#402A37] bg-[#191419] shadow-[0_2px_12px_rgba(0,0,0,0.28)] focus-within:border-[#FF91BE]'
           }`}
         >
           <Search
             className={`h-3.5 w-3.5 shrink-0 ${
-              isLight ? 'text-[#9b9892]' : 'text-[#8C9588]'
+              isLight ? 'text-[#98778A]' : 'text-[#98778A]'
             }`}
           />
           <input
@@ -168,8 +168,8 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
             aria-label="Search bridal makeup, hairstyles, draping, and ceremonies"
             className={`w-full bg-transparent text-[12px] outline-none ${
               isLight
-                ? 'text-[#151515] placeholder:text-[#9b9892]'
-                : 'text-[#F7F5EE] placeholder:text-[#8C9588]'
+                ? 'text-[#191419] placeholder:text-[#98778A]'
+                : 'text-[#FFF9F7] placeholder:text-[#98778A]'
             }`}
           />
           {searchQuery && (
@@ -178,7 +178,7 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
               onClick={() => onChangeSearch('')}
               aria-label="Clear search"
               className={`cursor-pointer rounded-full p-0.5 ${
-                isLight ? 'text-[#9b9892] hover:text-[#151515]' : 'text-[#8C9588] hover:text-[#F7F5EE]'
+                isLight ? 'text-[#98778A] hover:text-[#191419]' : 'text-[#98778A] hover:text-[#FFF9F7]'
               }`}
             >
               <X className="h-3.5 w-3.5" />
@@ -190,7 +190,7 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
       {/* Sliding-Underline Category Tabs */}
       <div
         className={`relative mt-2.5 border-b px-3.5 ${
-          isLight ? 'border-[#e4e1dc]' : 'border-[#313E31]'
+          isLight ? 'border-[#F8E5EC]' : 'border-[#402A37]'
         }`}
       >
         <div
@@ -217,11 +217,11 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
                 className={`shrink-0 cursor-pointer text-[12px] transition-colors ${
                   isActive
                     ? isLight
-                      ? 'font-medium text-[#151515]'
-                      : 'font-medium text-[#F7F5EE]'
+                      ? 'font-medium text-[#191419]'
+                      : 'font-medium text-[#FFF9F7]'
                     : isLight
-                      ? 'font-normal text-[#9b9892] hover:text-[#5e5c58]'
-                      : 'font-normal text-[#8C9588] hover:text-[#C6C9BC]'
+                      ? 'font-normal text-[#98778A] hover:text-[#67505D]'
+                      : 'font-normal text-[#98778A] hover:text-[#DDBACB]'
                 }`}
               >
                 {tab.label}
@@ -234,7 +234,7 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
             <span
               aria-hidden="true"
               className={`pointer-events-none absolute bottom-0 h-[2px] rounded-full transition-all duration-[400ms] [transition-timing-function:cubic-bezier(0.6,0,0.2,1)] ${
-                isLight ? 'bg-[#151515]' : 'bg-[#B9A36A]'
+                isLight ? 'bg-[#191419]' : 'bg-[#FF91BE]'
               }`}
               style={{
                 left: `${underline.left}px`,
@@ -251,7 +251,7 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
         <div className="mb-2 flex items-center justify-between">
           <span
             className={`text-[12px] font-semibold ${
-              isLight ? 'text-[#151515]' : 'text-[#F7F5EE]'
+              isLight ? 'text-[#191419]' : 'text-[#FFF9F7]'
             }`}
           >
             Shop by Ceremony
@@ -262,11 +262,11 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
             className={`cursor-pointer text-[11px] font-medium transition-colors ${
               activeCeremony
                 ? isLight
-                  ? 'text-[#151515] underline underline-offset-2'
-                  : 'text-[#B9A36A] underline underline-offset-2'
+                  ? 'text-[#191419] underline underline-offset-2'
+                  : 'text-[#FF91BE] underline underline-offset-2'
                 : isLight
-                  ? 'text-[#9b9892] hover:text-[#5e5c58]'
-                  : 'text-[#8C9588] hover:text-[#F7F5EE]'
+                  ? 'text-[#98778A] hover:text-[#67505D]'
+                  : 'text-[#98778A] hover:text-[#FFF9F7]'
             }`}
           >
             See all
@@ -286,11 +286,11 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
                 className={`flex h-[50px] cursor-pointer items-center justify-center rounded-[8px] border-[1.5px] px-1 text-center transition-all duration-200 hover:-translate-y-[2px] ${
                   isSelected
                     ? isLight
-                      ? 'border-[#151515] bg-white text-[#151515] shadow-sm'
-                      : 'border-[#B9A36A] bg-[#181F18] text-[#B9A36A]'
+                      ? 'border-[#191419] bg-white text-[#191419] shadow-sm'
+                      : 'border-[#FF91BE] bg-[#191419] text-[#FF91BE]'
                     : isLight
-                      ? 'border-transparent bg-[#ebe9e5] text-[#151515] hover:bg-[#e4e1db]'
-                      : 'border-transparent bg-[#283328] text-[#F7F5EE] hover:bg-[#2f3c2f]'
+                      ? 'border-transparent bg-[#F8E5EC] text-[#191419] hover:bg-[#e4e1db]'
+                      : 'border-transparent bg-[#2B2028] text-[#FFF9F7] hover:bg-[#2f3c2f]'
                 }`}
               >
                 {tile.styleVariant === 'tracked' && (
@@ -323,24 +323,24 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
           <div
             className={`mb-3 flex items-center justify-between rounded-[9px] border px-2.5 py-2 ${
               isLight
-                ? 'border-[#e4e1dc] bg-white'
-                : 'border-[#334033] bg-[#181F18]'
+                ? 'border-[#F8E5EC] bg-white'
+                : 'border-[#402A37] bg-[#191419]'
             }`}
           >
             <span
               className={`text-[11px] font-medium ${
-                isLight ? 'text-[#5e5c58]' : 'text-[#C6C9BC]'
+                isLight ? 'text-[#67505D]' : 'text-[#DDBACB]'
               }`}
             >
-              Wear full <strong className={isLight ? 'text-[#151515]' : 'text-[#F7F5EE]'}>{activeCeremonyMeta.name}</strong> look
+              Wear full <strong className={isLight ? 'text-[#191419]' : 'text-[#FFF9F7]'}>{activeCeremonyMeta.name}</strong> look
             </span>
             <button
               type="button"
               onClick={() => onApplyCeremonyFullLook(activeCeremonyMeta.id)}
               className={`cursor-pointer rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors ${
                 isLight
-                  ? 'bg-[#151515] text-white hover:bg-[#333]'
-                  : 'bg-[#B9A36A] text-[#181F18] hover:bg-[#cbb77e]'
+                  ? 'bg-[#191419] text-white hover:bg-[#333]'
+                  : 'bg-[#FF91BE] text-[#191419] hover:bg-[#cbb77e]'
               }`}
             >
               Apply all 4
@@ -352,14 +352,14 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
         <div className="mb-2.5 flex items-baseline justify-between">
           <span
             className={`text-[12px] font-semibold ${
-              isLight ? 'text-[#151515]' : 'text-[#F7F5EE]'
+              isLight ? 'text-[#191419]' : 'text-[#FFF9F7]'
             }`}
           >
             {gridHeading}
           </span>
           <span
             className={`text-[11px] tabular-nums ${
-              isLight ? 'text-[#9b9892]' : 'text-[#8C9588]'
+              isLight ? 'text-[#98778A]' : 'text-[#98778A]'
             }`}
           >
             {filteredItems.length} {filteredItems.length === 1 ? 'style' : 'styles'}
@@ -370,7 +370,7 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
         {filteredItems.length === 0 ? (
           <div
             className={`rounded-[10px] border border-dashed px-4 py-8 text-center ${
-              isLight ? 'border-[#d8d4cd] text-[#5e5c58]' : 'border-[#384638] text-[#9EA69A]'
+              isLight ? 'border-[#d8d4cd] text-[#67505D]' : 'border-[#402A37] text-[#9EA69A]'
             }`}
           >
             <p className="text-[12px] font-medium">No bridal styles match this filter.</p>
@@ -378,7 +378,7 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
               type="button"
               onClick={onResetAllFilters}
               className={`mt-2 cursor-pointer text-[11px] font-semibold underline underline-offset-2 ${
-                isLight ? 'text-[#151515]' : 'text-[#B9A36A]'
+                isLight ? 'text-[#191419]' : 'text-[#FF91BE]'
               }`}
             >
               Reset filters
@@ -409,11 +409,11 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
                     className={`relative aspect-[523/400] w-full cursor-pointer overflow-hidden rounded-[8px] border-[1.5px] transition-all duration-200 ${
                       isWearing
                         ? isLight
-                          ? 'border-[#151515] bg-[#ebe9e5]'
-                          : 'border-[#B9A36A] bg-[#181F18]'
+                          ? 'border-[#191419] bg-[#F8E5EC]'
+                          : 'border-[#FF91BE] bg-[#191419]'
                         : isLight
-                          ? 'border-transparent bg-[#ebe9e5] group-hover:border-[#d3cfc8]'
-                          : 'border-transparent bg-[#181F18] group-hover:border-[#495A49]'
+                          ? 'border-transparent bg-[#F8E5EC] group-hover:border-[#d3cfc8]'
+                          : 'border-transparent bg-[#191419] group-hover:border-[#495A49]'
                     }`}
                   >
                     <img loading="lazy" decoding="async"
@@ -435,9 +435,9 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
                       className={`absolute right-1.5 top-1.5 z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full backdrop-blur-md transition-transform duration-200 active:scale-90 ${
                         isSaved
                           ? isLight
-                            ? 'bg-white/95 text-[#151515] scale-105'
-                            : 'bg-[#181F18]/90 text-[#B9A36A] scale-105'
-                          : 'bg-white/80 text-[#5e5c58] hover:bg-white hover:text-[#151515]'
+                            ? 'bg-white/95 text-[#191419] scale-105'
+                            : 'bg-[#191419]/90 text-[#FF91BE] scale-105'
+                          : 'bg-white/80 text-[#67505D] hover:bg-white hover:text-[#191419]'
                       }`}
                     >
                       <Heart
@@ -452,8 +452,8 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
                       <span
                         className={`bridal-wearing-pop absolute bottom-1.5 left-1.5 z-10 rounded-[4px] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] ${
                           isLight
-                            ? 'bg-[#151515] text-white'
-                            : 'bg-[#B9A36A] text-[#181F18]'
+                            ? 'bg-[#191419] text-white'
+                            : 'bg-[#FF91BE] text-[#191419]'
                         }`}
                       >
                         WEARING
@@ -462,7 +462,7 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
 
                     {/* Hover "Try on" White Chip (Bottom-Right) */}
                     {!isWearing && (
-                      <span className="pointer-events-none absolute bottom-1.5 right-1.5 z-10 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-medium text-[#151515] opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100">
+                      <span className="pointer-events-none absolute bottom-1.5 right-1.5 z-10 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-medium text-[#191419] opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100">
                         Try on
                       </span>
                     )}
@@ -476,21 +476,21 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
                   >
                     <p
                       className={`text-[9px] font-semibold uppercase tracking-[0.12em] ${
-                        isLight ? 'text-[#151515]' : 'text-[#C6C9BC]'
+                        isLight ? 'text-[#191419]' : 'text-[#DDBACB]'
                       }`}
                     >
                       {SLOT_META[item.slot].shortLabel} · {item.ceremonyLabel}
                     </p>
                     <p
                       className={`truncate text-[11.5px] leading-snug ${
-                        isLight ? 'text-[#5e5c58]' : 'text-[#F7F5EE]'
+                        isLight ? 'text-[#67505D]' : 'text-[#FFF9F7]'
                       }`}
                     >
                       {item.name}
                     </p>
                     <p
                       className={`mt-0.5 text-[11.5px] font-medium tabular-nums ${
-                        isLight ? 'text-[#151515]' : 'text-[#B9A36A]'
+                        isLight ? 'text-[#191419]' : 'text-[#FF91BE]'
                       }`}
                     >
                       {formatINR(item.price)}
@@ -507,8 +507,8 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
       <div
         className={`grid grid-cols-5 border-t px-1 py-2 ${
           isLight
-            ? 'border-[#e4e1dc] bg-[#f7f6f3]'
-            : 'border-[#313E31] bg-[#1D261D]'
+            ? 'border-[#F8E5EC] bg-[#f7f6f3]'
+            : 'border-[#402A37] bg-[#1D261D]'
         }`}
       >
         <button
@@ -516,8 +516,8 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
           onClick={onResetAllFilters}
           className={`flex cursor-pointer flex-col items-center gap-0.5 text-[10px] transition-colors ${
             isLight
-              ? 'text-[#9b9892] hover:text-[#151515]'
-              : 'text-[#8C9588] hover:text-[#F7F5EE]'
+              ? 'text-[#98778A] hover:text-[#191419]'
+              : 'text-[#98778A] hover:text-[#FFF9F7]'
           }`}
         >
           <Home className="h-4 w-4" />
@@ -530,11 +530,11 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
           className={`flex cursor-pointer flex-col items-center gap-0.5 text-[10px] font-medium transition-colors ${
             bottomNavActive === 'explore'
               ? isLight
-                ? 'text-[#151515]'
-                : 'text-[#B9A36A]'
+                ? 'text-[#191419]'
+                : 'text-[#FF91BE]'
               : isLight
-                ? 'text-[#9b9892] hover:text-[#151515]'
-                : 'text-[#8C9588] hover:text-[#F7F5EE]'
+                ? 'text-[#98778A] hover:text-[#191419]'
+                : 'text-[#98778A] hover:text-[#FFF9F7]'
           }`}
         >
           <Compass className="h-4 w-4" />
@@ -546,8 +546,8 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
           onClick={onRunStylist}
           className={`flex cursor-pointer flex-col items-center gap-0.5 text-[10px] transition-colors ${
             isLight
-              ? 'text-[#737B4C] hover:text-[#151515]'
-              : 'text-[#B9A36A] hover:text-[#F7F5EE]'
+              ? 'text-[#BA0057] hover:text-[#191419]'
+              : 'text-[#FF91BE] hover:text-[#FFF9F7]'
           }`}
         >
           <Sparkles className="h-4 w-4" />
@@ -560,11 +560,11 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
           className={`relative flex cursor-pointer flex-col items-center gap-0.5 text-[10px] transition-colors ${
             savedOnly
               ? isLight
-                ? 'font-medium text-[#151515]'
-                : 'font-medium text-[#B9A36A]'
+                ? 'font-medium text-[#191419]'
+                : 'font-medium text-[#FF91BE]'
               : isLight
-                ? 'text-[#9b9892] hover:text-[#151515]'
-                : 'text-[#8C9588] hover:text-[#F7F5EE]'
+                ? 'text-[#98778A] hover:text-[#191419]'
+                : 'text-[#98778A] hover:text-[#FFF9F7]'
           }`}
         >
           <span className="relative">
@@ -573,8 +573,8 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
               <span
                 className={`absolute -right-2 -top-1 flex h-3.5 min-w-[14px] items-center justify-center rounded-full px-0.5 text-[8px] font-bold ${
                   isLight
-                    ? 'bg-[#151515] text-white'
-                    : 'bg-[#B9A36A] text-[#181F18]'
+                    ? 'bg-[#191419] text-white'
+                    : 'bg-[#FF91BE] text-[#191419]'
                 }`}
               >
                 {savedKeys.length}
@@ -589,8 +589,8 @@ export const BridalCatalogPanel: React.FC<BridalCatalogPanelProps> = ({
           onClick={onProfileClick}
           className={`flex cursor-pointer flex-col items-center gap-0.5 text-[10px] transition-colors ${
             isLight
-              ? 'text-[#9b9892] hover:text-[#151515]'
-              : 'text-[#8C9588] hover:text-[#F7F5EE]'
+              ? 'text-[#98778A] hover:text-[#191419]'
+              : 'text-[#98778A] hover:text-[#FFF9F7]'
           }`}
         >
           <UserRound className="h-4 w-4" />

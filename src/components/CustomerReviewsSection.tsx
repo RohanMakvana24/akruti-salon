@@ -7,7 +7,7 @@ import type { MarqueeTestimonial } from './ui/testimonials-with-marquee-utils/an
 const salonTestimonials: MarqueeTestimonial[] = FAITHFUL_REVIEWS.map((review) => ({
   id: review.id,
   name: review.reviewerName,
-  handle: `${review.relativeDateSnapshot} · Google Review`,
+  handle: 'Google review',
   description: review.verbatimQuote,
 }));
 
@@ -15,11 +15,11 @@ export function CustomerReviewsSection() {
   return (
     <TestimonialsMarquee
       id="reviews"
-      eyebrow="GOOGLE REVIEWS · RAJKOT, GUJARAT"
+      eyebrow="CLIENT REVIEWS · RAJKOT, GUJARAT"
       title="Trusted by our clients in Rajkot"
-      subtitle="What guests say about their haircuts, treatments, and salon visits."
+      subtitle="Selected Google reviews on makeup, hair, skin care and nails."
       testimonials={salonTestimonials}
-      ctaLabel="Read all reviews on Google"
+      ctaLabel="View Google reviews"
       ctaHref={BUSINESS_INFO.googleReviewsUrl}
     />
   );

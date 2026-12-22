@@ -1,3 +1,5 @@
+import { BUSINESS_INFO } from './barbershopData';
+
 export interface SalonFaqItem {
   id: string;
   question: string;
@@ -10,7 +12,7 @@ export const SALON_FAQS: SalonFaqItem[] = [
     id: 'walkin-vs-appointment',
     question: 'Do I need to book in advance, or are walk-ins welcome?',
     answer:
-      'Walk-ins are always welcome! However, to avoid waiting—especially on Friday evenings, weekends, and during wedding or Navratri seasons in Rajkot—we recommend booking your preferred slot via WhatsApp or phone call (+91 99799 97340).',
+      `Call ${BUSINESS_INFO.phoneDisplay} to check walk-in availability or reserve a time, especially on weekends and during wedding season.`,
     category: 'booking',
   },
   {
@@ -31,14 +33,14 @@ export const SALON_FAQS: SalonFaqItem[] = [
     id: 'hygiene-standards',
     question: 'What hygiene and sanitation standards do you follow for ladies services?',
     answer:
-      'Hygiene is our top priority at Nita’s Salon. We use fresh, single-use threading threads and waxing spatulas for every guest, medical-grade sanitization for manicure/pedicure tools and brushes, fresh sanitized towels, and a private, comfortable AC studio.',
+      'Hygiene is our top priority at Akruti Salon & Academy. We use fresh, single-use threading threads and waxing spatulas for every guest, medical-grade sanitization for manicure/pedicure tools and brushes, fresh sanitized towels, and a private, comfortable AC studio.',
     category: 'hygiene',
   },
   {
     id: 'exact-location-parking',
-    question: 'Where is Nita’s Salon located, and is parking available?',
+    question: 'Where is Akruti Salon & Academy located, and is parking available?',
     answer:
-      'We are located at Nita’s Building, Kotecha Cir, nr. hotel KK international, Near Kotecha Chowk, Kailash Nagar, Rajkot, Gujarat 360007, open Mon–Sun 10:00 AM to 8:00 PM. Convenient two-wheeler and four-wheeler parking is available right outside the salon.',
+      `Find us at ${BUSINESS_INFO.fullAddress}. ${BUSINESS_INFO.hours}. Call ahead for parking guidance.`,
     category: 'location',
   },
   {

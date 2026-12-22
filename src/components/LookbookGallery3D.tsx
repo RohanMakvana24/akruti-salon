@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { LeafThroughObject, withSoftBasicShadows } from 'leafthrough';
 import { BookOpen, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { GallerySkeleton } from './ui/gallery-skeleton';
+import './LookbookFlip.css';
 import { LOOKBOOK_VOLUMES, type LookbookVolume } from '../data/lookbookBooks';
 import {
   LookbookTextureBank,
@@ -210,16 +211,158 @@ function FallbackEditorialReader({
     });
   }, [isMobile, volume.pages.length]);
 
+  // ---- Lightweight CSS page-turn for the single-page (phone) reader ----
+  // Phones skip the WebGL scene to save GPU, so a 2D leaf turns over the spine instead.
+  const pageWrapRef = useRef<HTMLDivElement>(null);
+  const leafRef = useRef<HTMLDivElement>(null);
+  const leafCanvasRef = useRef<HTMLCanvasElement>(null);
+  const castRef = useRef<HTMLDivElement>(null);
+  const flippingRef = useRef(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduceMotion(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+  const canFlip = isMobile && !reduceMotion;
+
+  const flipTo = useCallback(
+    async (target: number, dir: 'next' | 'prev') => {
+      const base = rightCanvasRef.current;
+      const leaf = leafRef.current;
+      const leafCanvas = leafCanvasRef.current;
+      const cast = castRef.current;
+      const wrap = pageWrapRef.current;
+      if (flippingRef.current || !base || !leaf || !leafCanvas || !wrap || target === pageIdx) return;
+      if (target < 0 || target > volume.pages.length - 1) return;
+      flippingRef.current = true;
+      const width = 480;
+      const easing = 'cubic-bezier(.4,.0,.3,1)';
+      // Opening or closing the cover plays like the desktop book: zoom out so the spine sits in
+      // the middle, swing the cover fully across, then zoom back in to the page.
+      const spread = (dir === 'next' && pageIdx === 0) || (dir === 'prev' && target === 0);
+      const duration = spread ? 1650 : 950;
+      leaf.dataset.kind = spread ? 'cover' : 'page';
+
+      let zoom: Animation | null = null;
+      let turnTiming: KeyframeAnimationOptions = { duration, easing, fill: 'forwards' };
+      if (spread) {
+        const host = wrap.parentElement?.getBoundingClientRect() ?? wrap.getBoundingClientRect();
+        const r = wrap.getBoundingClientRect();
+        const centre = host.left + host.width / 2;
+        const scale = Math.min(0.62, (host.width / 2 - 10) / r.width);
+        // after scaling about its own centre, move the left edge (spine) onto the host centre
+        const tx = centre - (r.left + r.width / 2 - (r.width * scale) / 2);
+        const out = `translateX(${tx.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        zoom = wrap.animate(
+          [
+            { transform: 'none' },
+            { transform: out, offset: 0.26 },
+            { transform: out, offset: 0.76 },
+            { transform: 'none' },
+          ],
+          { duration, easing: 'cubic-bezier(.65,0,.35,1)' },
+        );
+        turnTiming = { duration: duration * 0.5, delay: duration * 0.26, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both' };
+      }
+
+      try {
+        if (dir === 'next') {
+          // The leaf is the page we're leaving; the next page is drawn underneath it first.
+          leafCanvas.width = base.width;
+          leafCanvas.height = base.height;
+          leafCanvas.getContext('2d')?.drawImage(base, 0, 0);
+          leaf.style.visibility = 'visible';
+          leaf.style.transform = 'rotateY(0deg)';
+          await renderLookbookPageToCanvas(base, volume, target, width);
+          setPageIdx(target);
+          cast?.animate([{ opacity: 0 }, { opacity: 0.6, offset: 0.6 }, { opacity: 0 }], turnTiming);
+          await leaf.animate(
+            spread
+              ? [
+                  { transform: 'rotateY(0deg)' },
+                  { transform: 'rotateY(-90deg) translateZ(30px)', offset: 0.5 },
+                  { transform: 'rotateY(-180deg)' },
+                ]
+              : [
+                  { transform: 'rotateY(0deg)' },
+                  { transform: 'rotateY(-28deg) translateZ(10px)', offset: 0.3 },
+                  { transform: 'rotateY(-72deg) translateZ(26px)', offset: 0.62 },
+                  { transform: 'rotateY(-180deg)' },
+                ],
+            turnTiming,
+          ).finished;
+        } else {
+          // The previous page swings back over from the left, then becomes the base page.
+          await renderLookbookPageToCanvas(leafCanvas, volume, target, width);
+          leaf.style.visibility = 'visible';
+          leaf.style.transform = 'rotateY(-180deg)';
+          cast?.animate([{ opacity: 0 }, { opacity: 0.6, offset: 0.45 }, { opacity: 0 }], turnTiming);
+          await leaf.animate(
+            spread
+              ? [
+                  { transform: 'rotateY(-180deg)' },
+                  { transform: 'rotateY(-90deg) translateZ(30px)', offset: 0.5 },
+                  { transform: 'rotateY(0deg)' },
+                ]
+              : [
+                  { transform: 'rotateY(-180deg)' },
+                  { transform: 'rotateY(-108deg) translateZ(26px)', offset: 0.38 },
+                  { transform: 'rotateY(-30deg) translateZ(10px)', offset: 0.72 },
+                  { transform: 'rotateY(0deg)' },
+                ],
+            turnTiming,
+          ).finished;
+          await renderLookbookPageToCanvas(base, volume, target, width);
+          setPageIdx(target);
+        }
+        if (zoom) await zoom.finished;
+      } catch {
+        setPageIdx(target);
+      } finally {
+        zoom?.cancel();
+        leaf.getAnimations().forEach((a) => a.cancel());
+        leaf.style.visibility = 'hidden';
+        flippingRef.current = false;
+      }
+    },
+    [pageIdx, volume],
+  );
+
+  const toggleCover = () => {
+    if (flippingRef.current) return;
+    setReversing(false);
+    if (pageIdx === 0) {
+      if (canFlip) void flipTo(1, 'next');
+      else goNext();
+    } else if (canFlip) {
+      void flipTo(0, 'prev');
+    } else {
+      setPageIdx(0);
+    }
+  };
+
   const turnBack = shouldTurnBack(visiblePages, volume.pages.length, reversing);
-  const continueReading = () => {
-    setReversing(turnBack);
-    if (turnBack) goPrev();
+  const goNextAnimated = () => {
+    if (canFlip) void flipTo(Math.min(volume.pages.length - 1, pageIdx + 1), 'next');
     else goNext();
   };
+  const goPrevAnimated = () => {
+    if (canFlip) void flipTo(Math.max(0, pageIdx - 1), 'prev');
+    else goPrev();
+  };
+  const continueReading = () => {
+    if (flippingRef.current) return;
+    setReversing(turnBack);
+    if (turnBack) goPrevAnimated();
+    else goNextAnimated();
+  };
   const caption = getVisibleCaptions(volume, visiblePages);
-  const borderColor = theme === 'light' ? 'border-[#394638]/20' : 'border-[#A3AC96]/25';
-  const textPrimary = theme === 'light' ? 'text-[#222420]' : 'text-[#F7F5EE]';
-  const textMuted = theme === 'light' ? 'text-[#545A4F]' : 'text-[#A3AC96]';
+  const borderColor = theme === 'light' ? 'border-[#211B20]/20' : 'border-[#DDBACB]/25';
+  const textPrimary = theme === 'light' ? 'text-[#211B20]' : 'text-[#FFF9F7]';
+  const textMuted = theme === 'light' ? 'text-[#67505D]' : 'text-[#DDBACB]';
 
   return (
     <div
@@ -233,8 +376,8 @@ function FallbackEditorialReader({
         const dy = e.clientY - swipeStart.current.y;
         swipeStart.current = null;
         if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
-          if (dx < 0) goNext();
-          else goPrev();
+          if (dx < 0) goNextAnimated();
+          else goPrevAnimated();
         }
       }}
     >
@@ -247,12 +390,23 @@ function FallbackEditorialReader({
             aria-label={volume.pages[visiblePages[0]]?.alt}
           />
         )}
-        <canvas
-          ref={rightCanvasRef}
-          onClick={continueReading}
-          className={`min-w-0 max-h-[540px] w-auto cursor-pointer rounded-r-sm shadow-2xl border sm:max-h-[510px] ${borderColor}`}
-          aria-label={volume.pages[visiblePages[visiblePages.length - 1]]?.alt}
-        />
+        <div ref={pageWrapRef} className={`lb-page relative min-w-0 ${isMobile ? 'lb-page--book' : ''}`}>
+          <canvas
+            ref={rightCanvasRef}
+            onClick={continueReading}
+            className={`block min-w-0 max-h-[540px] w-auto max-w-full cursor-pointer rounded-r-sm shadow-2xl border sm:max-h-[510px] ${borderColor}`}
+            aria-label={volume.pages[visiblePages[visiblePages.length - 1]]?.alt}
+          />
+          {isMobile && (
+            <>
+              <div ref={castRef} className="lb-cast" aria-hidden="true" />
+              <div ref={leafRef} className="lb-leaf" aria-hidden="true" style={{ visibility: 'hidden' }}>
+                <canvas ref={leafCanvasRef} className="lb-leaf__front" />
+                <div className="lb-leaf__back" />
+              </div>
+            </>
+          )}
+        </div>
       </div>
 
       <div className="text-center px-4">
@@ -263,7 +417,7 @@ function FallbackEditorialReader({
       <div className="flex flex-wrap items-center justify-center gap-4">
         <button
           type="button"
-          onClick={goPrev}
+          onClick={goPrevAnimated}
           disabled={pageIdx === 0}
           className={`inline-flex h-10 w-10 items-center justify-center rounded-full border ${borderColor} ${textPrimary} disabled:opacity-35`}
           aria-label="Previous page"
@@ -281,6 +435,24 @@ function FallbackEditorialReader({
           title={turnBack ? 'Turn back one page' : 'Next page'}
         >
           {turnBack ? <RotateCcw className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+        </button>
+        <button
+          type="button"
+          onClick={toggleCover}
+          aria-label={pageIdx === 0 ? 'Open book' : 'Close book to cover'}
+          className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-3.5 font-mono text-[10px] uppercase tracking-[0.16em] transition ${borderColor} ${textPrimary} hover:opacity-80`}
+        >
+          {pageIdx === 0 ? (
+            <>
+              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              Open
+            </>
+          ) : (
+            <>
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              Close
+            </>
+          )}
         </button>
       </div>
 
@@ -464,7 +636,7 @@ export function LookbookGallery3D({ theme }: LookbookGallery3DProps) {
     renderer.domElement.style.touchAction = 'pan-y pinch-zoom';
     renderer.domElement.setAttribute(
       'aria-label',
-      'Nita’s Salon 3D Lookbook shelf. Drag or click pages to flip, click side books to focus, or use Left and Right arrow keys.',
+      'Akruti Salon & Academy 3D Lookbook shelf. Drag or click pages to flip, click side books to focus, or use Left and Right arrow keys.',
     );
     renderer.domElement.tabIndex = 0;
 
@@ -1102,10 +1274,10 @@ export function LookbookGallery3D({ theme }: LookbookGallery3DProps) {
   const isAtStart = pageInfo.page === 0;
   const turnBack = shouldTurnBack(pageInfo.visiblePages, pageInfo.pageCount, reversing);
 
-  const borderTone = theme === 'light' ? 'border-[#394638]/20' : 'border-[#A3AC96]/25';
-  const primaryText = theme === 'light' ? 'text-[#222420]' : 'text-[#F7F5EE]';
-  const mutedText = theme === 'light' ? 'text-[#545A4F]' : 'text-[#A3AC96]';
-  const accentText = theme === 'light' ? 'text-[#79543C]' : 'text-[#B9A36A]';
+  const borderTone = theme === 'light' ? 'border-[#211B20]/20' : 'border-[#DDBACB]/25';
+  const primaryText = theme === 'light' ? 'text-[#211B20]' : 'text-[#FFF9F7]';
+  const mutedText = theme === 'light' ? 'text-[#67505D]' : 'text-[#DDBACB]';
+  const accentText = theme === 'light' ? 'text-[#BA0057]' : 'text-[#FF91BE]';
 
   if (!webglReady) {
     return (
@@ -1127,8 +1299,8 @@ export function LookbookGallery3D({ theme }: LookbookGallery3DProps) {
       tabIndex={0}
       onKeyDown={handleKeyDown}
       role="region"
-      aria-label="Nita’s Salon 3D Lookbook Library"
-      className="relative w-full select-none outline-none focus-visible:ring-2 focus-visible:ring-[#B9A36A]/70"
+      aria-label="Akruti Salon & Academy 3D Lookbook Library"
+      className="relative w-full select-none outline-none focus-visible:ring-2 focus-visible:ring-[#FF91BE]/70"
     >
       {/* 3D Interactive Book Canvas Stage */}
       <div

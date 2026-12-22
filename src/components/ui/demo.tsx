@@ -9,8 +9,8 @@ const row = [
     name: 'Priya Patel',
     handle: 'Verified Rajkot Review',
     avatarColor: '#1a73e8',
-    content: 'Best ladies salon near Kotecha Chowk, Kailash Nagar. They take time to understand the layer cut you want.',
-    highlights: ['Kotecha Chowk'],
+    content: 'Best ladies salon near Indira Circle, University Road. They take time to understand the layer cut you want.',
+    highlights: ['Indira Circle'],
     rating: 5,
   },
   {

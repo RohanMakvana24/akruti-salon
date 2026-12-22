@@ -17,8 +17,10 @@ import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
 import { SpecialOffersSection } from './components/SpecialOffersSection';
 import { GroomingPackagesSection } from './components/GroomingPackagesSection';
-import { BridalAtelierStudio } from './components/BridalAtelierStudio';
+import { OurBridalsSection } from './components/OurBridalsSection';
+import { BridalCountdownSection } from './components/BridalCountdownSection';
 import { WhyChooseUsSection } from './components/WhyChooseUsSection';
+import { OurWorksSection } from './components/OurWorksSection';
 import { ProductsSection } from './components/ProductsSection';
 import { MeetYourBarberSection } from './components/MeetYourBarberSection';
 import { TransformationGallerySection } from './components/TransformationGallerySection';
@@ -37,9 +39,11 @@ const SiteSections = memo(function SiteSections() {
       <ServicesSection />
       <SpecialOffersSection />
       <GroomingPackagesSection />
-      <BridalAtelierStudio />
+      <OurBridalsSection />
+      <BridalCountdownSection />
       <WhyChooseUsSection />
       <ProductsSection />
+      <OurWorksSection />
       <MeetYourBarberSection />
       <TransformationGallerySection />
       <CustomerReviewsSection />
@@ -61,7 +65,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem('nita-salon-theme') ?? window.localStorage.getItem('relook-theme');
+      const saved = window.localStorage.getItem('akruti-salon-theme') ?? window.localStorage.getItem('relook-theme');
       if (saved === 'light' || saved === 'dark') setTheme(saved);
     } catch {
       // Keep the default theme when storage is unavailable.
@@ -71,7 +75,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
-      window.localStorage.setItem('nita-salon-theme', theme);
+      window.localStorage.setItem('akruti-salon-theme', theme);
     } catch {
       // Ignore storage quota errors in restricted iframes
     }
@@ -90,14 +94,14 @@ export default function App() {
     <div
       className={`min-h-screen flex flex-col transition-colors duration-300 ${
         theme === 'light'
-          ? 'bg-[#F7F5EE] text-[#222420]'
-          : 'bg-[#181F18] text-[#F7F5EE]'
+          ? 'bg-[#FFF9F7] text-[#211B20]'
+          : 'bg-[#191419] text-[#FFF9F7]'
       }`}
     >
       {/* Skip-to-content accessibility link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[300] focus:px-4 focus:py-2 focus:bg-[#737B4C] focus:text-[#FFFFFF] focus:font-bold focus:rounded-[4px]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[300] focus:px-4 focus:py-2 focus:bg-[#BA0057] focus:text-[#FFFFFF] focus:font-bold focus:rounded-[4px]"
       >
         Skip to main content
       </a>

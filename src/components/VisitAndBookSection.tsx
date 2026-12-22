@@ -6,7 +6,6 @@ import { BUSINESS_INFO } from '../data/barbershopData';
 import './VisitAndBookSection.css';
 import { BookingPlanner } from './BookingPlanner';
 import { BlurRevealHeading } from './ui/blur-reveal-heading';
-import { NitaSalonMap } from './NitaSalonMap';
 
 const DIRECTIONS_URL = BUSINESS_INFO.googleMapsUrl;
 
@@ -37,15 +36,15 @@ export const VisitAndBookSection: React.FC = () => {
             />
           </div>
           <p className="salon-visit__lede">
-            Nita’s Building, Kotecha Cir · Near Hotel KK International.
+            Ravi Ratna Park · Near Indira Circle.
             <br />
-            Find your chair at Nita’s Salon, Kailash Nagar, Rajkot.
+            Find your chair at Akruti Salon & Academy, Golden Park, Rajkot.
           </p>
         </div>
 
         <div className="salon-visit__grid">
           <div className="salon-visit__info">
-            <p className="salon-visit__eyebrow">KOTECHA CHOWK · KAILASH NAGAR · RAJKOT 360007</p>
+            <p className="salon-visit__eyebrow">INDIRA CIRCLE · UNIVERSITY ROAD · RAJKOT 360005</p>
             <h3>
               Great hair.
               <br />
@@ -55,7 +54,7 @@ export const VisitAndBookSection: React.FC = () => {
 
             <div className="mt-3 inline-flex items-center gap-2 text-xs font-medium opacity-80">
               <Clock size={14} aria-hidden="true" />
-              <span>Mon – Sun · 10:00 AM – 8:00 PM</span>
+              <span>{BUSINESS_INFO.hours}</span>
             </div>
 
             <div className="salon-visit__info-actions">
@@ -70,6 +69,7 @@ export const VisitAndBookSection: React.FC = () => {
               </a>
             </div>
 
+            <a className="salon-visit__link" href={`mailto:${BUSINESS_INFO.email}`}>{BUSINESS_INFO.email}</a>
             <button className="salon-visit__copy" type="button" onClick={copyAddress}>
               {copied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
               {copied ? 'Address copied' : 'Copy address'}
@@ -77,7 +77,13 @@ export const VisitAndBookSection: React.FC = () => {
           </div>
 
           <figure className="salon-visit__map">
-            <NitaSalonMap />
+            <iframe
+              className="absolute inset-0 size-full border-0"
+              title={`${BUSINESS_INFO.name} location in Rajkot`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              src={`https://www.google.com/maps?q=${encodeURIComponent(BUSINESS_INFO.name + ', ' + BUSINESS_INFO.fullAddress)}&z=17&output=embed`}
+            />
           </figure>
         </div>
 

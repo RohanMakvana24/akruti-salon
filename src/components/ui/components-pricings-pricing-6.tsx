@@ -60,39 +60,39 @@ const CARD_PALETTES: Record<
   }
 > = {
   blue: {
-    base: "bg-[#ECE9DF] dark:bg-[#2B362B]",
-    blobA: "bg-[#737B4C] dark:bg-[#737B4C]",
-    blobB: "bg-[#A3AC96] dark:bg-[#394638]",
+    base: "bg-[#F8E5EC] dark:bg-[#402A37]",
+    blobA: "bg-[#BA0057] dark:bg-[#BA0057]",
+    blobB: "bg-[#DDBACB] dark:bg-[#211B20]",
     avatarColor: "green",
   },
   purple: {
     base: "bg-[#F3EFE4] dark:bg-[#2D2A24]",
-    blobA: "bg-[#B9A36A] dark:bg-[#B9A36A]",
-    blobB: "bg-[#79543C] dark:bg-[#79543C]",
+    blobA: "bg-[#FF91BE] dark:bg-[#FF91BE]",
+    blobB: "bg-[#BA0057] dark:bg-[#BA0057]",
     avatarColor: "yellow",
   },
   amber: {
     base: "bg-[#F4EEE2] dark:bg-[#2E2720]",
-    blobA: "bg-[#B9A36A] dark:bg-[#B9A36A]",
-    blobB: "bg-[#A3AC96] dark:bg-[#79543C]",
+    blobA: "bg-[#FF91BE] dark:bg-[#FF91BE]",
+    blobB: "bg-[#DDBACB] dark:bg-[#BA0057]",
     avatarColor: "yellow",
   },
   teal: {
     base: "bg-[#EAECE4] dark:bg-[#243025]",
-    blobA: "bg-[#737B4C] dark:bg-[#737B4C]",
-    blobB: "bg-[#A3AC96] dark:bg-[#394638]",
+    blobA: "bg-[#BA0057] dark:bg-[#BA0057]",
+    blobB: "bg-[#DDBACB] dark:bg-[#211B20]",
     avatarColor: "green",
   },
   rose: {
     base: "bg-[#F2ECE5] dark:bg-[#31251E]",
-    blobA: "bg-[#79543C] dark:bg-[#79543C]",
-    blobB: "bg-[#B9A36A] dark:bg-[#B9A36A]",
+    blobA: "bg-[#BA0057] dark:bg-[#BA0057]",
+    blobB: "bg-[#FF91BE] dark:bg-[#FF91BE]",
     avatarColor: "orange",
   },
   slate: {
     base: "bg-[#ECECE6] dark:bg-[#252E25]",
-    blobA: "bg-[#394638] dark:bg-[#737B4C]",
-    blobB: "bg-[#A3AC96] dark:bg-[#394638]",
+    blobA: "bg-[#211B20] dark:bg-[#BA0057]",
+    blobB: "bg-[#DDBACB] dark:bg-[#211B20]",
     avatarColor: "green",
   },
 };
@@ -185,8 +185,8 @@ function PlanCard({ plan }: { plan: Plan6 }) {
             className={cn(
               "min-h-[44px] w-full rounded-full font-semibold whitespace-nowrap",
               plan.ctaDark
-                ? "bg-[#737B4C] text-[#FFFFFF] hover:bg-[#394638]"
-                : "border border-[#394638]/20 bg-[#FFFFFF]/90 text-[#394638] shadow-xs backdrop-blur-sm hover:bg-[#394638] hover:text-[#FFFFFF] dark:border-[#A3AC96]/30 dark:bg-[#394638] dark:text-[#F7F5EE] dark:hover:bg-[#737B4C]",
+                ? "bg-[#BA0057] text-[#FFFFFF] hover:bg-[#211B20]"
+                : "border border-[#211B20]/20 bg-[#FFFFFF]/90 text-[#211B20] shadow-xs backdrop-blur-sm hover:bg-[#211B20] hover:text-[#FFFFFF] dark:border-[#DDBACB]/30 dark:bg-[#211B20] dark:text-[#FFF9F7] dark:hover:bg-[#BA0057]",
             )}
             asChild
           >
@@ -466,7 +466,7 @@ export default function Pricing6({
                 className={cn(
                   "min-h-[38px] cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                   isSelected
-                    ? "bg-[#737B4C] text-[#FFFFFF] shadow-sm"
+                    ? "bg-[#BA0057] text-[#FFFFFF] shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >

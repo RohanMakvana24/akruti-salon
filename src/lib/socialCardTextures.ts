@@ -155,16 +155,16 @@ function drawCtaButton(
   if (useGoldFill) {
     const grad = context.createLinearGradient(68, 1220, 956, 1355);
     grad.addColorStop(0, '#CDBB88');
-    grad.addColorStop(0.55, '#B9A36A');
+    grad.addColorStop(0.55, '#FF91BE');
     grad.addColorStop(1, '#9E8750');
     rounded(context, 68, 1220, 888, 135, 18, grad);
-    text(context, label, 116, 1302, 34, '#222420', 600, 'Plus Jakarta Sans');
-    arrow(context, 882, 1287, '#222420');
+    text(context, label, 116, 1302, 34, '#211B20', 600, 'Plus Jakarta Sans');
+    arrow(context, 882, 1287, '#211B20');
   } else {
-    rounded(context, 68, 1220, 888, 135, 18, '#737B4C');
-    strokedRounded(context, 68, 1220, 888, 135, 18, 'rgba(57, 70, 56, 0.35)', 2);
+    rounded(context, 68, 1220, 888, 135, 18, '#BA0057');
+    strokedRounded(context, 68, 1220, 888, 135, 18, 'rgba(33, 27, 32, 0.35)', 2);
     text(context, label, 116, 1302, 34, '#FFFFFF', 600, 'Plus Jakarta Sans');
-    arrow(context, 882, 1287, '#F7F5EE');
+    arrow(context, 882, 1287, '#FFF9F7');
   }
 }
 
@@ -183,7 +183,7 @@ export async function createSocialCardTextures(
   ]);
 
   const [logo, bridal1, bridal2, bridal3, videoStill, icon] = await Promise.all([
-    loadImage('/assets/brand/nita-salon-icon-gold.webp'),
+    loadImage('/assets/brand/akruti-icon.png'),
     profile.id === 'instagram' ? loadImage('/assets/bridals/sangeet-caramel-glam.png') : null,
     profile.id === 'instagram' ? loadImage('/assets/bridals/reception-couture-blowout.png') : null,
     profile.id === 'instagram' ? loadImage('/assets/bridals/haldi-dewy-glow.png') : null,
@@ -192,12 +192,12 @@ export async function createSocialCardTextures(
   ]);
 
   const dark = profile.id === 'instagram' || theme === 'dark';
-  const paper = dark ? '#212A21' : '#FFFFFF';
-  const ink = dark ? '#F7F5EE' : '#222420';
-  const muted = dark ? '#A3AC96' : '#545A4F';
-  const gold = '#B9A36A';
-  const accentLabel = dark ? '#B9A36A' : '#79543C';
-  const hairline = dark ? 'rgba(185, 163, 106, 0.24)' : 'rgba(57, 70, 56, 0.14)';
+  const paper = dark ? '#2B2028' : '#FFFFFF';
+  const ink = dark ? '#FFF9F7' : '#211B20';
+  const muted = dark ? '#DDBACB' : '#67505D';
+  const gold = '#FF91BE';
+  const accentLabel = dark ? '#FF91BE' : '#BA0057';
+  const hairline = dark ? 'rgba(230, 0, 108, 0.24)' : 'rgba(33, 27, 32, 0.14)';
 
   const front = document.createElement('canvas');
   front.width = WIDTH;
@@ -210,14 +210,14 @@ export async function createSocialCardTextures(
   c.fillRect(0, 0, WIDTH, HEIGHT);
   if (dark) {
     const glow = c.createRadialGradient(WIDTH * 0.5, 220, 40, WIDTH * 0.5, 360, 740);
-    glow.addColorStop(0, 'rgba(185, 163, 106, 0.14)');
-    glow.addColorStop(1, 'rgba(33, 42, 33, 0)');
+    glow.addColorStop(0, 'rgba(230, 0, 108, 0.14)');
+    glow.addColorStop(1, 'rgba(43, 32, 40, 0)');
     c.fillStyle = glow;
     c.fillRect(0, 0, WIDTH, HEIGHT);
   }
 
   // Luxury inset pass border (keeps clear of punched slot at y=60..105)
-  strokedRounded(c, 32, 32, WIDTH - 64, HEIGHT - 64, 24, dark ? 'rgba(185, 163, 106, 0.28)' : 'rgba(115, 123, 76, 0.28)', 2);
+  strokedRounded(c, 32, 32, WIDTH - 64, HEIGHT - 64, 24, dark ? 'rgba(230, 0, 108, 0.28)' : 'rgba(186, 0, 87, 0.28)', 2);
 
   // Header bar (below slot)
   if (icon) c.drawImage(icon, 68, 134, 46, 46);
@@ -234,10 +234,10 @@ export async function createSocialCardTextures(
   c.stroke();
 
   // Brand identity crest
-  rounded(c, 68, 242, 122, 122, 61, '#394638');
-  strokedRounded(c, 68, 242, 122, 122, 61, '#B9A36A', 3);
+  rounded(c, 68, 242, 122, 122, 61, '#211B20');
+  strokedRounded(c, 68, 242, 122, 122, 61, '#FF91BE', 3);
   if (logo) c.drawImage(logo, 90, 259, 78, 88);
-  text(c, 'Nita’s Salon', 218, 290, 44, ink, 600);
+  text(c, 'Akruti Salon & Academy', 218, 290, 44, ink, 600);
   text(c, profile.handle, 218, 340, 29, muted, 500, 'Plus Jakarta Sans');
 
   // Visual preview stage (y = 402..804)
@@ -246,33 +246,33 @@ export async function createSocialCardTextures(
     const w = (888 - gap * 2) / 3;
     [bridal1, bridal2, bridal3].forEach((image, i) => {
       const x = 68 + i * (w + gap);
-      rounded(c, x, 402, w, 402, 14, '#2B362B');
+      rounded(c, x, 402, w, 402, 14, '#402A37');
       cover(c, image, x, 402, w, 402, 14);
-      strokedRounded(c, x, 402, w, 402, 14, 'rgba(185, 163, 106, 0.32)', 2);
+      strokedRounded(c, x, 402, w, 402, 14, 'rgba(230, 0, 108, 0.32)', 2);
     });
     const scrim = c.createLinearGradient(0, 690, 0, 804);
-    scrim.addColorStop(0, 'rgba(24, 31, 24, 0)');
-    scrim.addColorStop(1, 'rgba(24, 31, 24, 0.8)');
+    scrim.addColorStop(0, 'rgba(25, 20, 25, 0)');
+    scrim.addColorStop(1, 'rgba(25, 20, 25, 0.8)');
     rounded(c, 68, 690, 888, 114, 14, scrim);
-    text(c, 'LOOKBOOK · RAJKOT STUDIO', 96, 774, 22, '#F7F5EE', 600, 'Plus Jakarta Sans');
+    text(c, 'LOOKBOOK · RAJKOT STUDIO', 96, 774, 22, '#FFF9F7', 600, 'Plus Jakarta Sans');
   } else if (profile.id === 'facebook') {
-    rounded(c, 68, 402, 888, 402, 18, dark ? '#2B362B' : '#ECE9DF');
-    strokedRounded(c, 68, 402, 888, 402, 18, dark ? 'rgba(163,172,150,0.22)' : 'rgba(57,70,56,0.16)', 2);
+    rounded(c, 68, 402, 888, 402, 18, dark ? '#402A37' : '#F8E5EC');
+    strokedRounded(c, 68, 402, 888, 402, 18, dark ? 'rgba(221,186,203,0.22)' : 'rgba(33,27,32,0.16)', 2);
     if (icon) {
       c.save();
       c.globalAlpha = dark ? 0.08 : 0.06;
       c.drawImage(icon, 690, 480, 240, 310);
       c.restore();
     }
-    text(c, 'OUR KIND OF COMMUNITY', 114, 474, 22, dark ? '#A3AC96' : '#737B4C', 600, 'Plus Jakarta Sans');
-    text(c, 'Rooted in Rajkot.', 114, 578, 58, dark ? '#F7F5EE' : '#222420', 600);
-    text(c, 'Connected by style.', 114, 650, 58, dark ? '#B9A36A' : '#394638', 600);
-    text(c, 'JYOTI NAGAR · BEHIND CRYSTAL MALL', 114, 754, 23, dark ? '#A3AC96' : '#545A4F', 600, 'Plus Jakarta Sans');
+    text(c, 'OUR KIND OF COMMUNITY', 114, 474, 22, dark ? '#DDBACB' : '#BA0057', 600, 'Plus Jakarta Sans');
+    text(c, 'Rooted in Rajkot.', 114, 578, 58, dark ? '#FFF9F7' : '#211B20', 600);
+    text(c, 'Connected by style.', 114, 650, 58, dark ? '#FF91BE' : '#211B20', 600);
+    text(c, 'RAVI RATNA PARK · INDIRA CIRCLE', 114, 754, 23, dark ? '#DDBACB' : '#67505D', 600, 'Plus Jakarta Sans');
   } else if (profile.id === 'google') {
-    rounded(c, 68, 402, 888, 402, 18, dark ? '#2B362B' : '#F7F5EE');
-    strokedRounded(c, 68, 402, 888, 402, 18, dark ? 'rgba(185,163,106,0.28)' : 'rgba(185,163,106,0.42)', 2);
-    text(c, '“', 108, 534, 140, '#B9A36A', 400, 'Georgia');
-    text(c, '★ ★ ★ ★ ★', 688, 472, 28, '#B9A36A', 600);
+    rounded(c, 68, 402, 888, 402, 18, dark ? '#402A37' : '#FFF9F7');
+    strokedRounded(c, 68, 402, 888, 402, 18, dark ? 'rgba(230,0,108,0.28)' : 'rgba(230,0,108,0.42)', 2);
+    text(c, '“', 108, 534, 140, '#FF91BE', 400, 'Georgia');
+    text(c, '★ ★ ★ ★ ★', 688, 472, 28, '#FF91BE', 600);
     lines(
       c,
       review?.quote ?? 'Every visit feels calm, polished, and effortless.',
@@ -280,28 +280,28 @@ export async function createSocialCardTextures(
       580,
       788,
       46,
-      dark ? '#F7F5EE' : '#222420',
+      dark ? '#FFF9F7' : '#211B20',
       60
     );
-    rounded(c, 114, 722, 46, 46, 23, '#737B4C');
+    rounded(c, 114, 722, 46, 46, 23, '#BA0057');
     text(c, (review?.name ?? 'J')[0], 128, 755, 27, '#FFFFFF', 700);
-    text(c, review?.name ?? 'Nita’s Salon Client', 176, 754, 26, dark ? '#B9A36A' : '#394638', 600, 'Plus Jakarta Sans');
+    text(c, review?.name ?? 'Akruti Salon & Academy Client', 176, 754, 26, dark ? '#FF91BE' : '#211B20', 600, 'Plus Jakarta Sans');
     c.textAlign = 'right';
-    text(c, 'Verified Google Review', 910, 754, 22, dark ? '#A3AC96' : '#79543C', 500, 'Plus Jakarta Sans');
+    text(c, 'Google review', 910, 754, 22, dark ? '#DDBACB' : '#BA0057', 500, 'Plus Jakarta Sans');
     c.textAlign = 'left';
   } else {
-    rounded(c, 68, 402, 888, 402, 18, '#181F18');
+    rounded(c, 68, 402, 888, 402, 18, '#191419');
     cover(c, videoStill, 68, 402, 888, 402, 18);
     const scrim = c.createLinearGradient(0, 402, 0, 804);
-    scrim.addColorStop(0, 'rgba(24, 31, 24, 0.25)');
-    scrim.addColorStop(1, 'rgba(24, 31, 24, 0.72)');
+    scrim.addColorStop(0, 'rgba(25, 20, 25, 0.25)');
+    scrim.addColorStop(1, 'rgba(25, 20, 25, 0.72)');
     rounded(c, 68, 402, 888, 402, 18, scrim);
-    strokedRounded(c, 68, 402, 888, 402, 18, 'rgba(185, 163, 106, 0.35)', 2);
+    strokedRounded(c, 68, 402, 888, 402, 18, 'rgba(230, 0, 108, 0.35)', 2);
     c.beginPath();
     c.arc(512, 603, 66, 0, Math.PI * 2);
-    c.fillStyle = 'rgba(33, 42, 33, 0.6)';
+    c.fillStyle = 'rgba(43, 32, 40, 0.6)';
     c.fill();
-    c.strokeStyle = '#B9A36A';
+    c.strokeStyle = '#FF91BE';
     c.lineWidth = 3;
     c.stroke();
     c.beginPath();
@@ -309,9 +309,9 @@ export async function createSocialCardTextures(
     c.lineTo(496, 631);
     c.lineTo(542, 603);
     c.closePath();
-    c.fillStyle = '#F7F5EE';
+    c.fillStyle = '#FFF9F7';
     c.fill();
-    text(c, 'INSIDE THE CHAIR · STUDIO FILM', 110, 764, 23, '#F7F5EE', 600, 'Plus Jakarta Sans');
+    text(c, 'INSIDE THE CHAIR · STUDIO FILM', 110, 764, 23, '#FFF9F7', 600, 'Plus Jakarta Sans');
   }
 
   // Editorial copy (y = 875..1170)
@@ -323,7 +323,7 @@ export async function createSocialCardTextures(
   drawCtaButton(c, profile.action, dark);
 
   // Micro footer
-  text(c, 'NITA’S SALON · SOCIAL CLUB', 68, 1396, 19, muted, 600, 'Plus Jakarta Sans');
+  text(c, 'AKRUTI SALON & ACADEMY · SOCIAL CLUB', 68, 1396, 19, muted, 600, 'Plus Jakarta Sans');
   c.textAlign = 'right';
   text(c, 'DRAG · TAP TO FLIP', 956, 1396, 19, muted, 600, 'Plus Jakarta Sans');
   c.textAlign = 'left';
@@ -337,16 +337,16 @@ export async function createSocialCardTextures(
   const b = back.getContext('2d');
   if (!b) throw new Error('Canvas unavailable');
 
-  b.fillStyle = '#212A21';
+  b.fillStyle = '#2B2028';
   b.fillRect(0, 0, WIDTH, HEIGHT);
   const backGlow = b.createRadialGradient(WIDTH * 0.5, HEIGHT * 0.42, 40, WIDTH * 0.5, HEIGHT * 0.42, 640);
-  backGlow.addColorStop(0, 'rgba(185, 163, 106, 0.22)');
-  backGlow.addColorStop(1, 'rgba(33, 42, 33, 0)');
+  backGlow.addColorStop(0, 'rgba(230, 0, 108, 0.22)');
+  backGlow.addColorStop(1, 'rgba(43, 32, 40, 0)');
   b.fillStyle = backGlow;
   b.fillRect(0, 0, WIDTH, HEIGHT);
 
-  strokedRounded(b, 32, 32, WIDTH - 64, HEIGHT - 64, 24, 'rgba(185, 163, 106, 0.32)', 2);
-  strokedRounded(b, 56, 206, WIDTH - 112, 974, 18, 'rgba(163, 172, 150, 0.22)', 2);
+  strokedRounded(b, 32, 32, WIDTH - 64, HEIGHT - 64, 24, 'rgba(230, 0, 108, 0.32)', 2);
+  strokedRounded(b, 56, 206, WIDTH - 112, 974, 18, 'rgba(221, 186, 203, 0.22)', 2);
 
   if (icon) b.drawImage(icon, 68, 134, 46, 46);
   b.textAlign = 'right';
@@ -354,26 +354,26 @@ export async function createSocialCardTextures(
   b.textAlign = 'center';
 
   if (logo) b.drawImage(logo, 412, 300, 200, 226);
-  text(b, 'NITA’S SALON', 512, 636, 74, '#F7F5EE', 600, 'Cinzel');
+  text(b, 'AKRUTI SALON & ACADEMY', 512, 636, 46, '#FFF9F7', 600, 'Cinzel');
   text(b, 'HAIR · SKIN · BRIDAL · RAJKOT', 512, 694, 26, gold, 600, 'Plus Jakarta Sans');
 
   b.beginPath();
   b.moveTo(352, 746);
   b.lineTo(672, 746);
-  b.strokeStyle = 'rgba(185, 163, 106, 0.38)';
+  b.strokeStyle = 'rgba(230, 0, 108, 0.38)';
   b.lineWidth = 2;
   b.stroke();
 
-  lines(b, profile.headline, 512, 836, 760, 50, '#F7F5EE', 62, 600);
-  text(b, profile.handle, 512, 996, 30, '#A3AC96', 500, 'Plus Jakarta Sans');
-  text(b, 'JYOTI NAGAR · BEHIND CRYSTAL MALL', 512, 1060, 21, '#A3AC96', 600, 'Plus Jakarta Sans');
-  text(b, 'TAP TO FLIP · DRAG TO SWING', 512, 1132, 21, '#B9A36A', 600, 'Plus Jakarta Sans');
+  lines(b, profile.headline, 512, 836, 760, 50, '#FFF9F7', 62, 600);
+  text(b, profile.handle, 512, 996, 30, '#DDBACB', 500, 'Plus Jakarta Sans');
+  text(b, 'RAVI RATNA PARK · INDIRA CIRCLE', 512, 1060, 21, '#DDBACB', 600, 'Plus Jakarta Sans');
+  text(b, 'TAP TO FLIP · DRAG TO SWING', 512, 1132, 21, '#FF91BE', 600, 'Plus Jakarta Sans');
 
   b.textAlign = 'left';
   drawCtaButton(b, profile.action, true);
-  text(b, 'NITA’S SALON · SOCIAL CLUB', 68, 1396, 19, '#A3AC96', 600, 'Plus Jakarta Sans');
+  text(b, 'AKRUTI SALON & ACADEMY · SOCIAL CLUB', 68, 1396, 19, '#DDBACB', 600, 'Plus Jakarta Sans');
   b.textAlign = 'right';
-  text(b, 'OFFICIAL CIRCLE', 956, 1396, 19, '#A3AC96', 600, 'Plus Jakarta Sans');
+  text(b, 'OFFICIAL CIRCLE', 956, 1396, 19, '#DDBACB', 600, 'Plus Jakarta Sans');
   b.textAlign = 'left';
 
   // Woven lanyard strap texture (horizontal pattern rotated along strap in Lanyard.jsx)
@@ -383,9 +383,9 @@ export async function createSocialCardTextures(
   const s = strap.getContext('2d');
   if (!s) throw new Error('Canvas unavailable');
   s.scale(2, 2);
-  s.fillStyle = '#394638';
+  s.fillStyle = '#211B20';
   s.fillRect(0, 0, 240, 96);
-  s.strokeStyle = 'rgba(185, 163, 106, 0.5)';
+  s.strokeStyle = 'rgba(230, 0, 108, 0.5)';
   s.lineWidth = 1.5;
   s.setLineDash([5, 4]);
   s.beginPath();
@@ -396,7 +396,7 @@ export async function createSocialCardTextures(
   s.stroke();
   s.setLineDash([]);
   s.textAlign = 'center';
-  text(s, 'NITA’S · SALON', 120, 58, 28, '#B9A36A', 600, 'Cinzel');
+  text(s, 'AKRUTI · SALON', 120, 58, 28, '#FF91BE', 600, 'Cinzel');
 
   return { front, back, strap };
 }

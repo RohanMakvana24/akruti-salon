@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     'best ladies salon in rajkot',
     'women hair salon rajkot',
     'bridal makeup artist rajkot',
-    'kotecha chowk salon rajkot',
-    'kailash nagar rajkot salon',
+    'indira circle salon rajkot',
+    'university road rajkot salon',
     'balayage and keratin rajkot',
     'hydra glow facial rajkot',
     'gel nail art rajkot',
     'layer haircut ladies rajkot',
-    'nita salon rajkot',
+    'akruti salon rajkot',
   ],
   ...(SITE_URL ? {
     metadataBase: new URL(SITE_URL),
@@ -34,32 +34,28 @@ export const metadata: Metadata = {
   openGraph: {
     title: SEO_TITLE,
     ...(SITE_URL ? { url: `${SITE_URL}/` } : {}),
-    description:
-      "Premier ladies hair, skin & bridal studio at Nita’s Building, Kotecha Cir, nr. hotel KK international, Near Kotecha Chowk, Kailash Nagar, Rajkot 360007. Layer cuts, balayage, keratin smoothing, hydra facials & bridal makeup. Book via WhatsApp or call +91 99799 97340.",
+    description: SEO_DESCRIPTION,
     siteName: BUSINESS_INFO.name,
     locale: 'en_IN',
     type: 'website',
     images: [
       {
-        url: '/assets/brand/nita-salon-luxury-card.jpg',
+        url: '/assets/brand/akruti-card.jpg',
         width: 1200,
         height: 630,
-        alt: 'Nita’s Salon Rajkot - Ladies Hair, Skin and Bridal Studio',
+        alt: 'Akruti Salon & Academy Rajkot - Ladies Hair, Skin and Bridal Studio',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
     title: SEO_TITLE,
-    description:
-      'Book your next haircut, balayage, hydra facial, or bridal consultation at Nita’s Salon, Rajkot. Call +91 99799 97340.',
-    images: ['/assets/brand/nita-salon-luxury-card.jpg'],
+    description: SEO_DESCRIPTION,
+    images: ['/assets/brand/akruti-card.jpg'],
   },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '32x32' },
-      { url: '/assets/brand/nita-salon-icon-gold.png', type: 'image/png' },
-      { url: '/assets/brand/nita-salon-icon-gold.webp', type: 'image/webp' },
+      { url: '/assets/brand/akruti-icon.png', type: 'image/png' },
     ],
     apple: '/apple-touch-icon.png',
   },
@@ -71,7 +67,7 @@ const salonSchema = {
   ...(SITE_URL ? {
     '@id': `${SITE_URL}/#salon`,
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/assets/aistudio/image_c97f946c.png`,
+    logo: `${SITE_URL}/akruti-logo.png`,
   } : {}),
 };
 
@@ -87,9 +83,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap"
         />
       </head>
-      <body className="bg-[#F7F5EE] text-[#222420] antialiased selection:bg-[#737B4C] selection:text-[#FFFFFF]">
+      <body className="bg-[#FFF9F7] text-[#211B20] antialiased selection:bg-[#BA0057] selection:text-[#FFFFFF]">
         <Script id="theme-bootstrap" strategy="beforeInteractive">
-          {`try { const theme = localStorage.getItem('nita-salon-theme') || localStorage.getItem('relook-theme'); document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light'; } catch { document.documentElement.dataset.theme = 'light'; }`}
+          {`try { const theme = localStorage.getItem('akruti-salon-theme') || localStorage.getItem('relook-theme'); document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light'; } catch { document.documentElement.dataset.theme = 'light'; }`}
         </Script>
         {children}
         <script

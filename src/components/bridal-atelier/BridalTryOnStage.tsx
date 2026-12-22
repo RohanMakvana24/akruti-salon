@@ -197,12 +197,12 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
   const zoomOrigin = closeUp ? '50% 1%' : nailsCloseUp ? '50% 46%' : '50% 50%';
 
   const surfaceBtnClass = isLight
-    ? 'bg-[#fbfaf8] text-[#151515] border-[#e4e1dc] shadow-[0_2px_10px_rgba(30,24,18,0.08)] hover:border-[#c9c3b8]'
-    : 'bg-[#242E24] text-[#F7F5EE] border-[#384638] shadow-[0_4px_14px_rgba(0,0,0,0.34)] hover:border-[#B9A36A]';
+    ? 'bg-[#fbfaf8] text-[#191419] border-[#F8E5EC] shadow-[0_2px_10px_rgba(30,24,18,0.08)] hover:border-[#c9c3b8]'
+    : 'bg-[#2B2028] text-[#FFF9F7] border-[#402A37] shadow-[0_4px_14px_rgba(0,0,0,0.34)] hover:border-[#FF91BE]';
 
   const activeBtnClass = isLight
-    ? 'bg-[#151515] text-[#FFFFFF] border-[#151515] shadow-[0_6px_16px_rgba(21,21,21,0.22)]'
-    : 'bg-[#B9A36A] text-[#181F18] border-[#B9A36A] shadow-[0_6px_16px_rgba(0,0,0,0.36)]';
+    ? 'bg-[#191419] text-[#FFFFFF] border-[#191419] shadow-[0_6px_16px_rgba(25,20,25,0.22)]'
+    : 'bg-[#FF91BE] text-[#191419] border-[#FF91BE] shadow-[0_6px_16px_rgba(0,0,0,0.36)]';
 
   return (
     <div className="relative flex h-full min-h-[600px] w-full items-center justify-center overflow-hidden select-none lg:min-h-[760px]">
@@ -222,8 +222,8 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
         <div
           className={`absolute inset-0 ${
             isLight
-              ? 'bg-gradient-to-b from-[#F7F5EE]/15 via-transparent to-[#181512]/25'
-              : 'bg-gradient-to-b from-[#181F18]/35 via-[#181F18]/15 to-[#181F18]/55'
+              ? 'bg-gradient-to-b from-[#FFF9F7]/15 via-transparent to-[#181512]/25'
+              : 'bg-gradient-to-b from-[#191419]/35 via-[#191419]/15 to-[#191419]/55'
           }`}
         />
 
@@ -242,7 +242,7 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
         )}
 
         {/* AR Status Tag */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-[#151515]/75 px-3 py-1 backdrop-blur-md">
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-[#191419]/75 px-3 py-1 backdrop-blur-md">
           <span className="flex items-center gap-2 text-[11px] font-medium tracking-[0.04em] text-white">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#ef4444]" />
             AR preview · bridal suite
@@ -264,8 +264,8 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
       <div
         className={`absolute right-[4%] top-[3%] z-30 flex items-center rounded-full border p-0.5 backdrop-blur-md lg:right-[6%] ${
           isLight
-            ? 'border-[#e4e1dc] bg-[#fbfaf8]/95 shadow-[0_2px_10px_rgba(30,24,18,0.07)]'
-            : 'border-[#384638] bg-[#212A21]/95 shadow-[0_4px_14px_rgba(0,0,0,0.3)]'
+            ? 'border-[#F8E5EC] bg-[#fbfaf8]/95 shadow-[0_2px_10px_rgba(30,24,18,0.07)]'
+            : 'border-[#402A37] bg-[#2B2028]/95 shadow-[0_4px_14px_rgba(0,0,0,0.3)]'
         }`}
         role="group"
         aria-label="Preview environment mode"
@@ -273,7 +273,7 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
         <span
           aria-hidden="true"
           className={`pointer-events-none absolute bottom-0.5 top-0.5 w-[calc(50%-2px)] rounded-full transition-transform duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] ${
-            isLight ? 'bg-[#151515]' : 'bg-[#B9A36A]'
+            isLight ? 'bg-[#191419]' : 'bg-[#FF91BE]'
           }`}
           style={{ transform: arMode ? 'translateX(100%)' : 'translateX(0%)' }}
         />
@@ -284,10 +284,10 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
             !arMode
               ? isLight
                 ? 'text-white'
-                : 'text-[#181F18]'
+                : 'text-[#191419]'
               : isLight
-                ? 'text-[#5e5c58]'
-                : 'text-[#C6C9BC]'
+                ? 'text-[#67505D]'
+                : 'text-[#DDBACB]'
           }`}
         >
           3D
@@ -299,10 +299,10 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
             arMode
               ? isLight
                 ? 'text-white'
-                : 'text-[#181F18]'
+                : 'text-[#191419]'
               : isLight
-                ? 'text-[#5e5c58]'
-                : 'text-[#C6C9BC]'
+                ? 'text-[#67505D]'
+                : 'text-[#DDBACB]'
           }`}
         >
           AR
@@ -322,7 +322,7 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
           >
             <Undo2 className="h-4 w-4" />
           </button>
-          <span className="pointer-events-none absolute left-full ml-2.5 whitespace-nowrap rounded-full bg-[#151515] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100">
+          <span className="pointer-events-none absolute left-full ml-2.5 whitespace-nowrap rounded-full bg-[#191419] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100">
             Undo change
           </span>
         </div>
@@ -337,7 +337,7 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
           >
             <UserRound className="h-4 w-4" />
           </button>
-          <span className="pointer-events-none absolute left-full ml-2.5 whitespace-nowrap rounded-full bg-[#151515] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100">
+          <span className="pointer-events-none absolute left-full ml-2.5 whitespace-nowrap rounded-full bg-[#191419] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100">
             Bride profile · Rajkot
           </span>
         </div>
@@ -362,7 +362,7 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
               >
                 <Icon className="h-4 w-4" />
               </button>
-              <span className="pointer-events-none absolute left-full ml-2.5 whitespace-nowrap rounded-full bg-[#151515] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100">
+              <span className="pointer-events-none absolute left-full ml-2.5 whitespace-nowrap rounded-full bg-[#191419] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100">
                 {SLOT_META[slot].shortLabel}{activeItem && ` · ${activeItem.name}`}
               </span>
             </div>
@@ -377,13 +377,13 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
             aria-label="Bridal Stylist surprise curated look"
             className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition-all duration-200 hover:scale-[1.08] lg:h-10 lg:w-10 ${
               isLight
-                ? 'border-[#737B4C]/35 bg-[#fbfaf8] text-[#737B4C] shadow-[0_2px_10px_rgba(30,24,18,0.08)] hover:bg-[#151515] hover:text-white'
-                : 'border-[#B9A36A]/45 bg-[#242E24] text-[#B9A36A] shadow-[0_4px_14px_rgba(0,0,0,0.34)] hover:bg-[#B9A36A] hover:text-[#181F18]'
+                ? 'border-[#BA0057]/35 bg-[#fbfaf8] text-[#BA0057] shadow-[0_2px_10px_rgba(30,24,18,0.08)] hover:bg-[#191419] hover:text-white'
+                : 'border-[#FF91BE]/45 bg-[#2B2028] text-[#FF91BE] shadow-[0_4px_14px_rgba(0,0,0,0.34)] hover:bg-[#FF91BE] hover:text-[#191419]'
             }`}
           >
             <Wand2 className="h-4 w-4" />
           </button>
-          <span className="pointer-events-none absolute left-full ml-2.5 whitespace-nowrap rounded-full bg-[#151515] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100">
+          <span className="pointer-events-none absolute left-full ml-2.5 whitespace-nowrap rounded-full bg-[#191419] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100">
             Bridal Stylist · Surprise me
           </span>
         </div>
@@ -393,8 +393,8 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
       <div
         className={`absolute right-[3%] top-[12%] z-30 flex flex-col gap-1.5 rounded-[10px] border p-1.5 backdrop-blur-md lg:right-[4%] ${
           isLight
-            ? 'border-[#e4e1dc] bg-[#fbfaf8]/95 shadow-[0_1px_1px_rgba(0,0,0,0.02),0_10px_30px_-16px_rgba(40,30,20,0.2)]'
-            : 'border-[#334033] bg-[#212A21]/95 shadow-[0_12px_28px_rgba(0,0,0,0.42)]'
+            ? 'border-[#F8E5EC] bg-[#fbfaf8]/95 shadow-[0_1px_1px_rgba(0,0,0,0.02),0_10px_30px_-16px_rgba(40,30,20,0.2)]'
+            : 'border-[#402A37] bg-[#2B2028]/95 shadow-[0_12px_28px_rgba(0,0,0,0.42)]'
         }`}
         aria-label="Active bridal look pieces"
       >
@@ -414,11 +414,11 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
               className={`group relative h-[52px] w-[46px] cursor-pointer overflow-hidden rounded-[7px] border-[1.5px] transition-all duration-200 lg:h-[60px] lg:w-[54px] ${
                 isHighlighted
                   ? isLight
-                    ? 'border-[#151515] scale-[1.03]'
-                    : 'border-[#B9A36A] scale-[1.03]'
+                    ? 'border-[#191419] scale-[1.03]'
+                    : 'border-[#FF91BE] scale-[1.03]'
                   : isLight
-                    ? 'border-transparent bg-[#ebe9e5] hover:border-[#151515]'
-                    : 'border-transparent bg-[#181F18] hover:border-[#B9A36A]'
+                    ? 'border-transparent bg-[#F8E5EC] hover:border-[#191419]'
+                    : 'border-transparent bg-[#191419] hover:border-[#FF91BE]'
               }`}
             >
               {item && (
@@ -465,8 +465,8 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
             style={{
               background: isLight
                 ? 'radial-gradient(ellipse at 50% 38%, #fdfcfb 0%, #f3f1ee 60%, #e7e4df 100%)'
-                : 'radial-gradient(ellipse at 50% 38%, #344134 0%, #283328 60%, #1f281f 100%)',
-              border: isLight ? '1px solid rgba(255,255,255,0.85)' : '1px solid rgba(185,163,106,0.18)',
+                : 'radial-gradient(ellipse at 50% 38%, #344134 0%, #2B2028 60%, #1f281f 100%)',
+              border: isLight ? '1px solid rgba(255,255,255,0.85)' : '1px solid rgba(230,0,108,0.18)',
             }}
           >
             {/* Continuously rotating dashed SVG ring */}
@@ -482,7 +482,7 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
                 rx="156"
                 ry="42"
                 fill="none"
-                stroke={isLight ? 'rgba(0,0,0,0.13)' : 'rgba(247,245,238,0.2)'}
+                stroke={isLight ? 'rgba(0,0,0,0.13)' : 'rgba(255,249,247,0.2)'}
                 strokeWidth="1.2"
                 strokeDasharray="3 5"
                 pathLength={300}
@@ -493,7 +493,7 @@ export const BridalTryOnStage: React.FC<BridalTryOnStageProps> = ({
           {/* ⟲ 360° ⟳ Label on Platform Front Lip */}
           <div
             className={`absolute bottom-[2px] left-1/2 flex -translate-x-1/2 items-center gap-2 text-[10px] font-semibold tracking-[0.14em] ${
-              isLight ? 'text-[#5e5c58]' : 'text-[#C6C9BC]'
+              isLight ? 'text-[#67505D]' : 'text-[#DDBACB]'
             }`}
           >
             <span className="inline-block transition-transform duration-300 group-hover/tt:-translate-x-1">

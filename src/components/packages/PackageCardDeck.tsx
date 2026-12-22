@@ -134,7 +134,7 @@ export const PackageCardDeck: React.FC<PackageCardDeckProps> = ({
                 borderColor: pkg.theme.borderTint,
                 boxShadow: isFront
                   ? isLight
-                    ? '0 28px 58px -24px rgba(34, 36, 32, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14)'
+                    ? '0 28px 58px -24px rgba(33, 27, 32, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14)'
                     : '0 28px 64px -22px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12)'
                   : '0 14px 32px -18px rgba(0, 0, 0, 0.45)',
               }}
@@ -319,8 +319,8 @@ export const PackageCardDeck: React.FC<PackageCardDeckProps> = ({
           aria-label="Previous package card"
           className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-default focus-ring ${
             isLight
-              ? 'border-[#394638]/22 bg-[#FFFFFF] text-[#222420] hover:border-[#394638]/55'
-              : 'border-[#E2CB92]/26 bg-[#202920] text-[#FFFFFF] hover:border-[#E2CB92]/60'
+              ? 'border-[#211B20]/22 bg-[#FFFFFF] text-[#211B20] hover:border-[#211B20]/55'
+              : 'border-[#FFC7DE]/26 bg-[#2B2028] text-[#FFFFFF] hover:border-[#FFC7DE]/60'
           }`}
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -329,7 +329,7 @@ export const PackageCardDeck: React.FC<PackageCardDeckProps> = ({
         <span
           aria-live="polite"
           className={`font-mono text-xs font-semibold tracking-[0.14em] tabular-nums ${
-            isLight ? 'text-[#545A4F]' : 'text-[#CDD5C2]'
+            isLight ? 'text-[#67505D]' : 'text-[#DDBACB]'
           }`}
         >
           {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
@@ -342,8 +342,8 @@ export const PackageCardDeck: React.FC<PackageCardDeckProps> = ({
           aria-label="Next package card"
           className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-default focus-ring ${
             isLight
-              ? 'border-[#394638]/22 bg-[#FFFFFF] text-[#222420] hover:border-[#394638]/55'
-              : 'border-[#E2CB92]/26 bg-[#202920] text-[#FFFFFF] hover:border-[#E2CB92]/60'
+              ? 'border-[#211B20]/22 bg-[#FFFFFF] text-[#211B20] hover:border-[#211B20]/55'
+              : 'border-[#FFC7DE]/26 bg-[#2B2028] text-[#FFFFFF] hover:border-[#FFC7DE]/60'
           }`}
         >
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -352,7 +352,7 @@ export const PackageCardDeck: React.FC<PackageCardDeckProps> = ({
 
       <p
         className={`mt-2 text-center text-xs ${
-          isLight ? 'text-[#545A4F]' : 'text-[#A3AC96]'
+          isLight ? 'text-[#67505D]' : 'text-[#DDBACB]'
         }`}
       >
         Drag card left or right, or tap the stack to flip passes

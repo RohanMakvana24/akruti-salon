@@ -79,8 +79,8 @@ const HarmonyScoreRow: React.FC<{
           className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
             passed
               ? isLight
-                ? 'border-[#151515] bg-[#151515] text-white'
-                : 'border-[#B9A36A] bg-[#B9A36A] text-[#181F18]'
+                ? 'border-[#191419] bg-[#191419] text-white'
+                : 'border-[#FF91BE] bg-[#FF91BE] text-[#191419]'
               : isLight
                 ? 'border-[#d3cfc8] bg-transparent text-transparent'
                 : 'border-[#425242] bg-transparent text-transparent'
@@ -90,28 +90,28 @@ const HarmonyScoreRow: React.FC<{
         </span>
         <span
           className={`truncate font-medium ${
-            isLight ? 'text-[#222420]' : 'text-[#F7F5EE]'
+            isLight ? 'text-[#211B20]' : 'text-[#FFF9F7]'
           }`}
         >
           {metric.label}
         </span>
         <Info
           className={`h-3 w-3 shrink-0 ${
-            isLight ? 'text-[#9b9892]' : 'text-[#8C9588]'
+            isLight ? 'text-[#98778A]' : 'text-[#98778A]'
           }`}
         />
       </div>
 
       <span
         className={`shrink-0 font-semibold tabular-nums ${
-          isLight ? 'text-[#151515]' : 'text-[#F7F5EE]'
+          isLight ? 'text-[#191419]' : 'text-[#FFF9F7]'
         }`}
       >
         {animatedScore}%
       </span>
 
       {/* Hover Note Bubble */}
-      <div className="pointer-events-none absolute -top-9 left-0 z-30 max-w-[240px] rounded-[8px] bg-[#151515] px-2.5 py-1.5 text-[11px] leading-snug text-white opacity-0 shadow-lg transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100">
+      <div className="pointer-events-none absolute -top-9 left-0 z-30 max-w-[240px] rounded-[8px] bg-[#191419] px-2.5 py-1.5 text-[11px] leading-snug text-white opacity-0 shadow-lg transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100">
         {metric.note}
       </div>
     </div>
@@ -168,8 +168,8 @@ export const BridalLookSummaryColumn: React.FC<BridalLookSummaryColumnProps> = (
   }, [look]);
 
   const panelClass = isLight
-    ? 'bg-[#f7f6f3] border border-[#e4e1dc] shadow-[0_1px_1px_rgba(0,0,0,0.02),0_10px_30px_-18px_rgba(40,30,20,0.18)]'
-    : 'bg-[#212A21] border border-[#313E31] shadow-[0_12px_30px_-14px_rgba(0,0,0,0.5)]';
+    ? 'bg-[#f7f6f3] border border-[#F8E5EC] shadow-[0_1px_1px_rgba(0,0,0,0.02),0_10px_30px_-18px_rgba(40,30,20,0.18)]'
+    : 'bg-[#2B2028] border border-[#402A37] shadow-[0_12px_30px_-14px_rgba(0,0,0,0.5)]';
 
   return (
     <div className="flex h-full flex-col gap-3">
@@ -178,19 +178,19 @@ export const BridalLookSummaryColumn: React.FC<BridalLookSummaryColumnProps> = (
         {/* Header + Animated Live INR Total */}
         <div
           className={`flex items-baseline justify-between border-b pb-3 ${
-            isLight ? 'border-[#e4e1dc]' : 'border-[#313E31]'
+            isLight ? 'border-[#F8E5EC]' : 'border-[#402A37]'
           }`}
         >
           <span
             className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${
-              isLight ? 'text-[#151515]' : 'text-[#F7F5EE]'
+              isLight ? 'text-[#191419]' : 'text-[#FFF9F7]'
             }`}
           >
             YOUR LOOK
           </span>
           <span
             className={`text-[15px] font-semibold tabular-nums ${
-              isLight ? 'text-[#151515]' : 'text-[#B9A36A]'
+              isLight ? 'text-[#191419]' : 'text-[#FF91BE]'
             }`}
           >
             {formatINR(animatedTotal)}
@@ -223,7 +223,7 @@ export const BridalLookSummaryColumn: React.FC<BridalLookSummaryColumnProps> = (
                 className={`group flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] p-1.5 text-left transition-colors duration-200 ${
                   isHighlighted
                     ? isLight
-                      ? 'bg-[#ebe9e5]'
+                      ? 'bg-[#F8E5EC]'
                       : 'bg-[#2A352A]'
                     : isLight
                       ? 'hover:bg-[#efede9]'
@@ -235,11 +235,11 @@ export const BridalLookSummaryColumn: React.FC<BridalLookSummaryColumnProps> = (
                   className={`relative h-[56px] w-[64px] shrink-0 overflow-hidden rounded-[8px] border ${
                     isHighlighted
                       ? isLight
-                        ? 'border-[#151515]'
-                        : 'border-[#B9A36A]'
+                        ? 'border-[#191419]'
+                        : 'border-[#FF91BE]'
                       : isLight
-                        ? 'border-[#e4e1dc] bg-[#ebe9e5]'
-                        : 'border-[#334033] bg-[#181F18]'
+                        ? 'border-[#F8E5EC] bg-[#F8E5EC]'
+                        : 'border-[#402A37] bg-[#191419]'
                   }`}
                 >
                   {item && (
@@ -256,21 +256,21 @@ export const BridalLookSummaryColumn: React.FC<BridalLookSummaryColumnProps> = (
                 <div className="min-w-0 flex-1">
                   <p
                     className={`text-[9px] font-semibold uppercase tracking-[0.14em] ${
-                      isLight ? 'text-[#9b9892]' : 'text-[#8C9588]'
+                      isLight ? 'text-[#98778A]' : 'text-[#98778A]'
                     }`}
                   >
                     {SLOT_META[slot].shortLabel} {item && `· ${item.ceremonyLabel}`}
                   </p>
                   <p
                     className={`truncate text-[12px] font-medium ${
-                      isLight ? 'text-[#151515]' : 'text-[#F7F5EE]'
+                      isLight ? 'text-[#191419]' : 'text-[#FFF9F7]'
                     }`}
                   >
                     {item?.name ?? 'Choose a style'}
                   </p>
                   <p
                     className={`text-[11px] font-medium tabular-nums ${
-                      isLight ? 'text-[#5e5c58]' : 'text-[#B9A36A]'
+                      isLight ? 'text-[#67505D]' : 'text-[#FF91BE]'
                     }`}
                   >
                     {item && formatINR(item.price)}
@@ -279,7 +279,7 @@ export const BridalLookSummaryColumn: React.FC<BridalLookSummaryColumnProps> = (
 
                 <ChevronRight
                   className={`h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-[2px] ${
-                    isLight ? 'text-[#9b9892] group-hover:text-[#151515]' : 'text-[#8C9588] group-hover:text-[#F7F5EE]'
+                    isLight ? 'text-[#98778A] group-hover:text-[#191419]' : 'text-[#98778A] group-hover:text-[#FFF9F7]'
                   }`}
                 />
               </button>
@@ -291,12 +291,12 @@ export const BridalLookSummaryColumn: React.FC<BridalLookSummaryColumnProps> = (
         {harmonyScores.length > 0 && (
           <div
             className={`border-t pt-3 ${
-              isLight ? 'border-[#e4e1dc]' : 'border-[#313E31]'
+              isLight ? 'border-[#F8E5EC]' : 'border-[#402A37]'
             }`}
           >
             <p
               className={`mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] ${
-                isLight ? 'text-[#9b9892]' : 'text-[#8C9588]'
+                isLight ? 'text-[#98778A]' : 'text-[#98778A]'
               }`}
             >
               STYLE & FIT
@@ -323,8 +323,8 @@ export const BridalLookSummaryColumn: React.FC<BridalLookSummaryColumnProps> = (
             disabled={!whatsappUrl}
             className={`relative disabled:cursor-default disabled:opacity-50 flex h-[42px] w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-[9px] text-[12px] font-medium tracking-[0.02em] transition-colors ${
               isLight
-                ? 'bg-[#2b2b2b] text-white hover:bg-[#151515]'
-                : 'bg-[#B9A36A] text-[#181F18] hover:bg-[#cbb77e]'
+                ? 'bg-[#2b2b2b] text-white hover:bg-[#191419]'
+                : 'bg-[#FF91BE] text-[#191419] hover:bg-[#cbb77e]'
             }`}
           >
             {bookSweepKey > 0 && (
@@ -342,8 +342,8 @@ export const BridalLookSummaryColumn: React.FC<BridalLookSummaryColumnProps> = (
               <span
                 className={`relative z-10 ml-0.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-bold ${
                   isLight
-                    ? 'bg-white text-[#151515]'
-                    : 'bg-[#181F18] text-[#F7F5EE]'
+                    ? 'bg-white text-[#191419]'
+                    : 'bg-[#191419] text-[#FFF9F7]'
                 }`}
               >
                 {bookBadgeCount}
@@ -360,11 +360,11 @@ export const BridalLookSummaryColumn: React.FC<BridalLookSummaryColumnProps> = (
               className={`flex h-[36px] w-full items-center justify-center gap-1.5 rounded-[9px] border text-[11px] font-semibold tracking-[0.03em] transition-colors ${
                 bookedReady
                   ? isLight
-                    ? 'border-[#737B4C] bg-[#737B4C] text-white hover:bg-[#5E653D]'
-                    : 'border-[#737B4C] bg-[#737B4C] text-white hover:bg-[#5E653D]'
+                    ? 'border-[#BA0057] bg-[#BA0057] text-white hover:bg-[#930045]'
+                    : 'border-[#BA0057] bg-[#BA0057] text-white hover:bg-[#930045]'
                   : isLight
-                    ? 'border-[#e4e1dc] bg-white text-[#151515] hover:border-[#151515]'
-                    : 'border-[#384638] bg-[#181F18] text-[#F7F5EE] hover:border-[#B9A36A]'
+                    ? 'border-[#F8E5EC] bg-white text-[#191419] hover:border-[#191419]'
+                    : 'border-[#402A37] bg-[#191419] text-[#FFF9F7] hover:border-[#FF91BE]'
               }`}
             >
               <span>Confirm on WhatsApp</span>
@@ -379,12 +379,12 @@ export const BridalLookSummaryColumn: React.FC<BridalLookSummaryColumnProps> = (
         <div className="mb-2.5 flex items-center gap-1.5">
           <Sparkles
             className={`h-3.5 w-3.5 ${
-              isLight ? 'text-[#737B4C]' : 'text-[#B9A36A]'
+              isLight ? 'text-[#BA0057]' : 'text-[#FF91BE]'
             }`}
           />
           <span
             className={`text-[12px] font-semibold ${
-              isLight ? 'text-[#151515]' : 'text-[#F7F5EE]'
+              isLight ? 'text-[#191419]' : 'text-[#FFF9F7]'
             }`}
           >
             Recommended for you
@@ -402,8 +402,8 @@ export const BridalLookSummaryColumn: React.FC<BridalLookSummaryColumnProps> = (
               <div
                 className={`relative aspect-[523/450] w-full overflow-hidden rounded-[8px] border transition-colors ${
                   isLight
-                    ? 'border-transparent bg-[#ebe9e5] group-hover:border-[#151515]'
-                    : 'border-transparent bg-[#181F18] group-hover:border-[#B9A36A]'
+                    ? 'border-transparent bg-[#F8E5EC] group-hover:border-[#191419]'
+                    : 'border-transparent bg-[#191419] group-hover:border-[#FF91BE]'
                 }`}
               >
                 <img loading="lazy" decoding="async"
@@ -415,21 +415,21 @@ export const BridalLookSummaryColumn: React.FC<BridalLookSummaryColumnProps> = (
               </div>
               <p
                 className={`mt-1.5 truncate text-[9px] font-semibold uppercase tracking-[0.1em] ${
-                  isLight ? 'text-[#9b9892]' : 'text-[#8C9588]'
+                  isLight ? 'text-[#98778A]' : 'text-[#98778A]'
                 }`}
               >
                 {SLOT_META[item.slot].shortLabel}
               </p>
               <p
                 className={`truncate text-[11px] font-medium leading-tight ${
-                  isLight ? 'text-[#222420]' : 'text-[#F7F5EE]'
+                  isLight ? 'text-[#211B20]' : 'text-[#FFF9F7]'
                 }`}
               >
                 {item.name}
               </p>
               <p
                 className={`text-[10px] font-medium tabular-nums ${
-                  isLight ? 'text-[#5e5c58]' : 'text-[#B9A36A]'
+                  isLight ? 'text-[#67505D]' : 'text-[#FF91BE]'
                 }`}
               >
                 {formatINR(item.price)}

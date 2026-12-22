@@ -1,13 +1,13 @@
-// Selected Google reviews supplied for Nita's Salon, Rajkot.
-export const SUPPLIED_GOOGLE_REVIEWS: [name: string, date: string, quote: string, truncated?: boolean][] = [
-  ["S Prerna", "a year ago", "Such an amazing she is as person as well, made me feel confident with new hairs also had a chance to donate my hairs.. thank you so much for amazing haircut ✨️"],
-  ["Parvinkhan yusufzai", "a year ago", "Had an amazing experience! Both the facial and mani-pedi were done by Bharti ma’am and Kajal ma’am, and they did a wonderful job. The facial left my skin glowing and refreshed, and the mani-pedi was super relaxing and neat.", true],
-  ["Jiya Joshi", "a year ago", "I got global hair coloring done by Mr. Vishal and Ravi. The entire experience was very amicable and comfortable. The results were also a reflection of the good work done by the professionals. Thank you!"],
-  ["MANSI BARBHAYA", "3 months ago", "Really happy with the waxing service! Very neat, hygienic, and professionally done. Thank you Sugra di for making the whole experience comfortable. Definitely recommended!"],
-  ["Neha Padariya", "3 months ago", "I had an amazing experience at Nita's Salon on my first visit! The staff was welcoming, the salon was clean and professional, and I felt comfortable throughout my appointment.", true],
-  ["hiral lukka", "4 months ago", "Visited Nita’s salon lovely girl Diksha did my hairwash and blowdry . She made me feel comfortable and the blowdry turned out smooth and bouncy exactly how I wanted ."],
-  ["Nikki Jethani", "6 months ago", "I booked a full body massage with Sugra, and it was honestly one of the best massages I have ever had. Sugra took the time to understand my needs and applied just the right amount of pressure throughout the session.", true],
-  ["RUSHIKA KHANCHANDANI", "2 months ago", "Really Nice makeup and hairstyle by kartik Sir. Nice experience he did great job really appreciated keep it up"],
-  ["Krishna Rathod", "2 months ago", "A relaxing mani-pedi and an amazing hair spa, beautifully done by Manisha and her team. Thank you for the warm service, attention to detail, and for making the entire experience so soothing and rejuvenating.", true],
-  ["Kajal Rudakiya", "3 years ago", "I had an amazing experience at the Nita’s Salon! The staff was friendly and attentive, making me feel comfortable throughout the entire Keratin treatment.", true],
+// Google review snapshot supplied for Akruti Beauty Salon. Dates are relative to capture.
+export const REVIEW_EXCERPTS: [string, string, string, boolean][] = [
+  ["Ishita Makwana", "5 months ago", "I absolutely loved my engagement look.", true],
+  ["vaani mehta", "a month ago", "I got nail extensions done here and the finishing is just perfect. Highly recommended! 👌✨", true],
+  ["Nency Patel", "a week ago", "Went for facial treatment at the akruti Salon, done by Bhavika and she was fabulous in doing her job. It felt so relaxing. Will definitely recommend facial treatment here.", false],
+  ["Tanya Gupta", "2 months ago", "Kajal, from the team did an amazing hair oil massage. Really impressive. I will always book an appointment with her name going forward.", false],
+  ["MIRA CHHOTAI", "a month ago", "Thank you so much Divya madam for wonderful highlights and I also took the service of nail extensions and pedicure I had a great experience there thank you so much", false],
+  ["Erika Kachhadiya", "10 months ago", "She is extremely skilled, calm, and professional. Hemali took the time to understand my skin type and the exact look I wanted.", true],
+  ["Nirali Nasit", "10 months ago", "I had a lovely experience at Akruti Beauty Salon for my body care and facial treatment. Kajal Danidhariya was very professional, gentle, and made me feel comfortable throughout.", true],
+  ["Heli Makadia", "2 weeks ago", "Neha the hair stylist and priya the makeup artist were awesome in their expertise.", true],
+  ["Khushi Halari", "5 months ago", "Thank you Priyanka ma'am for giving beautiful eyebrow shape.", true],
+  ["Harmi Bhalani", "a month ago", "Great experience with the beauty services including facial, manicure pedicure and all other services giving the best results by Nisha", false],
 ];

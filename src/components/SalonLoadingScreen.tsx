@@ -8,7 +8,7 @@ interface SalonLoadingScreenProps {
   onComplete: () => void;
 }
 
-const LOGO = '/assets/aistudio/image_c97f946c.png';
+const LOGO = '/akruti-logo.png';
 
 function strandPath(i: number) {
   return `M -40 ${620 + i * 9} C ${300 - i * 7} ${540 + i * 5}, ${-40 + i * 9} ${-210 + i * 15}, 780 ${-50 - i * 6}`;
@@ -25,10 +25,10 @@ function SilkStrands() {
     >
       <defs>
         <linearGradient id="salon-silk" x1="0" x2="1" y1="0" y2="0">
-          <stop stopColor="#7b653b" />
-          <stop offset=".32" stopColor="#ffdf99" />
-          <stop offset=".52" stopColor="#b7975e" />
-          <stop offset="1" stopColor="#657d56" stopOpacity="0" />
+          <stop stopColor="#BA0057" />
+          <stop offset=".32" stopColor="#FFC7DE" />
+          <stop offset=".52" stopColor="#BA0057" />
+          <stop offset="1" stopColor="#BA0057" stopOpacity="0" />
         </linearGradient>
         <g id="salon-lock" stroke="url(#salon-silk)">
           {Array.from({ length: 32 }, (_, i) => (
@@ -86,7 +86,7 @@ export function SalonLoadingScreen({ onRevealStart, onComplete }: SalonLoadingSc
       }}
     >
       <SilkStrands />
-      <div className={styles.signature} role="status" aria-label="Loading Nita's Salon">
+      <div className={styles.signature} role="status" aria-label="Loading Akruti Salon & Academy">
         <div className={styles.mirror} aria-hidden="true">
           <div className={styles.halo} />
           {Array.from({ length: 18 }, (_, index) => (
@@ -102,13 +102,13 @@ export function SalonLoadingScreen({ onRevealStart, onComplete }: SalonLoadingSc
           ))}
           <div className={styles.orbit} />
           <div className={styles.emblem}>
-            <img src={LOGO} alt="" />
+            <img src="/assets/brand/akruti-icon.png" alt="" />
           </div>
         </div>
         <div className={styles.wordmark}>
-          <img src={LOGO} alt="Nita's Salon" />
+          <img src={LOGO} alt="Akruti Salon & Academy" />
         </div>
-        <p>Hair · Skin · Bridal Atelier</p>
+        <p>Hair · Skin · Bridal · Academy</p>
       </div>
       <button type="button" className={styles.skip}>
         Skip intro <span aria-hidden="true">→</span>

@@ -310,7 +310,7 @@ export const ShaderCard: React.FC<ShaderCardProps> = ({
       blobs.forEach((b, idx) => {
         const grad = ctx.createRadialGradient(b.x, b.y, 2, b.x, b.y, b.r);
         if (flameTheme === 'gold') {
-          grad.addColorStop(0, idx === 0 ? 'rgba(255, 243, 204, 0.92)' : 'rgba(229, 185, 111, 0.86)');
+          grad.addColorStop(0, idx === 0 ? 'rgba(255, 243, 204, 0.92)' : 'rgba(255, 145, 190, 0.86)');
           grad.addColorStop(0.45, 'rgba(217, 142, 43, 0.55)');
           grad.addColorStop(1, 'rgba(11, 9, 7, 0)');
         } else {
@@ -402,7 +402,7 @@ export const ShaderCard: React.FC<ShaderCardProps> = ({
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] border ${
                     flameTheme === 'gold'
-                      ? 'bg-[#232C3B] text-[#F8F6F2] border-white/25'
+                      ? 'bg-[#BA0057] text-white border-white/25'
                       : 'bg-[#A855F7]/25 text-[#F3E8FF] border-[#C084FC]/50'
                   }`}
                 >

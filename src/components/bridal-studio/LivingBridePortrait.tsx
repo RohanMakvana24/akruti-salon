@@ -51,8 +51,8 @@ interface FxParticle {
 }
 
 const OUTFIT_FRAME_MAP: Record<BridalOutfitId, BrideFrameKey> = {
-  olive: 'rest',
-  pastel: 'lookPastel',
+  rose: 'rest',
+  olive: 'lookOlive',
   ivory: 'lookIvory',
   emerald: 'lookEmerald',
 };
@@ -65,7 +65,7 @@ const BLINK_OPEN_MS = 170;
 const CURSOR_ATTENTION_MS = 2800;
 const GAZE_SPEED = 13;
 
-const OUTFIT_ORDER: BridalOutfitId[] = ['olive', 'pastel', 'ivory', 'emerald'];
+const OUTFIT_ORDER: BridalOutfitId[] = ['rose', 'olive', 'ivory', 'emerald'];
 
 function tintOliveFabric({ data, width, height }: ImageData) {
   for (let pixel = 0; pixel < width * height; pixel++) {
@@ -318,7 +318,7 @@ export const LivingBridePortrait = forwardRef<LivingBrideHandle, LivingBridePort
       // The decoded fallback is also used when WebGL is unavailable.
       image.decode().then(() => {
         if (!active || image.style.visibility === 'hidden' || image.src.startsWith('data:')) return;
-        const { canvas } = buildCutoutCanvas(image, 768, true);
+        const { canvas } = buildCutoutCanvas(image, 768);
         image.src = canvas.toDataURL('image/webp', 0.92);
       }).catch(() => {});
 
@@ -927,7 +927,7 @@ export const LivingBridePortrait = forwardRef<LivingBrideHandle, LivingBridePort
 
       function uploadFrame(name: BrideFrameKey, img: HTMLImageElement, captureHitMap = false) {
         if (destroyed) return;
-        const tintFabric = name !== 'before' && !name.startsWith('look');
+        const tintFabric = name === 'lookOlive';
         const { canvas: cutout, alphaMap: map } = buildCutoutCanvas(img, TEX_W, tintFabric);
         if (captureHitMap && map) alphaMap = map;
         const t = gl.createTexture();
@@ -1270,7 +1270,7 @@ export const LivingBridePortrait = forwardRef<LivingBrideHandle, LivingBridePort
         if (!ctx) return null;
 
         // Warm blush editorial background
-        ctx.fillStyle = '#F7F5EE';
+        ctx.fillStyle = '#FFF9F7';
         ctx.fillRect(0, 0, cardW, cardH);
 
         // Subtle arch backdrop
@@ -1300,7 +1300,7 @@ export const LivingBridePortrait = forwardRef<LivingBrideHandle, LivingBridePort
         }
 
         // Clean luxury Polaroid footer strip
-        ctx.fillStyle = '#F7F5EE';
+        ctx.fillStyle = '#FFF9F7';
         ctx.fillRect(0, cardH - 122, cardW, 122);
         ctx.strokeStyle = '#DDDCC7';
         ctx.lineWidth = 1.5;
@@ -1309,14 +1309,14 @@ export const LivingBridePortrait = forwardRef<LivingBrideHandle, LivingBridePort
         ctx.lineTo(cardW - 44, cardH - 122);
         ctx.stroke();
 
-        ctx.fillStyle = '#222420';
+        ctx.fillStyle = '#211B20';
         ctx.font = '500 30px Georgia, serif';
         ctx.fillText(`The Bridal Edit — ${meta.outfitLabel}`, 44, cardH - 70);
 
         ctx.fillStyle = '#5D654A';
         ctx.font = '500 15px sans-serif';
         ctx.fillText(
-          `NITA’S SALON · RAJKOT   |   ${meta.lightingLabel.toUpperCase()} LIGHTING`,
+          `AKRUTI SALON & ACADEMY · RAJKOT   |   ${meta.lightingLabel.toUpperCase()} LIGHTING`,
           44,
           cardH - 36
         );
@@ -1644,10 +1644,14 @@ export const LivingBridePortrait = forwardRef<LivingBrideHandle, LivingBridePort
         prevCtaHover = ctaHoverRef.current;
 
         if (breezeRef.current && !reduced) {
-          const waveY = 0.28 + ((now * 0.00045) % 0.65);
-          const gust = Math.sin(now * 0.0038) * 0.095 + 0.045;
-          poke(0.24, waveY, gust, 0.015, 0.16);
-          poke(0.76, waveY, gust * 0.9, -0.015, 0.16);
+          // Gentle zero-mean flutter on the outer dupatta hems only. Impulses are dt-scaled so
+          // fast GPUs don't accumulate drift; the old wide, mostly one-way push tore the right
+          // dupatta away from the arm.
+          const waveY = 0.5 + ((now * 0.00032) % 0.42);
+          const gust = Math.sin(now * 0.0031) * 0.75 + Math.sin(now * 0.0071) * 0.25;
+          const k = gust * 4 * dt;
+          poke(0.115, waveY, -k, 0, 0.065);
+          poke(0.885, waveY, k, 0, 0.065);
         }
 
         speed *= Math.exp(-dt * 6);
@@ -1843,7 +1847,7 @@ export const LivingBridePortrait = forwardRef<LivingBrideHandle, LivingBridePort
           'wink',
           'kiss',
           'starry',
-          'lookPastel',
+          'lookOlive',
           'lookIvory',
           'lookEmerald',
           'shock',
@@ -1891,7 +1895,7 @@ export const LivingBridePortrait = forwardRef<LivingBrideHandle, LivingBridePort
           <img
             ref={fallbackRef}
             src={BRIDE_FRAMES.rest}
-            alt="Indian Bride in Embroidered Bridal Lehenga"
+            alt="Indian bride wearing a rani pink lehenga with gold embroidery"
             width={768}
             height={1024}
             fetchPriority="high"

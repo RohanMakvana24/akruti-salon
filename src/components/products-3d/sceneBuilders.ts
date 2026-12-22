@@ -112,7 +112,7 @@ outgoingLight *= 1.0 - 0.42 * occK * ( 0.55 + 0.45 * occN );
 
 /**
  * Draws a 4x high-DPI matte gold paper label texture (#EAC566, subtle paper grain, edge shade,
- * centered Lora wordmark "Nita’s Salon", short rule, and two small-caps descriptor lines).
+ * centered Lora wordmark "Akruti Salon & Academy", short rule, and two small-caps descriptor lines).
  */
 export function createGoldLabelTexture(
   line1: string,
@@ -164,8 +164,8 @@ export function createGoldLabelTexture(
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
-    // Wordmark "Nita’s Salon" in Lora 500 (~27% of label height, fitted to 84% width)
-    const brandText = 'Nita’s Salon';
+    // Wordmark "Akruti Salon & Academy" in Lora 500 (~27% of label height, fitted to 84% width)
+    const brandText = 'Akruti Salon & Academy';
     let brandSize = Math.round(baseH * 0.27);
     ctx.font = `500 ${brandSize}px "Lora", Georgia, serif`;
     const measured = ctx.measureText(brandText).width;

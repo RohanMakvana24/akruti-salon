@@ -32,7 +32,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   Menu as MenuIcon,
   Play,
-  Search,
+  RotateCcw,
   ShoppingBag,
   Heart,
   Triangle,
@@ -207,7 +207,7 @@ const VISIBLE = 4;
 const FONT = 'dsh-face';
 
 const CSS =
-  '.dsh-trk{position:relative;width:100%}' +
+  '.dsh-trk{position:relative;width:100%;container-type:inline-size}' +
   '.dsh-root{position:sticky;top:var(--dsh-sticky,0px);overflow:hidden;width:100%;' +
   'background:var(--dsh-surface,var(--color-background));color:var(--dsh-fg,var(--color-foreground));' +
   'font-family:var(--dsh-font,var(--font-display,ui-sans-serif)),ui-sans-serif,system-ui,sans-serif;' +
@@ -266,7 +266,7 @@ const CSS =
   '.dsh-react{display:flex;gap:12px;margin-top:20px}' +
   '.dsh-wishlist{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;font-size:12px;' +
   'background:color-mix(in oklab,var(--dsh-fg,var(--color-foreground)) 6%,transparent);transition:background .25s}' +
-  '.dsh-wishlist[aria-pressed=true]{color:var(--primary,#737B4C);background:color-mix(in oklab,var(--primary,#737B4C) 14%,transparent)}' +
+  '.dsh-wishlist[aria-pressed=true]{color:var(--primary,#BA0057);background:color-mix(in oklab,var(--primary,#BA0057) 14%,transparent)}' +
   '.dsh-react .dsh-ico{width:16px;height:16px}' +
   '.dsh-react [aria-pressed=true] .dsh-ico{fill:currentColor}' +
   '.dsh-strip{position:absolute;left:130px;top:362px;width:550px;height:122px;display:flex;align-items:center}' +
@@ -310,7 +310,7 @@ const CSS =
   '.dsh-th{width:118px;height:112px}' +
   '.dsh-th .dsh-btn{height:108px}' +
   '}' +
-  '@media(max-width:639px){.dsh-root{height:auto!important;overflow:clip}}' +
+  '@container(max-width:639px){.dsh-root{height:auto!important;overflow:clip}}' +
   '@media (prefers-reduced-motion:reduce){.dsh-track,.dsh-dot,.dsh-dot i,.dsh-th .dsh-btn,.dsh-th img,.dsh-wishlist{transition:none}}';
 
 const HIDE_1 = 'inset(0% 0% 0% 100%)'; // thin line: wipes in from the right
@@ -692,7 +692,7 @@ export function DishOrbitCarousel({
               aria-label={`Show the first ${itemNoun}`}
               onClick={() => go(0)}
             >
-              <Search className="dsh-ico" aria-hidden="true" />
+              <RotateCcw className="dsh-ico" aria-hidden="true" />
             </button>
             <button
               type="button"

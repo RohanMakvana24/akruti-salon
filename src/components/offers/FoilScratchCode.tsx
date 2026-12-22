@@ -64,7 +64,7 @@ export const FoilScratchCode: React.FC<FoilScratchCodeProps> = ({
     }
 
     // Fine inner border rule
-    ctx.strokeStyle = 'rgba(57, 70, 56, 0.24)';
+    ctx.strokeStyle = 'rgba(33, 27, 32, 0.24)';
     ctx.lineWidth = 1;
     ctx.strokeRect(5.5, 5.5, rect.width - 11, rect.height - 11);
 
@@ -179,7 +179,7 @@ export const FoilScratchCode: React.FC<FoilScratchCodeProps> = ({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2 text-xs">
-        <span className={isLight ? 'text-[#545A4F]' : 'text-[#D6DEC9]'}>
+        <span className={isLight ? 'text-[#67505D]' : 'text-[#F8E5EC]'}>
           {isRevealed ? 'Privilege code unlocked' : 'Scratch gold foil or reveal directly'}
         </span>
         {!isRevealed && (
@@ -187,7 +187,7 @@ export const FoilScratchCode: React.FC<FoilScratchCodeProps> = ({
             type="button"
             onClick={() => onReveal(offerId)}
             className={`inline-flex items-center gap-1.5 text-xs font-semibold underline-offset-4 hover:underline cursor-pointer whitespace-nowrap shrink-0 focus-ring ${
-              isLight ? 'text-[#394638]' : 'text-[#EBD6A2]'
+              isLight ? 'text-[#211B20]' : 'text-[#EBD6A2]'
             }`}
           >
             <Eye className="w-3.5 h-3.5" aria-hidden="true" />
@@ -199,17 +199,17 @@ export const FoilScratchCode: React.FC<FoilScratchCodeProps> = ({
       <div
         className={`relative h-[62px] w-full overflow-hidden rounded-xl border ${
           isLight
-            ? 'border-[#394638]/20 bg-[#2C372B]'
-            : 'border-[#E6D09A]/35 bg-[#121812]'
+            ? 'border-[#211B20]/20 bg-[#30202A]'
+            : 'border-[#FF91BE]/35 bg-[#191419]'
         }`}
       >
         {/* Underneath: Unlocked Exclusive Voucher Code + Copy Button */}
-        <div className="flex h-full items-center justify-between gap-3 px-4">
+        <div className="flex h-full items-center justify-between gap-2 px-2 sm:px-4">
           <div className="min-w-0">
-            <span className="block text-[10px] tracking-[0.14em] uppercase text-[#E6D09A]">
+            <span className="block text-[10px] tracking-[0.14em] uppercase text-[#FF91BE]">
               Atelier Code
             </span>
-            <span className="font-mono text-base sm:text-lg font-bold tracking-[0.16em] text-[#FFFFFF] tabular-nums">
+            <span className="font-mono text-sm sm:text-lg font-bold tracking-[0.16em] text-[#FFFFFF] tabular-nums">
               {code}
             </span>
           </div>
@@ -218,7 +218,7 @@ export const FoilScratchCode: React.FC<FoilScratchCodeProps> = ({
             type="button"
             onClick={handleCopy}
             disabled={!isRevealed}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#737B4C] px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] hover:bg-[#858F57] transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-40 focus-ring"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#BA0057] px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] hover:bg-[#930045] transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-40 focus-ring"
           >
             {copied ? (
               <>
@@ -228,7 +228,7 @@ export const FoilScratchCode: React.FC<FoilScratchCodeProps> = ({
             ) : (
               <>
                 <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Copy Code</span>
+                <span>Copy</span>
               </>
             )}
           </button>

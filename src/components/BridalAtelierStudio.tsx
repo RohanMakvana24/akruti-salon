@@ -317,7 +317,7 @@ export function BridalAtelierStudio() {
       id="bridals"
       aria-labelledby="bridals-heading"
       className={`relative w-full transition-colors duration-300 ${
-        isLight ? 'bg-[#F7F5EE] text-[#222420]' : 'bg-[#181F18] text-[#F7F5EE]'
+        isLight ? 'bg-[#FFF9F7] text-[#211B20]' : 'bg-[#191419] text-[#FFF9F7]'
       }`}
     >
       {/* Fixed Top-Centre Ink Toast Pill */}
@@ -326,7 +326,7 @@ export function BridalAtelierStudio() {
           key={toast.id}
           role="status"
           aria-live="polite"
-          className="bridal-toast-in pointer-events-none fixed left-1/2 top-5 z-[120] rounded-full bg-[#151515] px-4 py-2 text-[12px] font-medium text-white shadow-[0_12px_28px_rgba(0,0,0,0.28)]"
+          className="bridal-toast-in pointer-events-none fixed left-1/2 top-5 z-[120] rounded-full bg-[#191419] px-4 py-2 text-[12px] font-medium text-white shadow-[0_12px_28px_rgba(0,0,0,0.28)]"
         >
           {toast.text}
         </div>
@@ -335,23 +335,23 @@ export function BridalAtelierStudio() {
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <div className="mb-8 lg:mb-10">
           <div className="mb-3 inline-flex items-center gap-2.5">
-            <span className={`h-[1px] w-7 ${isLight ? 'bg-[#79543C]' : 'bg-[#B9A36A]'}`} />
+            <span className={`h-[1px] w-7 ${isLight ? 'bg-[#BA0057]' : 'bg-[#FF91BE]'}`} />
             <p
               className={`font-mono text-xs uppercase tracking-[0.26em] ${
-                isLight ? 'text-[#79543C]' : 'text-[#B9A36A]'
+                isLight ? 'text-[#BA0057]' : 'text-[#FF91BE]'
               }`}
             >
-              NITA&apos;S BRIDAL ATELIER · BUILD YOUR LOOK
+              AKRUTI BRIDAL ATELIER · BUILD YOUR LOOK
             </p>
           </div>
           <BlurRevealHeading
             id="bridals-heading"
             className={`font-display text-4xl uppercase leading-none tracking-[-0.01em] sm:text-5xl md:text-[3.5rem] ${
-              isLight ? 'text-[#222420]' : 'text-[#F7F5EE]'
+              isLight ? 'text-[#211B20]' : 'text-[#FFF9F7]'
             }`}
             segments={[
               { text: 'BRIDAL' },
-              { text: 'ATELIER', className: isLight ? 'text-[#737B4C]' : 'text-[#B9A36A]' },
+              { text: 'ATELIER', className: isLight ? 'text-[#BA0057]' : 'text-[#FF91BE]' },
             ]}
           />
         </div>
@@ -374,7 +374,7 @@ export function BridalAtelierStudio() {
                 }}
                 className="group relative cursor-pointer rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-4"
               >
-                <span className="relative block aspect-[4/5] overflow-hidden rounded-xl bg-[#737B4C]/15 group-aria-pressed:ring-2 group-aria-pressed:ring-[#B9A36A] group-aria-pressed:ring-offset-2 sm:aspect-square">
+                <span className="relative block aspect-[4/5] overflow-hidden rounded-xl bg-[#BA0057]/15 group-aria-pressed:ring-2 group-aria-pressed:ring-[#FF91BE] group-aria-pressed:ring-offset-2 sm:aspect-square">
                   <img
                     src={style.photo}
                     loading="lazy"
@@ -384,7 +384,7 @@ export function BridalAtelierStudio() {
                     className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
                   />
                   {preset === style && (
-                    <span aria-hidden="true" className="absolute right-2 top-2 grid size-6 place-items-center rounded-full bg-[#263627] text-sm text-white">✓</span>
+                    <span aria-hidden="true" className="absolute right-2 top-2 grid size-6 place-items-center rounded-full bg-[#402A37] text-sm text-white">✓</span>
                   )}
                 </span>
                 <span className="mt-2 block min-h-8 text-xs font-semibold leading-4 sm:text-sm lg:min-h-10">
@@ -394,7 +394,7 @@ export function BridalAtelierStudio() {
             ))}
           </div>
           {preset && (
-            <p aria-live="polite" className="mt-2 border-l-2 border-[#B9A36A] pl-3 text-sm">
+            <p aria-live="polite" className="mt-2 border-l-2 border-[#FF91BE] pl-3 text-sm">
               <strong>{preset.name}</strong> · {preset.jewellery}
             </p>
           )}

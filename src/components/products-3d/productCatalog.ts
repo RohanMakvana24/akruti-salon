@@ -32,7 +32,7 @@ function getProductById(id: string, fallbackIndex: number): ProductItem {
 }
 
 /**
- * Five Nita’s Salon formulas calibrated to the exact 1440x900 studio stage silhouette lineup.
+ * Five Akruti Salon & Academy formulas calibrated to the exact 1440x900 studio stage silhouette lineup.
  * The lineup is centered on x = 720; the middle product is selected by default.
  */
 export const STUDIO_PRODUCTS: StudioProductSpec[] = [

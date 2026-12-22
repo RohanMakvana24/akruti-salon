@@ -1,17 +1,17 @@
 /* ==========================================================================
-   Nita’s Salon — Google Reviews card
+   Akruti Salon & Academy — Google Reviews card
    One large card: intro on the left, a single readable review on the right,
    with initials rail and arrow controls for exploring every review.
    ========================================================================== */
 
 .grev {
-  --grev-bg: #181F18;
-  --grev-card: #212A21;
-  --grev-ink: #F7F5EE;
-  --grev-muted: #A3AC96;
-  --grev-gold: #B9A36A;
-  --grev-line: rgba(163, 172, 150, 0.2);
-  --grev-line-strong: rgba(163, 172, 150, 0.32);
+  --grev-bg: #191419;
+  --grev-card: #2B2028;
+  --grev-ink: #FFF9F7;
+  --grev-muted: #DDBACB;
+  --grev-gold: #FF91BE;
+  --grev-line: rgba(221, 186, 203, 0.2);
+  --grev-line-strong: rgba(221, 186, 203, 0.32);
   position: relative;
   padding: clamp(48px, 5.6vw, 84px) clamp(18px, 4vw, 64px);
   background: var(--grev-bg);
@@ -20,13 +20,13 @@
 }
 
 html[data-theme='light'] .grev {
-  --grev-bg: #F7F5EE;
+  --grev-bg: #FFF9F7;
   --grev-card: #FFFFFF;
-  --grev-ink: #222420;
-  --grev-muted: #545A4F;
-  --grev-gold: #737B4C;
-  --grev-line: rgba(57, 70, 56, 0.16);
-  --grev-line-strong: rgba(57, 70, 56, 0.28);
+  --grev-ink: #211B20;
+  --grev-muted: #67505D;
+  --grev-gold: #BA0057;
+  --grev-line: rgba(33, 27, 32, 0.16);
+  --grev-line-strong: rgba(33, 27, 32, 0.28);
 }
 
 .grev__shell {
@@ -43,9 +43,9 @@ html[data-theme='light'] .grev {
   border: 1px solid var(--grev-line-strong);
   border-radius: 22px;
   background:
-    radial-gradient(120% 130% at 0% 0%, rgba(115, 123, 76, 0.1) 0%, rgba(115, 123, 76, 0) 55%),
+    radial-gradient(120% 130% at 0% 0%, rgba(186, 0, 87, 0.1) 0%, rgba(186, 0, 87, 0) 55%),
     var(--grev-card);
-  box-shadow: 0 24px 60px rgba(34, 36, 32, 0.16);
+  box-shadow: 0 24px 60px rgba(33, 27, 32, 0.16);
 }
 
 /* --- Intro --------------------------------------------------------------- */
@@ -285,8 +285,8 @@ html[data-theme='light'] .grev {
 }
 
 .grev__nav:hover {
-  background: #737B4C;
-  border-color: #737B4C;
+  background: #BA0057;
+  border-color: #BA0057;
   color: #FFFFFF;
   transform: translateY(-1px);
 }

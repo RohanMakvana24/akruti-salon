@@ -45,8 +45,8 @@ export const MeetYourBarberSection: React.FC = () => {
   };
   const selectedServices = CONSULTATION_TOPICS.filter(topic => selectedTopics.includes(topic.id));
   const bookingNote = selectedServices.length
-    ? `Hi Nita’s Salon, I would like to book ${selectedServices.map(topic => topic.summary).join(' and ')}.`
-    : 'Hi Nita’s Salon, I would like to book an appointment.';
+    ? `Hi Akruti Salon & Academy, I would like to book ${selectedServices.map(topic => topic.summary).join(' and ')}.`
+    : 'Hi Akruti Salon & Academy, I would like to book an appointment.';
   const bookingUrl = `${BUSINESS_INFO.bookingUrl}?text=${encodeURIComponent(bookingNote)}`;
   const copyNote = async () => {
     try { await navigator.clipboard.writeText(bookingNote); setCopyStatus('copied'); }
@@ -67,15 +67,15 @@ export const MeetYourBarberSection: React.FC = () => {
               ]}
             />
           </div>
-          <a className="meet-salon__instagram" href={BUSINESS_INFO.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit Nita’s Salon on Instagram"><Instagram size={15} /><span>{BUSINESS_INFO.instagramHandle}</span><ArrowUpRight size={16} /></a>
+          <a className="meet-salon__instagram" href={BUSINESS_INFO.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit Akruti Salon & Academy on Instagram"><Instagram size={15} /><span>{BUSINESS_INFO.instagramHandle}</span><ArrowUpRight size={16} /></a>
         </header>
 
         <div className="meet-salon__story">
           <div className="meet-salon__copy">
-            <span className="meet-salon__place"><span /> NITA’S SALON · JYOTI NAGAR</span>
+            <span className="meet-salon__place"><span /> AKRUTI SALON & ACADEMY · INDIRA CIRCLE</span>
             <h3>Effortless glam.<br /><span>Timeless grace.</span></h3>
             <p>A bouncy blowout for your week. A radiant bridal trial for your wedding day. A warm consultation before every session.</p>
-            <p>We shape every look around your face, your hair texture, and what makes you feel most confident.</p>
+            <p>Owned by Aakruti Patel, our Rajkot salon also offers professional training in makeup and hairstyling.</p>
             <div className="meet-salon__craft">
               {CRAFT_POINTS.map(({ icon: Icon, title, detail }) => <div key={title}><span><Icon size={17} strokeWidth={1.5} /></span><div><strong>{title}</strong><p>{detail}</p></div></div>)}
             </div>

@@ -384,7 +384,7 @@ export const MiniatureSalonFooter: React.FC<MiniatureSalonFooterProps> = ({
         </div>
       </div>
 
-      {/* Interactive Miniature NITA’S SALON World */}
+      {/* Interactive Miniature AKRUTI SALON & ACADEMY World */}
       <div
         ref={stageRef}
         className={`msf-stage ${inView ? '' : 'is-paused'}`}
@@ -446,7 +446,7 @@ export const MiniatureSalonFooter: React.FC<MiniatureSalonFooterProps> = ({
         {/* Glossy Floor */}
         <div className="msf-floor" aria-hidden="true" />
 
-        {/* Giant 3D Extruded NITA’S SALON Architecture */}
+        {/* Giant 3D Extruded AKRUTI SALON & ACADEMY Architecture */}
         <div className="msf-world">
           <div className="msf-letters">
             <div className="msf-letter-slot">

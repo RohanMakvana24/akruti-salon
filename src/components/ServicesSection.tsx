@@ -4,97 +4,42 @@ import { SkeletonImage } from './ui/skeleton-image';
 import React, { useState } from 'react';
 import {
   ArrowUpRight,
-  List,
-  Calendar,
+  Mail,
+  Phone,
   ArrowLeft,
   ArrowRight,
 } from 'lucide-react';
 import {
-  SERVICE_ITEMS,
-  ServiceCategoryFilter,
-  filterServicesByCategory,
-} from '../data/barbershopData';
-import { NITA_SALONIST_BOOKING, NITA_SALONIST_PROFILE } from '../data/nitaSalonist';
+  AKRUTI_SERVICES,
+
+  AkrutiCategory,
+  akrutiServicesFor,
+} from '../data/akrutiServices';
+import { BUSINESS_INFO } from '../data/barbershopData';
 import './ServicesSection.css';
 import { SalonServiceIcon } from './SalonServiceIcon';
 import { useTheme } from '../hooks/useActivity';
 import { BlurRevealHeading } from './ui/blur-reveal-heading';
 
-const CATEGORY_TABS: { id: ServiceCategoryFilter; label: string }[] = [
-  { id: 'all', label: 'All Services (' + SERVICE_ITEMS.length + ')' },
-  { id: 'hair', label: 'Hair & Grooming' },
+const CATEGORY_TABS: { id: AkrutiCategory; label: string }[] = [
+  { id: 'all', label: 'All Services (' + AKRUTI_SERVICES.length + ')' },
+  { id: 'hair', label: 'Hair' },
   { id: 'skin', label: 'Skin & Body' },
   { id: 'bridal', label: 'Makeup & Nails' },
+  { id: 'academy', label: 'Academy' },
 ];
-
-const SERVICE_VISUALS: Record<string, { file: string; alt: string; tags: string[]; word: string }> = {
-  'ladies-haircuts-styling': {
-    file: 'haircut-styling',
-    alt: '3D character showing a layered blowout',
-    tags: ['Creative & bob cuts', 'Blow-dries'],
-    word: 'CHIC',
-  },
-  'hair-color-keratin': {
-    file: 'hair-colouring',
-    alt: '3D character showing caramel balayage',
-    tags: ['Highlights', 'Root touch-ups'],
-    word: 'COLOUR',
-  },
-  'hair-treatments-spa': {
-    file: 'hair-treatments-spa',
-    alt: '3D character holding a hair mask jar',
-    tags: ['Keratin smoothing', 'Nourishing hair spa'],
-    word: 'REPAIR',
-  },
-  'facials-skin-rituals': {
-    file: 'skin-care-facial',
-    alt: '3D character holding a serum dropper',
-    tags: ['HydraFacial', 'De-tan treatments'],
-    word: 'GLOW',
-  },
-  'bridal-party-makeup': {
-    file: 'bridal-makeup',
-    alt: '3D Indian bride in a wine-red lehenga',
-    tags: ['Wedding makeup', 'Saree draping available'],
-    word: 'BRIDAL',
-  },
-  'party-professional-makeup': {
-    file: 'party-professional-makeup',
-    alt: '3D character in evening makeup holding a makeup brush',
-    tags: ['Event makeup', 'Hairstyling'],
-    word: 'GLAM',
-  },
-  'nail-care-nail-art': {
-    file: 'nail-care-nail-art',
-    alt: '3D character showing plum and gold nail art',
-    tags: ['Gel polish', 'Custom nail art'],
-    word: 'POLISH',
-  },
-  'manicure-pedicure-nails': {
-    file: 'manicure-pedicure',
-    alt: '3D character in spa sandals holding a rolled towel',
-    tags: ['Spa manicure', 'Spa pedicure'],
-    word: 'CARE',
-  },
-  'mens-grooming': {
-    file: 'mens-grooming',
-    alt: '3D character with a shaped beard holding a mirror',
-    tags: ['Hair styling', 'Beard grooming'],
-    word: 'GROOM',
-  },
-};
 
 export const ServicesSection: React.FC = () => {
   const theme = useTheme();
   const isLight = theme === 'light';
-  const [selectedCategory, setSelectedCategory] = useState<ServiceCategoryFilter>('all');
+  const [selectedCategory, setSelectedCategory] = useState<AkrutiCategory>('all');
   const [activeCard, setActiveCard] = useState(0);
   const deckRef = React.useRef<HTMLDivElement>(null);
   const dragX = React.useRef(0);
   const dragFrame = React.useRef(0);
   const touchStart = React.useRef<{ x: number; y: number; axis: 'horizontal' | 'vertical' | null } | null>(null);
   const didSwipe = React.useRef(false);
-  const visibleServices = filterServicesByCategory(SERVICE_ITEMS, selectedCategory);
+  const visibleServices = akrutiServicesFor(selectedCategory);
 
   React.useEffect(() => () => cancelAnimationFrame(dragFrame.current), []);
   const paintDrag = () => {
@@ -130,7 +75,7 @@ export const ServicesSection: React.FC = () => {
       {/* Subtle Ambient Radial Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 hidden md:block -translate-x-1/2 w-[900px] h-[380px] rounded-full bg-[#CBD5E1]/[0.05] blur-[100px]"
+        className="pointer-events-none absolute -top-40 left-1/2 hidden md:block -translate-x-1/2 w-[900px] h-[380px] rounded-full bg-[#FFC7DE]/[0.05] blur-[100px]"
       />
 
       <div className="site-container relative z-10">
@@ -138,9 +83,9 @@ export const ServicesSection: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div>
             <div className="inline-flex items-center gap-2.5 mb-3">
-              <span className={`h-[1px] w-7 ${isLight ? 'bg-[#232C3B]' : 'bg-[#CBD5E1]'}`} />
-              <p className={`font-mono text-xs uppercase tracking-[0.26em] ${isLight ? 'text-[#232C3B]' : 'text-[#CBD5E1]'}`}>
-                NITA&rsquo;S SALON MENU · RAJKOT, GUJARAT
+              <span className={`h-[1px] w-7 ${isLight ? 'bg-[#BA0057]' : 'bg-[#FFC7DE]'}`} />
+              <p className={`font-mono text-xs uppercase tracking-[0.26em] ${isLight ? 'text-[#BA0057]' : 'text-[#FFC7DE]'}`}>
+                AKRUTI SALON &amp; ACADEMY · RAJKOT
               </p>
             </div>
             <BlurRevealHeading
@@ -154,12 +99,11 @@ export const ServicesSection: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
-            {/* Sleek Category Filter Bar — 2x2 Rounded Grid on Mobile, Pill Bar on sm+ */}
             <div
               role="group"
               aria-label="Filter salon services by category"
               className={`grid grid-cols-2 sm:inline-flex sm:flex-wrap items-center gap-1.5 rounded-2xl sm:rounded-full border p-1.5 w-full sm:w-auto self-start lg:self-auto ${
-                isLight ? 'border-[#232C3B]/15 bg-white' : 'border-white/15 bg-[#14171F]'
+                isLight ? 'border-[#BA0057]/15 bg-white' : 'border-white/15 bg-[#191419]'
               }`}
             >
               {CATEGORY_TABS.map((tab) => {
@@ -175,12 +119,12 @@ export const ServicesSection: React.FC = () => {
                       resetDrag();
                       didSwipe.current = false;
                     }}
-                    className={`px-3 py-2.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold tracking-[0.03em] sm:tracking-[0.06em] text-center transition-all cursor-pointer focus-ring ${
+                    className={`last:col-span-2 px-3 py-2.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold tracking-[0.03em] sm:tracking-[0.06em] text-center transition-all cursor-pointer focus-ring ${
                       isActive
-                        ? 'bg-[#232C3B] text-[#F8F6F2] shadow-[0_4px_16px_rgba(35,44,59,0.28)]'
+                        ? 'bg-[#BA0057] text-white shadow-[0_4px_16px_rgba(186,0,87,0.28)]'
                         : isLight
-                        ? 'text-[#4B5563] hover:text-[#232C3B]'
-                        : 'text-[#B6C0CE] hover:text-[#F5F6F7]'
+                        ? 'text-[#67505D] hover:text-[#BA0057]'
+                        : 'text-[#DDBACB] hover:text-[#FFF9F7]'
                     }`}
                   >
                     {tab.label}
@@ -194,7 +138,7 @@ export const ServicesSection: React.FC = () => {
         {/* Character-led service cards, with mobile swipe navigation. */}
         <div
           ref={deckRef}
-          className="service-deck grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
+          className={`service-deck grid md:grid-cols-2 gap-6 sm:gap-7 ${visibleServices.length === 2 ? 'max-w-4xl mx-auto' : 'lg:grid-cols-3'}`}
           data-dragging="false"
           data-two-cards={visibleServices.length === 2}
           role="region"
@@ -228,8 +172,8 @@ export const ServicesSection: React.FC = () => {
           }}
         >
           {visibleServices.map((service, index) => {
-            const isFeatured = Boolean(service.featuredOrangeCard);
-            const visual = SERVICE_VISUALS[service.id];
+            const isCourse = service.category === 'academy';
+            const enquiry = `mailto:${BUSINESS_INFO.email}` + '?subject=' + encodeURIComponent('Enquiry about ' + service.title);
             const offset = (index - activeCard + visibleServices.length) % visibleServices.length;
             const position = offset > visibleServices.length / 2 ? offset - visibleServices.length : offset;
             return (
@@ -247,47 +191,38 @@ export const ServicesSection: React.FC = () => {
                   zIndex: visibleServices.length - Math.abs(position),
                 } as React.CSSProperties}
               >
-                <article className="service-character-card" data-featured={isFeatured}>
+                <article className="service-character-card">
                   <div className="service-character-card__stage">
-                    <div className="service-character-card__arch" aria-hidden="true"><span>{visual.word}</span></div>
+                    <div className="service-character-card__arch" aria-hidden="true"><span>{service.word}</span></div>
                     <SkeletonImage
                       skeletonVariant={service.id === 'bridal-party-makeup' ? 'standing-bride' : 'standing-girl'}
-                      src={`/assets/characters/services/nitas/${visual.file}.webp`}
-                      alt={visual.alt}
+                      src={`/assets/characters/services/${service.image}.webp`}
+                      alt=""
                       loading={Math.abs(position) <= 1 ? 'eager' : 'lazy'}
                       draggable={false}
                       width={560}
                       height={840}
                     />
-                    {isFeatured && <span className="service-character-card__signature">THE SIGNATURE LOOK</span>}
                   </div>
                   <div className="service-character-card__body">
                     <div className="service-character-card__eyebrow">
-                      <span>SERVICE {service.indexLabel}</span>
-                      <span className="flex items-center gap-2">
-                        {service.duration && (
-                          <span className="text-[9px] tracking-normal font-medium text-[var(--service-gold)] border border-[var(--service-line)] px-2 py-0.5 rounded-full bg-[var(--service-panel)]">
-                            {service.duration}
-                          </span>
-                        )}
+                      <span>{isCourse ? 'ACADEMY' : 'SERVICE'} {String(index + 1).padStart(2, '0')}</span>
+                      <span>
                         <SalonServiceIcon serviceId={service.id} size={15} />
                       </span>
                     </div>
                     <h3>{service.title}</h3>
                     <p>{service.description}</p>
                     <div className="service-character-card__tags">
-                      {visual.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                      {service.tags.map((tag) => <span key={tag}>{tag}</span>)}
                     </div>
                     <div className="service-character-card__actions">
-                      <a
-                        href={NITA_SALONIST_BOOKING}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Book ${service.title} on Salonist`}
-                      >
-                        Book on Salonist <ArrowUpRight size={16} aria-hidden="true" />
+                      <a href={BUSINESS_INFO.phoneHref} aria-label={`Call Akruti about ${service.title}`}>
+                        {isCourse ? 'Call about classes' : 'Call to book'} <ArrowUpRight size={16} aria-hidden="true" />
                       </a>
-                      <a href={NITA_SALONIST_PROFILE} target="_blank" rel="noopener noreferrer">View prices</a>
+                      <a href={enquiry} aria-label={`Email Akruti about ${service.title}`}>
+                        {isCourse ? 'Fees & batches' : 'Ask about prices'}
+                      </a>
                     </div>
                   </div>
                 </article>
@@ -317,36 +252,32 @@ export const ServicesSection: React.FC = () => {
         <div className="salon-services__consultation luxury-card-shadow mt-10 sm:mt-12 rounded-2xl border p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <p className="text-base sm:text-lg font-bold">
-              Looking for a custom haircut, bridal makeup trial, or skin ritual in Rajkot?
+              Planning a salon visit or joining the academy?
             </p>
             <p className="text-xs sm:text-sm mt-1 leading-relaxed">
-              Check the latest services and prices, then book your appointment on Salonist.
+              Contact Akruti in Rajkot for appointments, current prices, course fees and upcoming batches.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full lg:w-auto">
             <a
-              href={NITA_SALONIST_BOOKING}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl sm:rounded-full bg-[#232C3B] hover:bg-[#161C26] text-[#F8F6F2] border border-white/15 font-bold text-xs uppercase tracking-[0.08em] transition-all shadow-[0_8px_24px_rgba(35,44,59,0.28)] focus-ring"
+              href={BUSINESS_INFO.phoneHref}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl sm:rounded-full bg-[#BA0057] hover:bg-[#211B20] text-white border border-white/15 font-bold text-xs uppercase tracking-[0.08em] transition-all shadow-[0_8px_24px_rgba(186,0,87,0.28)] focus-ring"
             >
-              <Calendar className="w-4 h-4 shrink-0" />
-              <span className="truncate">Booking</span>
+              <Phone className="w-4 h-4 shrink-0" />
+              <span className="truncate">{BUSINESS_INFO.phoneDisplay}</span>
               <ArrowUpRight className="w-4 h-4 shrink-0" />
             </a>
             <a
-              href={NITA_SALONIST_PROFILE}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`mailto:${BUSINESS_INFO.email}`}
               className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl sm:rounded-full border font-semibold text-xs uppercase tracking-[0.08em] transition-colors focus-ring ${
                 isLight
-                  ? 'border-[#232C3B]/30 text-[#232C3B] hover:border-[#232C3B]'
-                  : 'border-white/25 text-[#F5F6F7] hover:border-white/60'
+                  ? 'border-[#BA0057]/30 text-[#BA0057] hover:border-[#BA0057]'
+                  : 'border-white/25 text-[#FFF9F7] hover:border-white/60'
               }`}
             >
-              <List className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span className="truncate">View salon menu</span>
+              <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">Email Akruti</span>
             </a>
           </div>
         </div>

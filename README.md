@@ -1,6 +1,6 @@
-# Nita’s Salon — Next.js
+# Akruti Salon & Academy — Next.js
 
-Website for Nita’s Salon, a ladies hair, skin and bridal studio in Rajkot, built with the Next.js App Router.
+Website for Akruti Salon & Academy, a ladies hair, skin and bridal studio in Rajkot, built with the Next.js App Router.
 
 ## Run locally
 
@@ -31,7 +31,7 @@ After deployment, verify the domain in Google Search Console (optionally set `GO
 
 ## WhatsApp booking contact
 
-Booking links use `BUSINESS_INFO.bookingUrl` in `src/data/barbershopData.ts`. Guests request appointments via WhatsApp at +91 99799 97340. The salon confirms appointments by replying.
+Booking links use `BUSINESS_INFO.bookingUrl` in `src/data/barbershopData.ts`. Guests request appointments via WhatsApp at +91 96381 32011. The salon confirms appointments by replying.
 
 The public demo banner and illustrative staff roster are not mounted on the homepage. Restore the team section after the owner supplies actual staff details and photos.
 

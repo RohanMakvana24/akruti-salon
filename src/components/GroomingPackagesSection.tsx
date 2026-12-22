@@ -71,7 +71,7 @@ export const GroomingPackagesSection: React.FC = () => {
     setActiveIndex(0);
   };
 
-  const mutedText = isLight ? 'text-[#545A4F]' : 'text-[#A3AC96]';
+  const mutedText = isLight ? 'text-[#67505D]' : 'text-[#DDBACB]';
 
   return (
     <section
@@ -79,8 +79,8 @@ export const GroomingPackagesSection: React.FC = () => {
       aria-labelledby="packages-heading"
       className={`relative w-full overflow-x-clip border-b py-20 md:py-28 transition-colors duration-300 ${
         isLight
-          ? 'bg-[#F7F5EE] border-[#394638]/14 text-[#222420]'
-          : 'bg-[#181F18] border-[#E2CB92]/16 text-[#FFFFFF]'
+          ? 'bg-[#FFF9F7] border-[#211B20]/14 text-[#211B20]'
+          : 'bg-[#191419] border-[#FFC7DE]/16 text-[#FFFFFF]'
       }`}
     >
       <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10">
@@ -89,10 +89,10 @@ export const GroomingPackagesSection: React.FC = () => {
           <div className="max-w-2xl">
             <p
               className={`font-mono text-[11px] font-semibold uppercase tracking-[0.22em] ${
-                isLight ? 'text-[#737B4C]' : 'text-[#E2CB92]'
+                isLight ? 'text-[#BA0057]' : 'text-[#FFC7DE]'
               }`}
             >
-              Curated Salonist Bundles · Kotecha Chowk
+              Package previews · Indira Circle
             </p>
             <div className="mt-2.5">
               <BlurRevealHeading
@@ -116,8 +116,8 @@ export const GroomingPackagesSection: React.FC = () => {
               aria-label="Package categories"
               className={`inline-flex flex-wrap items-center gap-1 rounded-xl border p-1 self-start lg:self-end ${
                 isLight
-                  ? 'border-[#394638]/14 bg-[#EFECE3]'
-                  : 'border-[#E2CB92]/20 bg-[#202920]'
+                  ? 'border-[#211B20]/14 bg-[#EFECE3]'
+                  : 'border-[#FFC7DE]/20 bg-[#2B2028]'
               }`}
             >
               {SIGNATURE_PACKAGE_GROUPS.map((group) => {
@@ -132,11 +132,11 @@ export const GroomingPackagesSection: React.FC = () => {
                     className={`min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-ring ${
                       isSelected
                         ? isLight
-                          ? 'bg-[#394638] text-[#FFFFFF] shadow-xs'
-                          : 'bg-[#E2CB92] text-[#181F18] shadow-xs'
+                          ? 'bg-[#211B20] text-[#FFFFFF] shadow-xs'
+                          : 'bg-[#FFC7DE] text-[#191419] shadow-xs'
                         : isLight
-                          ? 'text-[#394638]/80 hover:text-[#222420]'
-                          : 'text-[#C8D0BE] hover:text-[#FFFFFF]'
+                          ? 'text-[#211B20]/80 hover:text-[#211B20]'
+                          : 'text-[#FFC7DE] hover:text-[#FFFFFF]'
                     }`}
                   >
                     {group.label}
@@ -169,11 +169,11 @@ export const GroomingPackagesSection: React.FC = () => {
                       className={`min-h-[34px] rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed focus-ring ${
                         active
                           ? isLight
-                            ? 'border-[#394638] bg-[#394638]/8 text-[#222420]'
-                            : 'border-[#E2CB92] bg-[#E2CB92]/14 text-[#FFFFFF]'
+                            ? 'border-[#211B20] bg-[#211B20]/8 text-[#211B20]'
+                            : 'border-[#FFC7DE] bg-[#FFC7DE]/14 text-[#FFFFFF]'
                           : isLight
-                            ? 'border-[#394638]/14 text-[#545A4F] hover:text-[#222420]'
-                            : 'border-[#E2CB92]/18 text-[#A3AC96] hover:text-[#FFFFFF]'
+                            ? 'border-[#211B20]/14 text-[#67505D] hover:text-[#211B20]'
+                            : 'border-[#FFC7DE]/18 text-[#DDBACB] hover:text-[#FFFFFF]'
                       }`}
                     >
                       {filter.label} · {tierCount}
@@ -229,11 +229,11 @@ export const GroomingPackagesSection: React.FC = () => {
                   className={`flex min-w-[205px] max-w-[240px] shrink-0 flex-col justify-between rounded-xl border px-4 py-3 text-left transition-colors cursor-pointer focus-ring ${
                     isSelected
                       ? isLight
-                        ? 'border-[#394638] bg-[#394638] text-[#FFFFFF]'
-                        : 'border-[#E2CB92] bg-[#E2CB92] text-[#181F18]'
+                        ? 'border-[#211B20] bg-[#211B20] text-[#FFFFFF]'
+                        : 'border-[#FFC7DE] bg-[#FFC7DE] text-[#191419]'
                       : isLight
-                        ? 'border-[#394638]/16 bg-[#FFFFFF] text-[#222420] hover:border-[#394638]/40'
-                        : 'border-[#E2CB92]/18 bg-[#202920] text-[#FFFFFF] hover:border-[#E2CB92]/45'
+                        ? 'border-[#211B20]/16 bg-[#FFFFFF] text-[#211B20] hover:border-[#211B20]/40'
+                        : 'border-[#FFC7DE]/18 bg-[#2B2028] text-[#FFFFFF] hover:border-[#FFC7DE]/45'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums opacity-80">

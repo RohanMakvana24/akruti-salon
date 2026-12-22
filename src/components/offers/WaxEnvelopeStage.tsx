@@ -131,8 +131,8 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
               aria-label="Previous offer invitation"
               className={`hidden md:inline-flex absolute left-0 top-1/2 -translate-y-1/2 z-20 h-12 w-12 items-center justify-center rounded-full border transition-transform duration-200 hover:-translate-x-0.5 cursor-pointer focus-ring ${
                 isLight
-                  ? 'border-[#394638]/20 bg-[#FFFFFF] text-[#222420] hover:border-[#394638]/45 shadow-sm'
-                  : 'border-[#E2CB92]/25 bg-[#202920] text-[#FFFFFF] hover:border-[#E2CB92]/55'
+                  ? 'border-[#211B20]/20 bg-[#FFFFFF] text-[#211B20] hover:border-[#211B20]/45 shadow-sm'
+                  : 'border-[#FFC7DE]/25 bg-[#2B2028] text-[#FFFFFF] hover:border-[#FFC7DE]/55'
               }`}
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -144,8 +144,8 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
               aria-label="Next offer invitation"
               className={`hidden md:inline-flex absolute right-0 top-1/2 -translate-y-1/2 z-20 h-12 w-12 items-center justify-center rounded-full border transition-transform duration-200 hover:translate-x-0.5 cursor-pointer focus-ring ${
                 isLight
-                  ? 'border-[#394638]/20 bg-[#FFFFFF] text-[#222420] hover:border-[#394638]/45 shadow-sm'
-                  : 'border-[#E2CB92]/25 bg-[#202920] text-[#FFFFFF] hover:border-[#E2CB92]/55'
+                  ? 'border-[#211B20]/20 bg-[#FFFFFF] text-[#211B20] hover:border-[#211B20]/45 shadow-sm'
+                  : 'border-[#FFC7DE]/25 bg-[#2B2028] text-[#FFFFFF] hover:border-[#FFC7DE]/55'
               }`}
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
@@ -169,7 +169,7 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                 className="pointer-events-none absolute -bottom-7 left-1/2 h-12 w-[84%] -translate-x-1/2 rounded-full blur-2xl"
                 style={{
                   background: isLight
-                    ? 'rgba(34, 36, 32, 0.24)'
+                    ? 'rgba(33, 27, 32, 0.24)'
                     : 'rgba(0, 0, 0, 0.62)',
                 }}
               />
@@ -184,13 +184,13 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                 className="relative z-10 mx-auto w-[90%] rounded-t-2xl border-x border-t px-6 pt-3.5 pb-6 shadow-md"
                 style={{
                   background: 'linear-gradient(135deg, #FAF6EA 0%, #EFE5CC 100%)',
-                  borderColor: 'rgba(185, 163, 106, 0.55)',
+                  borderColor: 'rgba(230, 0, 108, 0.55)',
                   marginBottom: '-22px',
                 }}
               >
-                <div className="flex items-center justify-between gap-4 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#394638]">
-                  <span>Nita’s Salon · Invitation {offer.index}</span>
-                  <span className="font-mono tabular-nums text-[#79543C]">
+                <div className="flex items-center justify-between gap-4 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#211B20]">
+                  <span>Akruti Salon & Academy · Invitation {offer.index}</span>
+                  <span className="font-mono tabular-nums text-[#BA0057]">
                     {formatINR(offer.offerPrice)} · {offer.savingsHeadline}
                   </span>
                 </div>
@@ -202,7 +202,7 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                 className="relative z-20 overflow-hidden rounded-[22px] border cursor-pointer"
                 style={{
                   backgroundColor: stationery.envelopeBase,
-                  borderColor: 'rgba(226, 203, 146, 0.34)',
+                  borderColor: 'rgba(255, 199, 222, 0.34)',
                   boxShadow:
                     '0 28px 60px -24px rgba(10, 14, 10, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
                 }}
@@ -260,7 +260,7 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-3.5 z-20 rounded-[14px] border"
-                  style={{ borderColor: 'rgba(226, 203, 146, 0.22)' }}
+                  style={{ borderColor: 'rgba(255, 199, 222, 0.22)' }}
                 />
 
                 {/* 3D Animated Top Triangular Flap */}
@@ -295,9 +295,9 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                         className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em]"
                         style={{ color: stationery.foilAccent }}
                       >
-                        Nita’s Salon · Rajkot
+                        Akruti Salon & Academy · Rajkot
                       </p>
-                      <p className="mt-0.5 text-xs text-[#E4E7DC]">
+                      <p className="mt-0.5 text-xs text-[#F8E5EC]">
                         {offer.categoryLabel} · {offer.durationLabel}
                       </p>
                     </div>
@@ -422,8 +422,8 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
             <div
               className={`relative grid grid-cols-1 lg:grid-cols-[minmax(0,1.32fr)_minmax(0,0.88fr)] overflow-hidden rounded-[24px] border ${
                 isLight
-                  ? 'border-[#394638]/18 bg-[#FFFFFF] shadow-[0_30px_70px_-30px_rgba(34,36,32,0.28)]'
-                  : 'border-[#E2CB92]/28 bg-[#202920] shadow-[0_30px_76px_-26px_rgba(0,0,0,0.72)]'
+                  ? 'border-[#211B20]/18 bg-[#FFFFFF] shadow-[0_30px_70px_-30px_rgba(33,27,32,0.28)]'
+                  : 'border-[#FFC7DE]/28 bg-[#2B2028] shadow-[0_30px_76px_-26px_rgba(0,0,0,0.72)]'
               }`}
             >
               {/* LEFT MAIN TICKET FACE */}
@@ -432,7 +432,7 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div
                     className={`flex flex-wrap items-center gap-2 text-xs ${
-                      isLight ? 'text-[#545A4F]' : 'text-[#CDD5C2]'
+                      isLight ? 'text-[#67505D]' : 'text-[#DDBACB]'
                     }`}
                   >
                     <span className="font-mono font-semibold tabular-nums">
@@ -449,8 +449,8 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                     onClick={() => onCloseEnvelope(offer.id)}
                     className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-ring ${
                       isLight
-                        ? 'text-[#394638] hover:text-[#1D241C]'
-                        : 'text-[#E2CB92] hover:text-[#FFFFFF]'
+                        ? 'text-[#211B20] hover:text-[#1D241C]'
+                        : 'text-[#FFC7DE] hover:text-[#FFFFFF]'
                     }`}
                   >
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" />
@@ -467,8 +467,8 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                         ? stationery.archTintLight
                         : stationery.archTintDark,
                       borderColor: isLight
-                        ? 'rgba(57, 70, 56, 0.14)'
-                        : 'rgba(226, 203, 146, 0.22)',
+                        ? 'rgba(33, 27, 32, 0.14)'
+                        : 'rgba(255, 199, 222, 0.22)',
                     }}
                   >
                     <img
@@ -483,21 +483,21 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                   <div className="min-w-0 flex-1">
                     <p
                       className={`text-xs font-semibold ${
-                        isLight ? 'text-[#737B4C]' : 'text-[#E2CB92]'
+                        isLight ? 'text-[#BA0057]' : 'text-[#FFC7DE]'
                       }`}
                     >
                       {offer.validityLabel}
                     </p>
                     <h3
                       className={`mt-1 font-display text-2xl sm:text-3xl font-semibold tracking-[-0.025em] leading-tight [text-wrap:balance] ${
-                        isLight ? 'text-[#222420]' : 'text-[#FFFFFF]'
+                        isLight ? 'text-[#211B20]' : 'text-[#FFFFFF]'
                       }`}
                     >
                       {offer.title}
                     </h3>
                     <p
                       className={`mt-2 text-sm leading-relaxed ${
-                        isLight ? 'text-[#545A4F]' : 'text-[#CDD5C2]'
+                        isLight ? 'text-[#67505D]' : 'text-[#DDBACB]'
                       }`}
                     >
                       {offer.subtitle}
@@ -508,12 +508,12 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                 {/* Included Rituals Grid */}
                 <div
                   className={`mt-6 border-t pt-5 ${
-                    isLight ? 'border-[#394638]/12' : 'border-[#E2CB92]/16'
+                    isLight ? 'border-[#211B20]/12' : 'border-[#FFC7DE]/16'
                   }`}
                 >
                   <p
                     className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${
-                      isLight ? 'text-[#545A4F]' : 'text-[#C6CEBC]'
+                      isLight ? 'text-[#67505D]' : 'text-[#DDBACB]'
                     }`}
                   >
                     Included studio rituals
@@ -523,11 +523,11 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                       <li key={line} className="flex items-start gap-2.5 text-[13px] leading-snug">
                         <Check
                           className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                            isLight ? 'text-[#737B4C]' : 'text-[#E2CB92]'
+                            isLight ? 'text-[#BA0057]' : 'text-[#FFC7DE]'
                           }`}
                           aria-hidden="true"
                         />
-                        <span className={isLight ? 'text-[#2A2E27]' : 'text-[#ECF0E6]'}>
+                        <span className={isLight ? 'text-[#2A2E27]' : 'text-[#F8E5EC]'}>
                           {line}
                         </span>
                       </li>
@@ -538,13 +538,13 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                 {/* Interactive Ink-Stamped Bonus Perks */}
                 <div
                   className={`mt-6 border-t pt-5 ${
-                    isLight ? 'border-[#394638]/12' : 'border-[#E2CB92]/16'
+                    isLight ? 'border-[#211B20]/12' : 'border-[#FFC7DE]/16'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <p
                       className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${
-                        isLight ? 'text-[#545A4F]' : 'text-[#C6CEBC]'
+                        isLight ? 'text-[#67505D]' : 'text-[#DDBACB]'
                       }`}
                     >
                       Stamp bonus perks onto ticket
@@ -554,7 +554,7 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                         type="button"
                         onClick={onResetAddOns}
                         className={`inline-flex items-center gap-1 text-xs font-medium hover:underline cursor-pointer whitespace-nowrap shrink-0 focus-ring ${
-                          isLight ? 'text-[#545A4F]' : 'text-[#CDD5C2]'
+                          isLight ? 'text-[#67505D]' : 'text-[#DDBACB]'
                         }`}
                       >
                         <RotateCcw className="h-3 w-3" aria-hidden="true" />
@@ -575,11 +575,11 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                           className={`group flex w-full min-h-[46px] items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-colors cursor-pointer focus-ring ${
                             isAdded
                               ? isLight
-                                ? 'border-[#394638] bg-[#394638]/6 text-[#222420]'
-                                : 'border-[#E2CB92] bg-[#E2CB92]/12 text-[#FFFFFF]'
+                                ? 'border-[#211B20] bg-[#211B20]/6 text-[#211B20]'
+                                : 'border-[#FFC7DE] bg-[#FFC7DE]/12 text-[#FFFFFF]'
                               : isLight
-                                ? 'border-[#394638]/14 bg-transparent hover:border-[#394638]/35 text-[#222420]'
-                                : 'border-[#E2CB92]/18 bg-transparent hover:border-[#E2CB92]/42 text-[#ECF0E6]'
+                                ? 'border-[#211B20]/14 bg-transparent hover:border-[#211B20]/35 text-[#211B20]'
+                                : 'border-[#FFC7DE]/18 bg-transparent hover:border-[#FFC7DE]/42 text-[#F8E5EC]'
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
@@ -588,11 +588,11 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                               className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                                 isAdded
                                   ? isLight
-                                    ? 'border-[#394638] bg-[#394638] text-[#FFFFFF]'
-                                    : 'border-[#E2CB92] bg-[#E2CB92] text-[#181F18]'
+                                    ? 'border-[#211B20] bg-[#211B20] text-[#FFFFFF]'
+                                    : 'border-[#FFC7DE] bg-[#FFC7DE] text-[#191419]'
                                   : isLight
-                                    ? 'border-[#394638]/30 text-[#394638]'
-                                    : 'border-[#E2CB92]/35 text-[#E2CB92]'
+                                    ? 'border-[#211B20]/30 text-[#211B20]'
+                                    : 'border-[#FFC7DE]/35 text-[#FFC7DE]'
                               }`}
                             >
                               {isAdded ? (
@@ -607,7 +607,7 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                               </span>
                               <span
                                 className={`block text-[11px] ${
-                                  isLight ? 'text-[#545A4F]' : 'text-[#C2CBB8]'
+                                  isLight ? 'text-[#67505D]' : 'text-[#C2CBB8]'
                                 }`}
                               >
                                 {addon.note} · Regular {formatINR(addon.regularPrice)}
@@ -620,8 +620,8 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                               <span
                                 className={`hidden sm:inline-block -rotate-3 rounded border px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-[0.14em] uppercase ${
                                   isLight
-                                    ? 'border-[#737B4C] text-[#394638]'
-                                    : 'border-[#E2CB92] text-[#E2CB92]'
+                                    ? 'border-[#BA0057] text-[#211B20]'
+                                    : 'border-[#FFC7DE] text-[#FFC7DE]'
                                 }`}
                               >
                                 Added
@@ -631,10 +631,10 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                               className={`font-mono text-xs font-bold tabular-nums ${
                                 addon.price === 0
                                   ? isLight
-                                    ? 'text-[#737B4C]'
-                                    : 'text-[#E2CB92]'
+                                    ? 'text-[#BA0057]'
+                                    : 'text-[#FFC7DE]'
                                   : isLight
-                                    ? 'text-[#222420]'
+                                    ? 'text-[#211B20]'
                                     : 'text-[#FFFFFF]'
                               }`}
                             >
@@ -653,7 +653,7 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                 className="relative flex flex-col justify-between p-6 sm:p-8 lg:pl-10 border-t-2 border-dashed lg:border-t-0 lg:border-l-2"
                 style={{
                   backgroundColor: stationery.envelopeDeep,
-                  borderColor: 'rgba(226, 203, 146, 0.32)',
+                  borderColor: 'rgba(255, 199, 222, 0.32)',
                 }}
               >
                 {/* Authentic Semicircular Ticket Perforation Cutout Notches */}
@@ -663,8 +663,8 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                   style={{
                     backgroundColor: stageBgHex,
                     borderColor: isLight
-                      ? 'rgba(57, 70, 56, 0.18)'
-                      : 'rgba(226, 203, 146, 0.28)',
+                      ? 'rgba(33, 27, 32, 0.18)'
+                      : 'rgba(255, 199, 222, 0.28)',
                   }}
                 />
                 <span
@@ -673,8 +673,8 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                   style={{
                     backgroundColor: stageBgHex,
                     borderColor: isLight
-                      ? 'rgba(57, 70, 56, 0.18)'
-                      : 'rgba(226, 203, 146, 0.28)',
+                      ? 'rgba(33, 27, 32, 0.18)'
+                      : 'rgba(255, 199, 222, 0.28)',
                   }}
                 />
                 <span
@@ -683,8 +683,8 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                   style={{
                     backgroundColor: stageBgHex,
                     borderColor: isLight
-                      ? 'rgba(57, 70, 56, 0.18)'
-                      : 'rgba(226, 203, 146, 0.28)',
+                      ? 'rgba(33, 27, 32, 0.18)'
+                      : 'rgba(255, 199, 222, 0.28)',
                   }}
                 />
                 <span
@@ -693,8 +693,8 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                   style={{
                     backgroundColor: stageBgHex,
                     borderColor: isLight
-                      ? 'rgba(57, 70, 56, 0.18)'
-                      : 'rgba(226, 203, 146, 0.28)',
+                      ? 'rgba(33, 27, 32, 0.18)'
+                      : 'rgba(255, 199, 222, 0.28)',
                   }}
                 />
 
@@ -709,14 +709,14 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
 
                   {/* Live Tabular Pricing Ledger */}
                   <div className="mt-5 space-y-2 border-b border-[#FFFFFF]/12 pb-5">
-                    <div className="flex items-baseline justify-between text-xs text-[#C7D0BD]">
+                    <div className="flex items-baseline justify-between text-xs text-[#DDBACB]">
                       <span>Regular studio value</span>
                       <span className="font-mono line-through tabular-nums">
                         {formatINR(totalRegular)}
                       </span>
                     </div>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-sm font-medium text-[#ECF0E6]">
+                      <span className="text-sm font-medium text-[#F8E5EC]">
                         Your privilege rate
                       </span>
                       <span className="font-display text-3xl sm:text-[34px] font-semibold tabular-nums text-[#FFFFFF] tracking-tight">
@@ -724,7 +724,7 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                       </span>
                     </div>
                     <div className="flex items-baseline justify-between pt-1">
-                      <span className="text-xs text-[#C7D0BD]">Total savings</span>
+                      <span className="text-xs text-[#DDBACB]">Total savings</span>
                       <span
                         className="font-mono text-sm font-bold tabular-nums"
                         style={{ color: stationery.foilAccent }}
@@ -755,7 +755,7 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                     className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs font-bold uppercase tracking-[0.1em] transition-transform duration-150 active:scale-[0.98] whitespace-nowrap focus-ring"
                     style={{
                       backgroundColor: stationery.foilAccent,
-                      color: '#181F18',
+                      color: '#191419',
                     }}
                   >
                     <span>Claim on WhatsApp</span>
@@ -763,7 +763,7 @@ export const WaxEnvelopeStage: React.FC<WaxEnvelopeStageProps> = ({
                   </a>
 
                   <div className="flex items-center justify-between gap-2 pt-1 text-[11px] text-[#C4CEB9]">
-                    <span>Kotecha Chowk · Rajkot</span>
+                    <span>Indira Circle · Rajkot</span>
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"

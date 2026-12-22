@@ -1,9 +1,9 @@
 import type { Palette6, PricingGroup } from '../components/ui/components-pricings-pricing-6';
-import { NITA_SALONIST_PROFILE } from './nitaSalonist';
+import { BUSINESS_INFO } from './barbershopData';
 
 type IncludedService = readonly [name: string, quantity: number, minutes: number, listedValue: number];
 
-type SalonistPackage = {
+type PackagePreview = {
   id: number;
   name: string;
   price: number;
@@ -64,20 +64,20 @@ export interface SignaturePackageGroup {
 
 const GROUP_THEMES: Record<string, PackageCardVisualTheme> = {
   december: {
-    surfaceBg: '#273426',
-    surfaceDeep: '#1A2419',
-    borderTint: 'rgba(226, 203, 146, 0.34)',
-    accentHex: '#E5CE92',
-    accentMutedHex: '#D5DEC8',
-    timelineColors: ['#E5CE92', '#8FA165', '#C98A63', '#A7B58B', '#D6B16A', '#737B4C'],
+    surfaceBg: '#2B2028',
+    surfaceDeep: '#191419',
+    borderTint: 'rgba(255, 199, 222, 0.34)',
+    accentHex: '#FF91BE',
+    accentMutedHex: '#DDBACB',
+    timelineColors: ['#FF91BE', '#FF91BE', '#C98A63', '#A7B58B', '#D6B16A', '#BA0057'],
   },
   festive: {
     surfaceBg: '#362921',
     surfaceDeep: '#241B15',
     borderTint: 'rgba(232, 198, 134, 0.36)',
-    accentHex: '#ECD294',
+    accentHex: '#FF91BE',
     accentMutedHex: '#E2D6C8',
-    timelineColors: ['#ECD294', '#C47E5A', '#8FA165', '#D6A662', '#9DB39B', '#B66F52'],
+    timelineColors: ['#FF91BE', '#C47E5A', '#FF91BE', '#D6A662', '#9DB39B', '#B66F52'],
   },
   combos: {
     surfaceBg: '#23322E',
@@ -91,19 +91,19 @@ const GROUP_THEMES: Record<string, PackageCardVisualTheme> = {
     surfaceBg: '#252B33',
     surfaceDeep: '#191E24',
     borderTint: 'rgba(224, 202, 146, 0.34)',
-    accentHex: '#E4CD92',
+    accentHex: '#FF91BE',
     accentMutedHex: '#CFD6DF',
-    timelineColors: ['#E4CD92', '#7E96AC', '#8FA165', '#C9926E', '#97ADBC', '#D1B46C'],
+    timelineColors: ['#FF91BE', '#7E96AC', '#FF91BE', '#C9926E', '#97ADBC', '#D1B46C'],
   },
 };
 
-// Nita’s Salonist package catalog, checked 2026-11-28.
+// Legacy package examples. Confirm availability and pricing with the salon.
 const PACKAGE_CATALOG: {
   id: string;
   label: string;
   shortLabel: string;
   palette: Palette6;
-  offers: SalonistPackage[];
+  offers: PackagePreview[];
 }[] = [
   {
     id: 'december',
@@ -165,7 +165,7 @@ const PACKAGE_CATALOG: {
           ['Essential Mani', 1, 30, 600],
           ['Essential Pedi', 1, 30, 800],
           ['Roll On Wax Hands', 1, 30, 500],
-          ['Oil Massage NS', 1, 60, 800],
+          ['Oil Massage', 1, 60, 800],
         ],
       },
     ],
@@ -185,7 +185,7 @@ const PACKAGE_CATALOG: {
           ["Barber's Hair Cut", 1, 60, 400],
           ['Beard Trim & Shape', 1, 35, 450],
           ['Pre-Hair Wash', 1, 70, 249],
-          ['Styling Any Blow Dry NS', 1, 55, 350],
+          ['Styling Any Blow Dry', 1, 55, 350],
           ['Customized Facial', 1, 90, 8000],
           ['Basic Hair Spa', 1, 60, 1000],
         ],
@@ -257,7 +257,7 @@ const PACKAGE_CATALOG: {
         price: 2799,
         validity: '25 days',
         services: [
-          ['Premium Hair Wash NS', 1, 60, 550],
+          ['Premium Hair Wash', 1, 60, 550],
           ['Bliss Mani', 1, 30, 1000],
           ['Bliss Pedi', 1, 15, 1200],
           ['Hair Deep Conditioning', 1, 15, 500],
@@ -328,7 +328,7 @@ const PACKAGE_CATALOG: {
           ["Barber's Hair Cut", 1, 60, 400],
           ['Deluxe Hair And Beard', 1, 60, 1000],
           ['Essential Pedi', 1, 30, 800],
-          ['Hair Spa With Infusion NS', 1, 60, 1500],
+          ['Hair Spa With Infusion', 1, 60, 1500],
           ['Clean Up', 1, 15, 1500],
         ],
       },
@@ -338,15 +338,15 @@ const PACKAGE_CATALOG: {
         price: 2100,
         validity: '1 month',
         services: [
-          ['Creative Haircut NS', 1, 60, 650],
-          ['Oil Massage NS', 1, 60, 800],
+          ['Creative Haircut', 1, 60, 650],
+          ['Oil Massage', 1, 60, 800],
           ['De-tan Cleanup (4 Steps)', 1, 30, 1700],
           ['Lipo Wax Hands', 1, 15, 400],
-          ['Premium Hair Wash NS', 1, 60, 550],
+          ['Premium Hair Wash', 1, 60, 550],
           ['Barbers Express Mani', 1, 25, 400],
           ['Barbers Express Pedi', 1, 25, 400],
           ['Basic Hair Spa', 1, 60, 1000],
-          ['Foot Reflexology NS', 1, 30, 1000],
+          ['Foot Reflexology', 1, 30, 1000],
         ],
       },
       {
@@ -359,8 +359,8 @@ const PACKAGE_CATALOG: {
           ['De-tan Face', 1, 45, 700],
           ['Express Mani', 1, 15, 350],
           ['Express Pedi', 1, 15, 350],
-          ['Foot Reflexology NS', 1, 30, 1000],
-          ['Basic Hair Wash NS', 1, 60, 350],
+          ['Foot Reflexology', 1, 30, 1000],
+          ['Basic Hair Wash', 1, 60, 350],
         ],
       },
       {
@@ -369,7 +369,7 @@ const PACKAGE_CATALOG: {
         price: 1999,
         validity: '25 days',
         services: [
-          ['Basic Hair Wash NS', 1, 60, 350],
+          ['Basic Hair Wash', 1, 60, 350],
           ['Basic Hair Spa', 1, 60, 1000],
           ['De-tan Cleanup (4 Steps)', 1, 30, 1700],
           ['Roll On Wax Hands', 1, 30, 500],
@@ -384,8 +384,8 @@ const PACKAGE_CATALOG: {
         price: 3499,
         validity: '25 days',
         services: [
-          ['Premium Hair Wash NS', 1, 60, 550],
-          ['Hair Spa With Infusion NS', 1, 60, 1500],
+          ['Premium Hair Wash', 1, 60, 550],
+          ['Hair Spa With Infusion', 1, 60, 1500],
           ['Lipo Wax Hands', 1, 15, 400],
           ['Lipo Wax Half Legs', 1, 30, 500],
           ['Customized Facial', 1, 90, 8000],
@@ -409,7 +409,7 @@ const PACKAGE_CATALOG: {
         name: 'Premium Hair Wash Navratri Offer',
         price: 2200,
         validity: '1 month',
-        services: [['Premium Hair Wash NS', 12, 60, 6600]],
+        services: [['Premium Hair Wash', 12, 60, 6600]],
       },
       {
         id: 44349,
@@ -486,7 +486,7 @@ export const SIGNATURE_PACKAGE_GROUPS: SignaturePackageGroup[] = PACKAGE_CATALOG
           listedTotalValue > 0 ? Math.round((savingsAmount / listedTotalValue) * 100) : 0;
 
         return {
-          id: `salonist-${offer.id}`,
+          id: `package-${offer.id}`,
           numericId: offer.id,
           groupId: id,
           groupLabel: label,
@@ -504,7 +504,7 @@ export const SIGNATURE_PACKAGE_GROUPS: SignaturePackageGroup[] = PACKAGE_CATALOG
           totalDurationLabel: formatDuration(totalMinutes),
           serviceCount: services.length,
           totalSessions,
-          ctaHref: NITA_SALONIST_PROFILE,
+          ctaHref: BUSINESS_INFO.phoneHref,
           theme,
           services,
         };
@@ -525,14 +525,14 @@ export const PACKAGE_GROUPS: PricingGroup[] = PACKAGE_CATALOG.map(({ id, label, 
     const visits = offer.services.reduce((total, [, quantity]) => total + quantity, 0);
 
     return {
-      id: `salonist-${offer.id}`,
+      id: `package-${offer.id}`,
       name: offer.name,
       description: `${serviceTypes} ${serviceTypes === 1 ? 'service type' : 'service types'}${visits > serviceTypes ? ` · ${visits} total service sessions` : ''}`,
       palette,
       price: rupees.format(offer.price),
       priceNote: `Listed validity · ${offer.validity}`,
-      ctaLabel: 'View on Salonist',
-      ctaHref: NITA_SALONIST_PROFILE,
+      ctaLabel: 'Call the salon',
+      ctaHref: BUSINESS_INFO.phoneHref,
       features: offer.services.map(([name, quantity, minutes, listedValue]) => ({
         name,
         quantity,

@@ -26,7 +26,7 @@ export const BRIDAL_LOOKS: BridalLook[] = [
     gujaratiName: 'રોયલ મરૂન બ્રાઇડલ',
     occasion: 'Wedding Phera & Reception',
     duration: '150–180 mins',
-    image: '/assets/bridals/royal-maroon-bridal.png',
+    image: '/assets/bridals/royal-maroon-bridal.webp',
     foot: 0,
     details: [
       { name: 'HD Airbrush Base', kind: 'Makeup', note: 'Sweat-proof 16-hr luminous finish', x: 55, y: 25 },
@@ -40,7 +40,7 @@ export const BRIDAL_LOOKS: BridalLook[] = [
     gujaratiName: 'સંગીત કેરામેલ ગ્લેમ',
     occasion: 'Sangeet & Cocktail Night',
     duration: '90–120 mins',
-    image: '/assets/bridals/sangeet-caramel-glam.png',
+    image: '/assets/bridals/sangeet-caramel-glam.webp',
     foot: 0.02,
     details: [
       { name: 'Caramel Balayage Waves', kind: 'Hair', note: 'Glossy Hollywood soft waves', x: 46, y: 20 },
@@ -54,7 +54,7 @@ export const BRIDAL_LOOKS: BridalLook[] = [
     gujaratiName: 'રિસેપ્શન કોચર બ્લોઆઉટ',
     occasion: 'Reception & Engagement',
     duration: '75–90 mins',
-    image: '/assets/bridals/reception-couture-blowout.png',
+    image: '/assets/bridals/reception-couture-blowout.webp',
     foot: 0.02,
     details: [
       { name: 'Bouncy Layer Volume', kind: 'Haircut', note: 'Face-framing feather layers', x: 42, y: 18 },
@@ -68,7 +68,7 @@ export const BRIDAL_LOOKS: BridalLook[] = [
     gujaratiName: 'હલ્દી ડ્યુઈ ગ્લો',
     occasion: 'Pre-Bridal & Haldi',
     duration: '60–75 mins',
-    image: '/assets/bridals/haldi-dewy-glow.png',
+    image: '/assets/bridals/haldi-dewy-glow.webp',
     foot: 0.02,
     details: [
       { name: 'Hydra-Glow Prep', kind: 'Skincare', note: '24K serum & lymphatic massage', x: 66, y: 24 },
@@ -82,7 +82,7 @@ export const BRIDAL_LOOKS: BridalLook[] = [
     gujaratiName: 'મહેંદી નેઇલ કોચર',
     occasion: 'Mehndi & Bridal Nails',
     duration: '60–90 mins',
-    image: '/assets/bridals/mehndi-nail-couture.png',
+    image: '/assets/bridals/mehndi-nail-couture.webp',
     foot: 0.02,
     details: [
       { name: 'Bridal Gel Extensions', kind: 'Nails', note: 'Rose-nude French & chrome', x: 68, y: 22 },
@@ -96,7 +96,7 @@ export const BRIDAL_LOOKS: BridalLook[] = [
     gujaratiName: 'એન્ગેજમેન્ટ બ્રાઉ સ્કલ્પ્ટ',
     occasion: 'Ring Ceremony & Shoot',
     duration: '60–90 mins',
-    image: '/assets/bridals/engagement-sculpt.png',
+    image: '/assets/bridals/engagement-sculpt.webp',
     foot: 0.02,
     details: [
       { name: 'Precision Brow Arch', kind: 'Brows', note: 'Soft feathered brow framing', x: 47, y: 12 },
@@ -111,7 +111,7 @@ export function buildBridalWhatsAppUrl(
   baseBookingUrl: string = BUSINESS_INFO.bookingUrl
 ): string {
   const message = [
-    '*NITA’S SALON — OUR BRIDALS (RAJKOT)*',
+    '*AKRUTI SALON & ACADEMY — OUR BRIDALS (RAJKOT)*',
     '━━━━━━━━━━━━━━━━━━━━',
     `👰 *Bridal Look:* ${look.name}`,
     `🏷️ *Gujarati:* ${look.gujaratiName}`,
@@ -119,7 +119,7 @@ export function buildBridalWhatsAppUrl(
     `⏱️ *Duration:* ${look.duration}`,
     `🎨 *Includes:* ${look.details.map((d) => d.name).join(' · ')}`,
     '━━━━━━━━━━━━━━━━━━━━',
-    'Hi Nita’s Salon team! I would like to book a Bridal Consultation / Trial for this look. Please share available dates and packages.',
+    'Hi Akruti Salon & Academy team! I would like to book a Bridal Consultation / Trial for this look. Please share available dates and packages.',
   ].join('\n');
 
   return `${baseBookingUrl}?text=${encodeURIComponent(message)}`;

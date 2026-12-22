@@ -23,9 +23,6 @@
   padding-inline: 0;
   scroll-margin-top: calc(var(--salon-header-h, 70px) + 16px);
 }
-#main-content > section#products {
-  padding-block: 0;
-}
 #main-content #top {
   min-height: 0;
   height: auto;
@@ -71,12 +68,12 @@
   text-wrap: balance;
 }
 #experience h2 > span {
-  color: #B9A36A;
+  color: #FF91BE;
   background: none;
   -webkit-text-fill-color: currentColor;
 }
 html[data-theme="light"] #experience h2 > span {
-  color: #737B4C;
+  color: #BA0057;
 }
 #experience h3 { text-transform: none; font-size: 22px; letter-spacing: -.025em; }
 #experience h3 + p { font-size: 13px; line-height: 1.85; }

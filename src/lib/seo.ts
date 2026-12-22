@@ -11,6 +11,6 @@ function getSiteUrl(): string | undefined {
 }
 
 export const SITE_URL = getSiteUrl();
-export const SEO_TITLE = "Nita’s Salon — Ladies Hair, Skin & Bridal Studio in Rajkot";
+export const SEO_TITLE = "Akruti Salon & Academy — Hair, Makeup & Bridal Studio in Rajkot";
 export const SEO_DESCRIPTION =
-  "Rated 4.9★ ladies hair, skin & bridal salon at Nita’s Building, Kotecha Cir, nr. hotel KK international, Near Kotecha Chowk, Kailash Nagar, Rajkot 360007. Expert layer cuts, caramel balayage, keratin smoothing, hydra-glow facials, nail art & bridal makeup. Call +91 99799 97340.";
+  "Visit Akruti Salon & Academy near Indira Circle, University Road, Rajkot for hair care, facials, bridal makeup and professional training. Call +91 96381 32011.";

@@ -22,8 +22,8 @@ export const TransformationGallerySection = () => {
       aria-labelledby="gallery-heading"
       className={`relative overflow-hidden border-b py-16 sm:py-24 transition-colors duration-300 ${
         isLight
-          ? 'border-[#394638]/12 bg-[#F7F5EE]'
-          : 'border-[#A3AC96]/15 bg-[#181F18]'
+          ? 'border-[#211B20]/12 bg-[#FFF9F7]'
+          : 'border-[#DDBACB]/15 bg-[#191419]'
       }`}
     >
       <div className="site-container relative">
@@ -31,7 +31,7 @@ export const TransformationGallerySection = () => {
           <div>
             <p
               className={`mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] before:h-px before:w-8 before:bg-current ${
-                isLight ? 'text-[#79543C]' : 'text-[#B9A36A]'
+                isLight ? 'text-[#BA0057]' : 'text-[#FF91BE]'
               }`}
             >
               Ladies Lookbook · Rajkot
@@ -39,15 +39,15 @@ export const TransformationGallerySection = () => {
             <BlurRevealHeading
               id="gallery-heading"
               className={`font-display uppercase text-[clamp(26px,7.4vw,39px)] leading-none sm:text-5xl md:text-[3.5rem] ${
-                isLight ? 'text-[#222420]' : 'text-[#F7F5EE]'
+                isLight ? 'text-[#211B20]' : 'text-[#FFF9F7]'
               }`}
               segments={[
                 { text: 'BEAUTY IN' },
-                { text: 'MOTION', className: isLight ? 'text-[#737B4C]' : 'text-[#B9A36A]' },
+                { text: 'MOTION', className: isLight ? 'text-[#BA0057]' : 'text-[#FF91BE]' },
               ]}
             />
-            <p className={`mt-4 max-w-xl text-sm leading-relaxed sm:text-base ${isLight ? 'text-[#545A4F]' : 'text-[#A3AC96]'}`}>
-              Explore signature hairstyles, balayage colour, hydra-glow facials, nail art, and bridal looks crafted at Nita’s Salon.
+            <p className={`mt-4 max-w-xl text-sm leading-relaxed sm:text-base ${isLight ? 'text-[#67505D]' : 'text-[#DDBACB]'}`}>
+              Explore signature hairstyles, balayage colour, hydra-glow facials, nail art, and bridal looks crafted at Akruti Salon & Academy.
             </p>
           </div>
           <a

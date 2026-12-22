@@ -12,9 +12,9 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    slug: 'best-ladies-salon-in-rajkot-jyoti-nagar',
+    slug: 'best-ladies-salon-in-rajkot-indira-circle',
     title: 'How to Choose the Best Ladies Salon for You in Rajkot',
-    description: 'Compare ladies salons in Rajkot using a practical checklist for consultations, portfolios, quotes and booking. Find Nita’s Salon near Kotecha Chowk, Kailash Nagar.',
+    description: 'Compare ladies salons in Rajkot using a practical checklist for consultations, portfolios, quotes and booking. Find Akruti Salon & Academy near Indira Circle, University Road.',
     category: 'Salon Guide',
     publishedAt: '2026-11-13',
     image: '/assets/gallery/feather-layers-blowout.jpg',
@@ -37,9 +37,9 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: ['Ask whether the haircut includes a wash and finish, whether a colour quote includes toner and whether bridal styling includes draping and accessories. If a price depends on hair length or density, ask how it will be confirmed before work begins.'],
       },
       {
-        id: 'visit-nitas',
-        heading: 'Plan a visit to Nita’s Salon',
-        paragraphs: ['Nita’s Salon is a ladies hair, skin and bridal studio at Nita’s Building, Kotecha Cir, nr. hotel KK international, Near Kotecha Chowk, Kailash Nagar, Rajkot, Gujarat 360007. When you enquire, send your preferred service, date and one reference photo. Ask for the estimated appointment time and what to bring.'],
+        id: 'visit-akruti',
+        heading: 'Plan a visit to Akruti Salon & Academy',
+        paragraphs: ['Akruti Salon & Academy is a ladies hair, skin and bridal studio at E-212, Street No. 2, Ravi Ratna Park, University Road, near Indira Circle, Golden Park, Rajkot, Gujarat 360005. When you enquire, send your preferred service, date and one reference photo. Ask for the estimated appointment time and what to bring.'],
       },
     ],
   },
