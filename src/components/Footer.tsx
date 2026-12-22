@@ -813,7 +813,7 @@ export const Footer: React.FC<FooterProps> = ({ theme = 'dark' }) => {
           className="js-footer__stage-bloom"
           style={{
             opacity: wordmarkSpot.active || rippleOrigin !== null ? 1 : 0.35,
-            background: `radial-gradient(620px circle at ${wordmarkSpot.x}% ${wordmarkSpot.y}%, var(--jf-plaque-glow), transparent 64%)`,
+            background: `radial-gradient(520px circle at ${wordmarkSpot.x}% ${wordmarkSpot.y}%, var(--jf-plaque-glow), transparent 62%)`,
           }}
         />
 

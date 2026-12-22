@@ -560,7 +560,7 @@ html[data-theme="dark"] .js-footer__cta:hover {
 }
 
 html[data-theme="light"] .js-footer__stage {
-  --jf-plaque-glow: rgba(230, 0, 108, 0.34);
+  --jf-plaque-glow: rgba(230, 0, 108, 0.2);
   --jf-base-grad: linear-gradient(
     180deg,
     #2B2028 0%,
@@ -643,6 +643,15 @@ html[data-theme="light"] .js-footer__stage[data-ambience="umber"] {
   pointer-events: none;
   z-index: 1;
   transition: opacity 0.35s ease;
+  /* Feather every edge so the pointer glow never shows as a hard-edged pink box */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 26%, #000 74%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 26%, #000 74%, transparent 100%);
+  mask-composite: intersect;
 }
 
 /* Subtle Top Signature Rule & Whisper Readout */
