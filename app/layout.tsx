@@ -75,6 +75,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className="scroll-smooth" data-theme="light" suppressHydrationWarning>
       <head>
+        {/* Runs before first paint, so a returning visitor never sees the intro flash. */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "try{if(sessionStorage.getItem('akruti-intro-seen'))document.documentElement.dataset.introSeen='1'}catch(e){}" }}
+        />
         <link rel="stylesheet" href="/fonts/fonts.css" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

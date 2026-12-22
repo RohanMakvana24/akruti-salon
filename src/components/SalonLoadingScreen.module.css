@@ -13,6 +13,11 @@
     radial-gradient(ellipse at center, #402A37 0%, #211B20 47%, #191419 100%);
 }
 
+/* Already seen this session: never paint it again. */
+:global(html[data-intro-seen]) .screen {
+  display: none;
+}
+
 .strands {
   position: absolute;
   inset: 0;

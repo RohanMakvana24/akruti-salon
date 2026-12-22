@@ -9,6 +9,8 @@ interface SalonLoadingScreenProps {
 }
 
 const LOGO = '/akruti-logo.png';
+// The intro plays once per browser session; layout.tsx reads this key before first paint.
+const INTRO_SEEN_KEY = 'akruti-intro-seen';
 
 function strandPath(i: number) {
   return `M -40 ${620 + i * 9} C ${300 - i * 7} ${540 + i * 5}, ${-40 + i * 9} ${-210 + i * 15}, 780 ${-50 - i * 6}`;
@@ -57,6 +59,11 @@ export function SalonLoadingScreen({ onRevealStart, onComplete }: SalonLoadingSc
   function skip() {
     if (completed.current) return;
     completed.current = true;
+    try {
+      window.sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+    } catch {
+      // Storage can be blocked; the intro then simply plays again next time.
+    }
     callbacks.current.onRevealStart();
     callbacks.current.onComplete();
   }
