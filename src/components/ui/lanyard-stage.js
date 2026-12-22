@@ -59,7 +59,8 @@ class LanyardStage {
     const height = Math.max(1, this.element.clientHeight);
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
     // Cap DPR and total stage buffer budget to keep mobile scrolling & interaction silky smooth.
-    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5, Math.sqrt((isMobile ? 2500000 : 4500000) / (width * height)));
+    // Sharp on high-DPI screens, still bounded by a total pixel budget for the stage buffer.
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 2 : 2, Math.sqrt((isMobile ? 3600000 : 6500000) / (width * height)));
     if (width === this.width && height === this.height && dpr === this.dpr) return;
     this.width = width; this.height = height; this.dpr = dpr;
     this.renderer.setPixelRatio(dpr);
@@ -80,13 +81,15 @@ class LanyardStage {
     if (rig.target) rig.target.setSize(width, height);
     else {
       const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+      // MSAA on each card's target: the shared context runs without antialiasing, so card
+      // edges, the strap and the clip were jagged before. Phones take fewer samples.
       rig.target = new THREE.WebGLRenderTarget(width, height, {
         type: isMobile ? THREE.UnsignedByteType : THREE.HalfFloatType,
         minFilter: THREE.LinearFilter,
         magFilter: THREE.LinearFilter,
         depthBuffer: true,
         stencilBuffer: false,
-        samples: 0,
+        samples: isMobile ? 2 : 4,
       });
       rig.target.texture.colorSpace = isMobile ? THREE.SRGBColorSpace : THREE.LinearSRGBColorSpace;
       rig.material.map = rig.target.texture;

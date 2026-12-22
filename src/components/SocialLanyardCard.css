@@ -34,13 +34,15 @@
 .social-lanyard__fallback {
   position: absolute;
   inset: 0 0 48px;
-  transition: opacity 0.28s ease;
+  transition: opacity 0.5s ease, visibility 0s linear 0s;
 }
 
+/* Cross-fade to the 3D card: hide only after the fade, so it never pops */
 .social-lanyard[data-ready='true'] .social-lanyard__fallback {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
 }
 
 .social-lanyard__swing {

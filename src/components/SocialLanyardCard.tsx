@@ -51,28 +51,42 @@ export function SocialLanyardCard({
   const grip = useRef<{ x: number; y: number; pointer: number } | null>(null);
 
   const reviewName = review?.name;
+  const initiallySelected = useRef(isSelected);
   const reviewQuote = review?.quote;
 
   useEffect(() => {
     if (!enable3D) return;
     let cancelled = false;
+    let idleId: number | null = null;
     const iconSvg = PLATFORM_ICON_SVGS[profile.id] ?? PLATFORM_ICON_SVGS.instagram;
-    createSocialCardTextures(
-      profile,
-      index,
-      theme,
-      iconSvg,
-      reviewName && reviewQuote ? { name: reviewName, quote: reviewQuote } : undefined
-    )
-      .then((next) => {
-        if (!cancelled) setTextures(next);
-      })
-      .catch(() => {
-        if (!cancelled) setStatus('fallback');
-      });
+    const build = () => {
+      createSocialCardTextures(
+        profile,
+        index,
+        theme,
+        iconSvg,
+        reviewName && reviewQuote ? { name: reviewName, quote: reviewQuote } : undefined
+      )
+        .then((next) => {
+          if (!cancelled) setTextures(next);
+        })
+        .catch(() => {
+          if (!cancelled) setStatus('fallback');
+        });
+    };
+    // Build the cards one after another (selected card first) in idle time, so drawing four
+    // large textures and compiling four 3D cards never lands in one long main-thread stall.
+    const order = initiallySelected.current ? 0 : index + 1;
+    const timer = window.setTimeout(() => {
+      if (cancelled) return;
+      if ('requestIdleCallback' in window) idleId = window.requestIdleCallback(build, { timeout: 600 });
+      else build();
+    }, order * 220);
 
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
+      if (idleId !== null && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
     };
   }, [enable3D, profile, index, theme, reviewName, reviewQuote]);
 

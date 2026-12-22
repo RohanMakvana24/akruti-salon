@@ -1,6 +1,6 @@
 'use client';
 
-import { preferLightweightCards } from '../lib/graphics';
+import { detectSoftwareWebGL } from '../lib/graphics';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Play, Quote } from 'lucide-react';
@@ -43,9 +43,11 @@ export function SocialMediaSection() {
   const [active, setActive] = useState(0);
   const theme = useTheme();
   const sectionRef = useRef<HTMLElement>(null);
-  const nearby = useElementInView(sectionRef, { once: true, rootMargin: '280px' });
+  // Start well before the section scrolls in, so the cards are ready when it arrives.
+  const nearby = useElementInView(sectionRef, { once: true, rootMargin: '900px' });
   const stageRef = useRef<HTMLDivElement>(null);
-  const enable3D = nearby && !preferLightweightCards();
+  // 3D cards on every screen size (phones included); only reduced motion or a software GPU fall back.
+  const enable3D = nearby && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !detectSoftwareWebGL();
   const getStage = useCallback(() => stageRef.current, []);
   const slots = useRef<(HTMLDivElement | null)[]>([]);
   const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -113,10 +115,10 @@ export function SocialMediaSection() {
                     <div className="community-card__top"><span><profile.Icon aria-hidden="true" />{profile.platform}</span><span>0{index + 1}</span></div>
                     <div className="community-card__identity"><span><img src="/assets/brand/akruti-icon.png" width="27" height="30" alt="Akruti Salon & Academy" loading="lazy" /></span><div><h3 id={`social-${profile.id}-title`}>Akruti Salon & Academy</h3><p>{profile.handle}</p></div></div>
                     <div className={`community-card__preview community-card__preview--${profile.id}`}>
-                      {profile.id === 'instagram' && <div className="community-card__photos">{['sangeet-caramel-glam', 'reception-couture-blowout', 'haldi-dewy-glow'].map((name, i) => <span key={name}><SkeletonImage src={`/assets/bridals/${name}.png`} alt={['Sangeet glam look', 'Couture blowout styling', 'Haldi dewy glow look'][i]} loading="lazy" /></span>)}</div>}
+                      {profile.id === 'instagram' && <div className="community-card__photos">{['sangeet-caramel-glam', 'reception-couture-blowout', 'haldi-dewy-glow'].map((name, i) => <span key={name}><SkeletonImage src={`/assets/bridals/${name}.webp`} alt={['Sangeet glam look', 'Couture blowout styling', 'Haldi dewy glow look'][i]} loading="lazy" /></span>)}</div>}
                       {profile.id === 'facebook' && <div className="community-card__community"><FaFacebookF aria-hidden="true" /><span>OUR KIND OF COMMUNITY</span><strong>Rooted in Rajkot.<br />Connected by style.</strong><span><MapPin size={10} aria-hidden="true" />Indira Circle, University Road, Rajkot</span></div>}
                       {profile.id === 'google' && <div className="community-card__review"><Quote size={19} strokeWidth={1.3} aria-hidden="true" /><blockquote>{featuredReview?.verbatimQuote}</blockquote><span><i aria-hidden="true">{featuredReview?.reviewerName?.[0] ?? 'J'}</i>{featuredReview?.reviewerName}<span>Google review</span></span></div>}
-                      {profile.id === 'youtube' && <div className="community-card__video"><SkeletonImage src="/assets/bridals/royal-maroon-bridal.png" alt="Akruti Salon & Academy bridal styling showcase" loading="lazy" /><span><Play size={12} fill="currentColor" aria-hidden="true" /></span><small>INSIDE THE CHAIR</small></div>}
+                      {profile.id === 'youtube' && <div className="community-card__video"><SkeletonImage src="/assets/bridals/royal-maroon-bridal.webp" alt="Akruti Salon & Academy bridal styling showcase" loading="lazy" /><span><Play size={12} fill="currentColor" aria-hidden="true" /></span><small>INSIDE THE CHAIR</small></div>}
                     </div>
                     <div className="community-card__editorial"><span>{profile.category}</span><h4>{profile.headline}</h4><p>{profile.description}</p></div>
                     <a className="community-card__follow" href={profile.href} target="_blank" rel="noopener noreferrer" aria-label={`${profile.action} — Akruti Salon & Academy`}>{profile.action}<ArrowUpRight size={15} aria-hidden="true" /></a>

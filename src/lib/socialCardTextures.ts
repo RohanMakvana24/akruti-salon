@@ -184,10 +184,10 @@ export async function createSocialCardTextures(
 
   const [logo, bridal1, bridal2, bridal3, videoStill, icon] = await Promise.all([
     loadImage('/assets/brand/akruti-icon.png'),
-    profile.id === 'instagram' ? loadImage('/assets/bridals/sangeet-caramel-glam.png') : null,
-    profile.id === 'instagram' ? loadImage('/assets/bridals/reception-couture-blowout.png') : null,
-    profile.id === 'instagram' ? loadImage('/assets/bridals/haldi-dewy-glow.png') : null,
-    profile.id === 'youtube' ? loadImage('/assets/bridals/royal-maroon-bridal.png') : null,
+    profile.id === 'instagram' ? loadImage('/assets/bridals/sangeet-caramel-glam.webp') : null,
+    profile.id === 'instagram' ? loadImage('/assets/bridals/reception-couture-blowout.webp') : null,
+    profile.id === 'instagram' ? loadImage('/assets/bridals/haldi-dewy-glow.webp') : null,
+    profile.id === 'youtube' ? loadImage('/assets/bridals/royal-maroon-bridal.webp') : null,
     loadImage(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`),
   ]);
 
